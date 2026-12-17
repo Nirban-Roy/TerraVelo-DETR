@@ -1,0 +1,64 @@
+# Models tried in the smoke tests and dropped before any main run (see PROJECT-NOTES.md, Deviations 1)
+# Conditional-DETR-R50: swapped for another model at request (too many ResNet-50 models).
+# Deformable-DETR and Deformable-DETR two-stage: fp16 matching cost non-finite; fp32 ran out of memory at batch 8 on a T4.
+
+====================================================================================================
+== RUN smoke_def_detr_2s   |   smoke (smoke test smoke, gpu0.log)
+====================================================================================================
+08:20:18 JOB FAILED smoke_def_detr_2s
+ValueError: matrix contains invalid numeric entries
+08:20:18 job time min 0.1 smoke_def_detr_2s
+
+====================================================================================================
+== RUN smoke_def_detr_2s   |   smoke2 (smoke test smoke2, gpu1.log)
+====================================================================================================
+08:29:25 JOB FAILED smoke_def_detr_2s
+ValueError: matrix contains invalid numeric entries
+08:29:25 job time min 0.5 smoke_def_detr_2s
+
+====================================================================================================
+== RUN smoke_def_detr_2s   |   smoke3 (smoke test smoke3, gpu1.log)
+====================================================================================================
+08:37:25 JOB FAILED smoke_def_detr_2s
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 522.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 392.81 MiB is free. Including non-PyTorch memory, this process has 14.18 GiB memory in use. Of the allocated memory 13.61 GiB is allocated by PyTorch, and 450.10 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+08:37:25 job time min 0.6 smoke_def_detr_2s
+
+====================================================================================================
+== RUN smoke_def_detr   |   smoke (smoke test smoke, gpu1.log)
+====================================================================================================
+08:20:00 JOB FAILED smoke_def_detr
+ValueError: matrix contains invalid numeric entries
+08:20:00 job time min 0.1 smoke_def_detr
+
+====================================================================================================
+== RUN smoke_def_detr   |   smoke2 (smoke test smoke2, gpu0.log)
+====================================================================================================
+08:29:25 JOB FAILED smoke_def_detr
+ValueError: matrix contains invalid numeric entries
+08:29:25 job time min 0.5 smoke_def_detr
+
+====================================================================================================
+== RUN smoke_def_detr   |   smoke3 (smoke test smoke3, gpu0.log)
+====================================================================================================
+08:37:26 JOB FAILED smoke_def_detr
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 522.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 54.81 MiB is free. Including non-PyTorch memory, this process has 14.51 GiB memory in use. Of the allocated memory 13.86 GiB is allocated by PyTorch, and 525.16 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+08:37:27 job time min 0.6 smoke_def_detr
+
+====================================================================================================
+== RUN smoke_cond_detr_r50   |   smoke (smoke test smoke, gpu1.log)
+====================================================================================================
+08:19:52 smoke_cond_detr_r50 {"epoch": 1, "loss": 197.2419, "terrain_ce": 0.0, "val_raw": 0.0003, "val_raw_recall": 0.2838, "train_s": 22.9653, "iters": 30, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.0003, "epoch_s": 28.5971}
+08:19:55 smoke_cond_detr_r50 SMOKE {"key": "cond_detr_r50", "sec_per_iter_bs8": 0.7655106306076049, "est_epoch_min": 5.052370162010193, "val_ap_after_30it": 0.00031461258450338013, "peak_mem_GB": 3.103620096, "n_flip_preds": 32, "first_pred_k": 100, "skipped_nonfinite": 0, "minutes": 0.9087791721026103}
+08:19:55 job time min 1.0 smoke_cond_detr_r50
+--- RESULT smoke_cond_detr_r50/result.json
+{"key":"cond_detr_r50","sec_per_iter_bs8":0.5409841378529866,"est_epoch_min":3.5704953098297114,"val_ap_after_30it":2.6737967914438498e-05,"peak_mem_GB":8.277922304,"n_flip_preds":32,"first_pred_k":100,"skipped_nonfinite":0,"minutes":0.24451771179835002}
+
+====================================================================================================
+== RUN smoke_cond_detr_r50   |   smoke2 (smoke test smoke2, gpu1.log)
+====================================================================================================
+08:29:41 smoke_cond_detr_r50 {"epoch": 1, "loss": 210.1686, "terrain_ce": 0.0, "val_raw": 0.0, "val_raw_recall": 0.2568, "train_s": 8.1148, "iters": 15, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.0, "epoch_s": 13.2598}
+08:29:44 smoke_cond_detr_r50 SMOKE {"key": "cond_detr_r50", "sec_per_iter_bs8": 0.5409841378529866, "est_epoch_min": 3.5704953098297114, "val_ap_after_30it": 2.6737967914438498e-05, "peak_mem_GB": 8.277922304, "n_flip_preds": 32, "first_pred_k": 100, "skipped_nonfinite": 0, "minutes": 0.24451771179835002}
+08:29:44 job time min 0.3 smoke_cond_detr_r50
+--- RESULT smoke_cond_detr_r50/result.json
+{"key":"cond_detr_r50","sec_per_iter_bs8":0.5409841378529866,"est_epoch_min":3.5704953098297114,"val_ap_after_30it":2.6737967914438498e-05,"peak_mem_GB":8.277922304,"n_flip_preds":32,"first_pred_k":100,"skipped_nonfinite":0,"minutes":0.24451771179835002}
+

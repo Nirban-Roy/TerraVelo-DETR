@@ -1,0 +1,39 @@
+/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.
+  _validate(nbdict, ref, version, version_minor, relax_add_props)
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+['tdrun.py', 'tdcore.py', 'prep_transfer.py']
+RELLIS root /kaggle/input/datasets/aryashekhar13/rellis-3d-offroad-nav-mirror
+images 13556 labels 6234
+train listed and found 3302
+val listed and found 983
+test listed and found 1672
+rellis train frames 3302 with boxes 2417
+rellis val frames 983 with boxes 426
+rellis test frames 1672 with boxes 1228
+rellis boxes per class {'object': 1811, 'person': 796, 'fence': 1863, 'vehicle': 3124, 'building': 1870, 'pole': 2383, 'barrier': 4925, 'rubble': 1657, 'log': 471}
+rellis min 1.2
+train frames 7845
+retry images/train/2022-10-14_hohenbrunn_feldwege_waldwege/2022-10-14_hohenbrunn_feldwege_waldwege__0240_1665758259014022232_windshield_vis.png ProtocolError('Connection broken: IncompleteRead(571903 bytes read, 2249725 more expected)', IncompleteRead(571903 bytes
+train done 7845 min 101.5
+val frames 962
+val done 8807 min 20.7
+goose train frames 7489 with boxes 3852
+goose val frames 356 with boxes 112
+goose test frames 962 with boxes 496
+goose boxes per class {'pole': 9107, 'object': 367, 'sign': 9581, 'bicycle': 583, 'person': 1032, 'vehicle': 8337, 'rock': 854}
+total min 123.9
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 25384 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Writing 297754 bytes to __results__.html

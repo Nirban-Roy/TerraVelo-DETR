@@ -1,0 +1,146 @@
+# D-FINE-L - run log
+# One log file for every run of this model, appended in time order.
+# Source: Kaggle worker logs of the original notebooks (listed in each section header).
+# Removed: library warnings, weight-download progress bars, duplicate driver copies. Nothing else was changed.
+# After the last section of a run its result.json is appended (the per-epoch history is not repeated; it is in the log lines above).
+# Times are Kaggle clock times (UTC) as printed by the job, not edited.
+# Efficiency (batch 1, 448x448, one T4; from results/eff_all): {"key":"dfine_l","params_M":31.098247,"gflops":49.632727552,"latency_ms_fp32":43.12034845352173,"fps_fp32":23.19090721351367,"latency_ms_fp16":59.37813758850098,"fps_fp16":16.841215312783024,"peak_mem_GB_bs8_infer":0.946179072}
+
+====================================================================================================
+== RUN smoke_dfine_l   |   smoke (smoke test smoke, gpu0.log)
+====================================================================================================
+08:21:06 smoke_dfine_l {"epoch": 1, "loss": 154.5262, "terrain_ce": 0.0, "val_raw": 0.0, "val_raw_recall": 0.0, "train_s": 20.3299, "iters": 30, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.0, "epoch_s": 22.3529}
+08:21:07 smoke_dfine_l SMOKE {"key": "dfine_l", "sec_per_iter_bs8": 0.6776639858881632, "est_epoch_min": 4.472582306861877, "val_ap_after_30it": 0.0, "peak_mem_GB": 8.283972096, "n_flip_preds": 32, "first_pred_k": 100, "skipped_nonfinite": 0, "minutes": 0.3875053644180298}
+08:21:07 job time min 0.4 smoke_dfine_l
+
+====================================================================================================
+== RUN smoke_dfine_l   |   smoke2 (smoke test smoke2, gpu0.log)
+====================================================================================================
+08:30:27 smoke_dfine_l {"epoch": 1, "loss": 163.8019, "terrain_ce": 0.0, "val_raw": 0.0, "val_raw_recall": 0.0, "train_s": 10.4446, "iters": 15, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.0, "epoch_s": 12.327}
+08:30:28 smoke_dfine_l SMOKE {"key": "dfine_l", "sec_per_iter_bs8": 0.6963066895802815, "est_epoch_min": 4.595624151229858, "val_ap_after_30it": 1.2550594584418437e-05, "peak_mem_GB": 8.098636288, "n_flip_preds": 32, "first_pred_k": 100, "skipped_nonfinite": 0, "minutes": 0.2606294393539429}
+08:30:28 job time min 0.3 smoke_dfine_l
+--- RESULT smoke_dfine_l/result.json
+{"key":"dfine_l","sec_per_iter_bs8":0.6963066895802815,"est_epoch_min":4.595624151229858,"val_ap_after_30it":1.2550594584418437e-05,"peak_mem_GB":8.098636288,"n_flip_preds":32,"first_pred_k":100,"skipped_nonfinite":0,"minutes":0.2606294393539429}
+
+====================================================================================================
+== RUN dfine_l   |   w1a (transdet-w1a, gpu1.log)
+== job: {"type": "main", "key": "dfine_l", "name": "dfine_l"}   (plan file wave1_A.json)
+====================================================================================================
+08:34:14 dfine_l/tune5e-05 {"epoch": 1, "loss": 62.1522, "terrain_ce": 0.0, "val_raw": 0.1012, "val_raw_recall": 0.0108, "train_s": 248.8052, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.1012, "epoch_s": 273.5826}
+08:38:24 dfine_l/tune5e-05 {"epoch": 2, "loss": 33.5435, "terrain_ce": 0.0, "val_raw": 0.1289, "val_raw_recall": 0.0, "train_s": 240.1442, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.1289, "epoch_s": 250.0995}
+08:42:39 dfine_l/tune5e-05 {"epoch": 3, "loss": 31.4367, "terrain_ce": 0.0, "val_raw": 0.1471, "val_raw_recall": 0.0, "train_s": 244.5193, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.1471, "epoch_s": 254.3297}
+08:46:51 dfine_l/tune5e-05 {"epoch": 4, "loss": 30.8069, "terrain_ce": 0.0, "val_raw": 0.1364, "val_raw_recall": 0.0, "train_s": 242.7945, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.1364, "epoch_s": 252.6074}
+08:46:51 dfine_l TUNE lr 5e-05 best val AP50 0.1471
+08:51:07 dfine_l/tune0.0001 {"epoch": 1, "loss": 53.536, "terrain_ce": 0.0, "val_raw": 0.1509, "val_raw_recall": 0.0, "train_s": 243.9697, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_sel": 0.1509, "epoch_s": 253.7745}
+08:55:21 dfine_l/tune0.0001 {"epoch": 2, "loss": 30.9091, "terrain_ce": 0.0, "val_raw": 0.1816, "val_raw_recall": 0.0, "train_s": 243.9078, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.1816, "epoch_s": 253.7935}
+08:59:33 dfine_l/tune0.0001 {"epoch": 3, "loss": 29.1401, "terrain_ce": 0.0, "val_raw": 0.1808, "val_raw_recall": 0.0, "train_s": 243.3261, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.1808, "epoch_s": 252.8332}
+09:03:49 dfine_l/tune0.0001 {"epoch": 4, "loss": 28.4249, "terrain_ce": 0.0, "val_raw": 0.1821, "val_raw_recall": 0.0, "train_s": 245.3795, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.1821, "epoch_s": 255.1858}
+09:03:49 dfine_l TUNE lr 0.0001 best val AP50 0.1821
+09:08:04 dfine_l/tune0.0002 {"epoch": 1, "loss": 47.4384, "terrain_ce": 0.0, "val_raw": 0.232, "val_raw_recall": 0.0, "train_s": 243.8685, "iters": 396, "lr": 0.0002, "skipped_nonfinite": 0, "val_sel": 0.232, "epoch_s": 253.909}
+09:12:19 dfine_l/tune0.0002 {"epoch": 2, "loss": 29.607, "terrain_ce": 0.0, "val_raw": 0.2615, "val_raw_recall": 0.0, "train_s": 244.5354, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_sel": 0.2615, "epoch_s": 254.5397}
+09:16:31 dfine_l/tune0.0002 {"epoch": 3, "loss": 27.9667, "terrain_ce": 0.0, "val_raw": 0.284, "val_raw_recall": 0.0, "train_s": 242.4362, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.284, "epoch_s": 252.2256}
+09:20:45 dfine_l/tune0.0002 {"epoch": 4, "loss": 27.0315, "terrain_ce": 0.0, "val_raw": 0.2742, "val_raw_recall": 0.0, "train_s": 244.4414, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.2742, "epoch_s": 253.8574}
+09:20:45 dfine_l TUNE lr 0.0002 best val AP50 0.2840
+09:25:01 dfine_l/final {"epoch": 1, "loss": 47.4424, "terrain_ce": 0.0, "val_raw": 0.2242, "val_raw_recall": 0.0, "train_s": 243.0747, "iters": 396, "lr": 0.0002, "skipped_nonfinite": 0, "val_sel": 0.2242, "epoch_s": 254.9811}
+09:29:12 dfine_l/final {"epoch": 2, "loss": 29.7067, "terrain_ce": 0.0, "val_raw": 0.2647, "val_raw_recall": 0.0, "train_s": 241.267, "iters": 396, "lr": 0.0002, "skipped_nonfinite": 0, "val_sel": 0.2647, "epoch_s": 250.884}
+09:33:27 dfine_l/final {"epoch": 3, "loss": 28.3527, "terrain_ce": 0.0, "val_raw": 0.3014, "val_raw_recall": 0.0, "train_s": 244.5415, "iters": 396, "lr": 0.0002, "skipped_nonfinite": 0, "val_sel": 0.3014, "epoch_s": 254.3566}
+09:37:42 dfine_l/final {"epoch": 4, "loss": 27.289, "terrain_ce": 0.0, "val_raw": 0.3349, "val_raw_recall": 0.0, "train_s": 245.7571, "iters": 396, "lr": 0.0002, "skipped_nonfinite": 0, "val_sel": 0.3349, "epoch_s": 255.5459}
+09:41:57 dfine_l/final {"epoch": 5, "loss": 26.5108, "terrain_ce": 0.0, "val_raw": 0.3133, "val_raw_recall": 0.0, "train_s": 245.6511, "iters": 396, "lr": 0.0002, "skipped_nonfinite": 0, "val_sel": 0.3133, "epoch_s": 255.1453}
+09:46:13 dfine_l/final {"epoch": 6, "loss": 25.7431, "terrain_ce": 0.0, "val_raw": 0.3653, "val_raw_recall": 0.0, "train_s": 245.9975, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_sel": 0.3653, "epoch_s": 255.6397}
+09:50:30 dfine_l/final {"epoch": 7, "loss": 24.9719, "terrain_ce": 0.0, "val_raw": 0.3511, "val_raw_recall": 0.0, "train_s": 246.9518, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_sel": 0.3511, "epoch_s": 256.5178}
+09:54:46 dfine_l/final {"epoch": 8, "loss": 24.2453, "terrain_ce": 0.0, "val_raw": 0.3134, "val_raw_recall": 0.0, "train_s": 246.9782, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_sel": 0.3134, "epoch_s": 256.522}
+09:59:01 dfine_l/final {"epoch": 9, "loss": 23.5546, "terrain_ce": 0.0, "val_raw": 0.2874, "val_raw_recall": 0.0, "train_s": 245.8202, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_sel": 0.2874, "epoch_s": 255.2764}
+10:03:16 dfine_l/final {"epoch": 10, "loss": 22.8304, "terrain_ce": 0.0, "val_raw": 0.2724, "val_raw_recall": 0.0, "train_s": 245.2453, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_sel": 0.2724, "epoch_s": 254.7548}
+10:03:26 dfine_l val AP50 0.3653 recall 0.0000
+10:04:26 dfine_l calib AP50 0.2707 recall 0.0000
+10:05:22 dfine_l shift AP50 0.2460 recall 0.0000
+10:05:36 dfine_l DONE lr 0.0002 best ep 6 val 0.3653 calib 0.2707 shift 0.2460
+10:05:36 job time min 96.4 dfine_l
+--- RESULT dfine_l/result.json
+{"key":"dfine_l","lr":0.0002,"seed":0,"cfg":{"tcm":false,"rfs":false,"ssa":false,"ema":false},"best_val":0.3652773909148267,"best_epoch":6,"best_val_raw":0.3652773909148267,"best_epoch_raw":6,"stopped_by":"early_stopping","minutes":42.51048896710078,"skipped_nonfinite":0,"iters_per_epoch":396,"tune":[{"lr":5e-05,"best_val":0.14707269087303823,"best_epoch":3,"minutes":17.611386799812315},{"lr":0.0001,"best_val":0.18207926985267,"best_epoch":4,"minutes":16.941795563697816},{"lr":0.0002,"best_val":0.2839934802743594,"best_epoch":3,"minutes":16.924610165754952}],"chosen_lr":0.0002,"eval":{"val":{"mAP50":0.3652773909148267,"recall":0.0,"precision":0.0,"ap":[0.46513157364854074,0.6251332261015214,0.31709804989901585,0.10873590869459138,NaN,0.7879658385093168,0.15008683883660606,0.10279030071419511,NaN]},"calib":{"mAP50":0.27073143333094435,"recall":0.0,"precision":0.0,"ap":[0.2700276918418958,0.7157840269363344,0.1666101137458309,0.06594630645424529,0.0067226890756302525,0.7553145623984344,0.08879679108571814,0.09664928510946555,NaN]},"shift":{"mAP50":0.24595613179319273,"recall":0.0,"precision":0.0,"ap":[0.2149206148698335,0.6691887862543187,0.4158830689037176,0.03455011501846213,0.00087527352297593,0.11031256274836679,0.0003165651839119139,0.13103517186251,0.6365230277746379]}},"job":{"type":"main","key":"dfine_l","name":"dfine_l"}}
+
+====================================================================================================
+== RUN dfine_l_s1   |   w2a2 (transdet-w2a2, gpu0.log)
+== job: {"type": "seed", "key": "dfine_l", "lr": 0.0002, "seed": 1, "name": "dfine_l_s1"}   (plan file wave2_A.json)
+====================================================================================================
+19:08:04 dfine_l_s1/final {"epoch": 1, "loss": 50.3379, "terrain_ce": 0.0, "val_raw": 0.3414, "val_raw_recall": 0.005, "train_s": 260.4801, "iters": 396, "lr": 0.0002, "skipped_nonfinite": 0, "val_sel": 0.3414, "epoch_s": 271.9455}
+19:12:34 dfine_l_s1/final {"epoch": 2, "loss": 29.7647, "terrain_ce": 0.0, "val_raw": 0.377, "val_raw_recall": 0.0, "train_s": 258.5552, "iters": 396, "lr": 0.0002, "skipped_nonfinite": 0, "val_sel": 0.377, "epoch_s": 269.3313}
+19:17:03 dfine_l_s1/final {"epoch": 3, "loss": 28.282, "terrain_ce": 0.0, "val_raw": 0.3937, "val_raw_recall": 0.0, "train_s": 258.1564, "iters": 396, "lr": 0.0002, "skipped_nonfinite": 0, "val_sel": 0.3937, "epoch_s": 268.8659}
+19:21:31 dfine_l_s1/final {"epoch": 4, "loss": 27.2507, "terrain_ce": 0.0, "val_raw": 0.3855, "val_raw_recall": 0.0, "train_s": 257.8439, "iters": 396, "lr": 0.0002, "skipped_nonfinite": 0, "val_sel": 0.3855, "epoch_s": 268.3759}
+19:26:00 dfine_l_s1/final {"epoch": 5, "loss": 26.4612, "terrain_ce": 0.0, "val_raw": 0.4012, "val_raw_recall": 0.0, "train_s": 258.8318, "iters": 396, "lr": 0.0002, "skipped_nonfinite": 0, "val_sel": 0.4012, "epoch_s": 269.3796}
+19:30:36 dfine_l_s1/final {"epoch": 6, "loss": 25.7413, "terrain_ce": 0.0, "val_raw": 0.3679, "val_raw_recall": 0.0, "train_s": 265.3677, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_sel": 0.3679, "epoch_s": 276.0733}
+19:35:07 dfine_l_s1/final {"epoch": 7, "loss": 24.9742, "terrain_ce": 0.0, "val_raw": 0.3644, "val_raw_recall": 0.0, "train_s": 260.4619, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_sel": 0.3644, "epoch_s": 270.9714}
+19:39:37 dfine_l_s1/final {"epoch": 8, "loss": 24.2899, "terrain_ce": 0.0, "val_raw": 0.3427, "val_raw_recall": 0.0, "train_s": 259.3262, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_sel": 0.3427, "epoch_s": 269.5749}
+19:44:06 dfine_l_s1/final {"epoch": 9, "loss": 23.506, "terrain_ce": 0.0, "val_raw": 0.3701, "val_raw_recall": 0.0, "train_s": 258.2192, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_sel": 0.3701, "epoch_s": 268.5652}
+19:44:16 dfine_l_s1 val AP50 0.4012 recall 0.0000
+19:44:47 dfine_l_s1 calib AP50 0.2698 recall 0.0000
+19:45:23 dfine_l_s1 shift AP50 0.2783 recall 0.0000
+19:45:39 dfine_l_s1 DONE lr 0.0002 best ep 5 val 0.4012 calib 0.2698 shift 0.2783
+19:45:39 job time min 42.2 dfine_l_s1
+--- RESULT dfine_l_s1/result.json
+{"key":"dfine_l","lr":0.0002,"seed":1,"cfg":{"tcm":false,"rfs":false,"ssa":false,"ema":false},"best_val":0.4012188442328572,"best_epoch":5,"best_val_raw":0.4012188442328572,"best_epoch_raw":5,"stopped_by":"early_stopping","minutes":40.6022321621577,"skipped_nonfinite":0,"iters_per_epoch":396,"tune":[],"chosen_lr":0.0002,"eval":{"val":{"mAP50":0.4012188442328572,"recall":0.0,"precision":0.0,"ap":[0.4189940550756053,0.6339154774047119,0.37629155475706005,0.1450125492589835,NaN,0.8523809523809524,0.30860934971734144,0.0733279710353458,NaN]},"calib":{"mAP50":0.2697868234939954,"recall":0.0,"precision":0.0,"ap":[0.21247677250344477,0.7053346435115426,0.10889733403778544,0.11498606755555517,0.003800292507122326,0.9130434782608695,0.09490388650247861,0.004852113073164885,NaN]},"shift":{"mAP50":0.27825770837194036,"recall":0.0,"precision":0.0,"ap":[0.2968489066658635,0.722209594829732,0.3674763104777329,0.08320925949406915,0.00027247956403269756,0.45461073730257295,0.03133503015523467,0.038886879404120785,0.5094701774541045]}},"job":{"type":"seed","key":"dfine_l","lr":0.0002,"seed":1,"name":"dfine_l_s1"}}
+
+====================================================================================================
+== RUN dfine_l_s2   |   w2a2 (transdet-w2a2, gpu0.log)
+== job: {"type": "seed", "key": "dfine_l", "lr": 0.0002, "seed": 2, "name": "dfine_l_s2"}   (plan file wave2_A.json)
+====================================================================================================
+19:50:11 dfine_l_s2/final {"epoch": 1, "loss": 46.2506, "terrain_ce": 0.0, "val_raw": 0.3111, "val_raw_recall": 0.0, "train_s": 259.2137, "iters": 396, "lr": 0.0002, "skipped_nonfinite": 0, "val_sel": 0.3111, "epoch_s": 270.255}
+19:54:40 dfine_l_s2/final {"epoch": 2, "loss": 29.8546, "terrain_ce": 0.0, "val_raw": 0.268, "val_raw_recall": 0.0, "train_s": 258.2802, "iters": 396, "lr": 0.0002, "skipped_nonfinite": 0, "val_sel": 0.268, "epoch_s": 268.7338}
+19:59:13 dfine_l_s2/final {"epoch": 3, "loss": 28.3973, "terrain_ce": 0.0, "val_raw": 0.2916, "val_raw_recall": 0.0, "train_s": 263.041, "iters": 396, "lr": 0.0002, "skipped_nonfinite": 0, "val_sel": 0.2916, "epoch_s": 273.3711}
+20:03:40 dfine_l_s2/final {"epoch": 4, "loss": 27.3953, "terrain_ce": 0.0, "val_raw": 0.2999, "val_raw_recall": 0.0, "train_s": 256.9327, "iters": 396, "lr": 0.0002, "skipped_nonfinite": 0, "val_sel": 0.2999, "epoch_s": 266.9733}
+20:08:07 dfine_l_s2/final {"epoch": 5, "loss": 26.5369, "terrain_ce": 0.0, "val_raw": 0.3217, "val_raw_recall": 0.0, "train_s": 256.2215, "iters": 396, "lr": 0.0002, "skipped_nonfinite": 0, "val_sel": 0.3217, "epoch_s": 266.5741}
+20:12:33 dfine_l_s2/final {"epoch": 6, "loss": 25.7426, "terrain_ce": 0.0, "val_raw": 0.3079, "val_raw_recall": 0.0, "train_s": 256.1649, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_sel": 0.3079, "epoch_s": 266.4721}
+20:17:02 dfine_l_s2/final {"epoch": 7, "loss": 25.0384, "terrain_ce": 0.0, "val_raw": 0.3751, "val_raw_recall": 0.0, "train_s": 258.1353, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_sel": 0.3751, "epoch_s": 268.4239}
+20:21:31 dfine_l_s2/final {"epoch": 8, "loss": 24.2669, "terrain_ce": 0.0, "val_raw": 0.3546, "val_raw_recall": 0.0, "train_s": 258.9758, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_sel": 0.3546, "epoch_s": 268.9329}
+20:25:51 dfine_l_s2/final {"epoch": 9, "loss": 23.5928, "terrain_ce": 0.0, "val_raw": 0.3105, "val_raw_recall": 0.0, "train_s": 250.8095, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_sel": 0.3105, "epoch_s": 260.7286}
+20:30:04 dfine_l_s2/final {"epoch": 10, "loss": 22.9046, "terrain_ce": 0.0, "val_raw": 0.2792, "val_raw_recall": 0.0, "train_s": 243.05, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_sel": 0.2792, "epoch_s": 252.9279}
+20:34:16 dfine_l_s2/final {"epoch": 11, "loss": 22.1638, "terrain_ce": 0.0, "val_raw": 0.3006, "val_raw_recall": 0.0, "train_s": 241.7989, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.3006, "epoch_s": 251.7094}
+20:34:26 dfine_l_s2 val AP50 0.3751 recall 0.0000
+20:34:55 dfine_l_s2 calib AP50 0.2769 recall 0.0000
+20:35:29 dfine_l_s2 shift AP50 0.2680 recall 0.0000
+20:35:44 dfine_l_s2 DONE lr 0.0002 best ep 7 val 0.3751 calib 0.2769 shift 0.2680
+20:35:44 job time min 50.1 dfine_l_s2
+--- RESULT dfine_l_s2/result.json
+{"key":"dfine_l","lr":0.0002,"seed":2,"cfg":{"tcm":false,"rfs":false,"ssa":false,"ema":false},"best_val":0.3751124116445684,"best_epoch":7,"best_val_raw":0.3751124116445684,"best_epoch_raw":7,"stopped_by":"early_stopping","minutes":48.60477573474248,"skipped_nonfinite":0,"iters_per_epoch":396,"tune":[],"chosen_lr":0.0002,"eval":{"val":{"mAP50":0.3751124116445684,"recall":0.0,"precision":0.0,"ap":[0.3668119382259921,0.43597616376880294,0.37821051570760084,0.3085285010997296,NaN,0.7725957049486462,0.055992628233740446,0.30767142952746684,NaN]},"calib":{"mAP50":0.2768995596212285,"recall":0.0,"precision":0.0,"ap":[0.1855972253906108,0.6678821007744251,0.18803574066957465,0.1832532014617117,0.0,0.8069610129095957,0.011956568413118733,0.17151062735079126,NaN]},"shift":{"mAP50":0.2679848165890284,"recall":0.0,"precision":0.0,"ap":[0.24722067334623038,0.39429651313009884,0.4110377935808538,0.162372947118654,0.08481808047025438,0.27262316025357286,0.002430530755865432,0.21644646611094714,0.6206171845347788]}},"job":{"type":"seed","key":"dfine_l","lr":0.0002,"seed":2,"name":"dfine_l_s2"}}
+
+====================================================================================================
+== RUN dfine_l_rellis   |   w2a2 (transdet-w2a2, gpu1.log)
+== job: {"type": "transfer", "key": "dfine_l", "dataset": "rellis", "init_run": "dfine_l", "lr": 0.0002, "epochs": 6, "name": "dfine_l_rellis"}   (plan file wave2_A.json)
+====================================================================================================
+19:58:43 dfine_l_rellis/ft init from checkpoint: loaded 1245 tensors; missing 0
+20:02:29 dfine_l_rellis/ft {"epoch": 1, "loss": 30.8738, "terrain_ce": 0.0, "val_raw": 0.3635, "val_raw_recall": 0.0, "train_s": 196.7698, "iters": 302, "lr": 0.0002, "skipped_nonfinite": 0, "val_sel": 0.3635, "epoch_s": 225.384}
+20:05:57 dfine_l_rellis/ft {"epoch": 2, "loss": 26.6114, "terrain_ce": 0.0, "val_raw": 0.352, "val_raw_recall": 0.0, "train_s": 195.4662, "iters": 302, "lr": 0.0002, "skipped_nonfinite": 0, "val_sel": 0.352, "epoch_s": 208.1161}
+20:09:25 dfine_l_rellis/ft {"epoch": 3, "loss": 25.397, "terrain_ce": 0.0, "val_raw": 0.3938, "val_raw_recall": 0.0, "train_s": 195.6276, "iters": 302, "lr": 0.0001, "skipped_nonfinite": 0, "val_sel": 0.3938, "epoch_s": 208.5655}
+20:12:53 dfine_l_rellis/ft {"epoch": 4, "loss": 24.5773, "terrain_ce": 0.0, "val_raw": 0.3801, "val_raw_recall": 0.0, "train_s": 195.1214, "iters": 302, "lr": 0.0001, "skipped_nonfinite": 0, "val_sel": 0.3801, "epoch_s": 207.3094}
+20:16:20 dfine_l_rellis/ft {"epoch": 5, "loss": 24.0271, "terrain_ce": 0.0, "val_raw": 0.3902, "val_raw_recall": 0.0, "train_s": 194.8694, "iters": 302, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.3902, "epoch_s": 207.4734}
+20:19:50 dfine_l_rellis/ft {"epoch": 6, "loss": 23.6764, "terrain_ce": 0.0, "val_raw": 0.3888, "val_raw_recall": 0.0, "train_s": 197.3159, "iters": 302, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.3888, "epoch_s": 210.1078}
+20:20:03 dfine_l_rellis val AP50 0.3938 recall 0.0000
+20:21:35 dfine_l_rellis test AP50 0.2351 recall 0.0000
+20:22:10 dfine_l_rellis DONE transfer test AP50 0.2351
+20:22:10 job time min 23.8 dfine_l_rellis
+--- RESULT dfine_l_rellis/result.json
+{"key":"dfine_l","lr":0.0002,"seed":0,"cfg":{"tcm":false,"rfs":false,"ssa":false,"ema":false},"best_val":0.393788550919009,"best_epoch":3,"best_val_raw":0.393788550919009,"best_epoch_raw":3,"stopped_by":"max_epochs","minutes":21.347229313850402,"skipped_nonfinite":0,"iters_per_epoch":302,"eval":{"val":{"mAP50":0.393788550919009,"recall":0.0,"precision":0.0,"ap":[5.014793641241663e-05,NaN,NaN,NaN,0.0005037329819938516,0.9853284641982476,NaN,0.6417594161937445,0.3413009932846465]},"test":{"mAP50":0.23513087527543405,"recall":0.0,"precision":0.0,"ap":[0.2691925077761759,0.1691485256018816,0.2493850969203649,0.0,0.0,0.9851249026233636,0.09853136523703906,0.10333354606712608,0.24146193325295515]}},"job":{"type":"transfer","key":"dfine_l","dataset":"rellis","init_run":"dfine_l","lr":0.0002,"epochs":6,"name":"dfine_l_rellis"},"names":["pole","vehicle","object","building","log","person","fence","barrier","rubble"]}
+
+====================================================================================================
+== RUN dfine_l_goose   |   w2a2 (transdet-w2a2, gpu1.log)
+== job: {"type": "transfer", "key": "dfine_l", "dataset": "goose", "init_run": "dfine_l", "lr": 0.0002, "epochs": 6, "name": "dfine_l_goose"}   (plan file wave2_A.json)
+====================================================================================================
+20:22:28 dfine_l_goose/ft init from checkpoint: loaded 1245 tensors; missing 0
+20:27:35 dfine_l_goose/ft {"epoch": 1, "loss": 30.8764, "terrain_ce": 0.0, "val_raw": 0.1717, "val_raw_recall": 0.0, "train_s": 299.8132, "iters": 481, "lr": 0.0002, "skipped_nonfinite": 0, "val_sel": 0.1717, "epoch_s": 306.3511}
+20:32:31 dfine_l_goose/ft {"epoch": 2, "loss": 28.8855, "terrain_ce": 0.0, "val_raw": 0.2076, "val_raw_recall": 0.0, "train_s": 293.6375, "iters": 481, "lr": 0.0002, "skipped_nonfinite": 0, "val_sel": 0.2076, "epoch_s": 296.7562}
+20:37:34 dfine_l_goose/ft {"epoch": 3, "loss": 28.009, "terrain_ce": 0.0, "val_raw": 0.3054, "val_raw_recall": 0.0, "train_s": 300.0425, "iters": 481, "lr": 0.0001, "skipped_nonfinite": 0, "val_sel": 0.3054, "epoch_s": 302.9437}
+20:42:25 dfine_l_goose/ft {"epoch": 4, "loss": 27.3179, "terrain_ce": 0.0, "val_raw": 0.2959, "val_raw_recall": 0.0, "train_s": 287.8843, "iters": 481, "lr": 0.0001, "skipped_nonfinite": 0, "val_sel": 0.2959, "epoch_s": 290.7514}
+20:47:15 dfine_l_goose/ft {"epoch": 5, "loss": 26.838, "terrain_ce": 0.0, "val_raw": 0.307, "val_raw_recall": 0.0, "train_s": 286.7599, "iters": 481, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.307, "epoch_s": 290.1275}
+20:52:05 dfine_l_goose/ft {"epoch": 6, "loss": 26.5204, "terrain_ce": 0.0, "val_raw": 0.3074, "val_raw_recall": 0.0, "train_s": 287.2171, "iters": 481, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.3074, "epoch_s": 290.0642}
+20:52:08 dfine_l_goose val AP50 0.3074 recall 0.0000
+20:52:35 dfine_l_goose test AP50 0.1790 recall 0.0000
+20:52:45 dfine_l_goose DONE transfer test AP50 0.1790
+20:52:45 job time min 30.6 dfine_l_goose
+--- RESULT dfine_l_goose/result.json
+{"key":"dfine_l","lr":0.0002,"seed":0,"cfg":{"tcm":false,"rfs":false,"ssa":false,"ema":false},"best_val":0.30742479999607636,"best_epoch":6,"best_val_raw":0.30742479999607636,"best_epoch_raw":6,"stopped_by":"max_epochs","minutes":29.860649891694386,"skipped_nonfinite":0,"iters_per_epoch":481,"eval":{"val":{"mAP50":0.30742479999607636,"recall":0.0,"precision":0.0,"ap":[0.11522919924364443,0.35059095447791405,0.6904411764705882,NaN,0.29579012598495386,0.3781023218898587,0.22595700744016695,0.0958628144654088,NaN]},"test":{"mAP50":0.1789730987521449,"recall":0.0,"precision":0.0,"ap":[0.08667361010170406,0.35784325040505255,0.06132890365448506,NaN,0.18487717890472588,0.3367259065653716,0.2112965230122184,0.014066318621456762,NaN]}},"job":{"type":"transfer","key":"dfine_l","dataset":"goose","init_run":"dfine_l","lr":0.0002,"epochs":6,"name":"dfine_l_goose"},"names":["pole","vehicle","object","log","bicycle","person","sign","rock","picnic-table"]}
+
+====================================================================================================
+== RUN efficiency   |   w2b (transdet-w2b, post.log)
+====================================================================================================
+00:29:21 EFF {"key": "dfine_l", "params_M": 31.098247, "gflops": 49.632727552, "latency_ms_fp32": 43.12034845352173, "fps_fp32": 23.19090721351367, "latency_ms_fp16": 59.37813758850098, "fps_fp16": 16.841215312783024, "peak_mem_GB_bs8_infer": 0.946179072}
+

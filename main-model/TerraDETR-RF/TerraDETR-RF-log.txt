@@ -1,0 +1,338 @@
+# TerraDETR-RF (ours, no velocity part; extra row and ablation base) - run log
+# One log file for every run of this model, appended in time order.
+# Source: Kaggle worker logs of the original notebooks (listed in each section header).
+# Removed: library warnings, weight-download progress bars, duplicate driver copies. Nothing else was changed.
+# After the last section of a run its result.json is appended (the per-epoch history is not repeated; it is in the log lines above).
+# Times are Kaggle clock times (UTC) as printed by the job, not edited.
+# Efficiency (batch 1, 448x448, one T4; from results/eff_all): {"key":"terradetr_rf","params_M":32.148573,"gflops":58.83901184,"latency_ms_fp32":29.798221588134766,"fps_fp32":33.5590497252422,"latency_ms_fp16":23.432440757751465,"fps_fp16":42.67587872463518,"peak_mem_GB_bs8_infer":0.936308736}
+
+====================================================================================================
+== RUN smoke_terradetr_rf   |   smoke6 (smoke test smoke6, gpu0.log)
+====================================================================================================
+15:54:08 rfdetr matcher: scipy linear_sum_assignment (torch_linear_assignment missing)
+15:54:18 rfdetr ? num_classes 9 resolution 448 loss weights {'loss_ce': 1.0, 'loss_bbox': 5.0, 'loss_giou': 2.0}
+15:54:19 TCM attached rfdetr levels [(1, 256, 32, 32)]
+15:54:19 smoke_terradetr_rf RFS class repeat factors {'pole': 1.04, 'vehicle': 1.0, 'log': 1.0, 'sign': 1.45, 'rock': 1.0}
+15:54:41 smoke_terradetr_rf {"epoch": 1, "loss": 9.7975, "terrain_ce": 2.2484, "val_raw": 0.0008, "val_raw_recall": 0.0, "train_s": 15.6676, "iters": 15, "lr": 0.0, "skipped_nonfinite": 0, "val_ema": 0.0008, "val_ema_recall": 0.0, "val_sel": 0.0008, "epoch_s": 22.1285}
+15:54:44 smoke_terradetr_rf SMOKE {"key": "terradetr_rf", "sec_per_iter_bs8": 1.0445053577423096, "est_epoch_min": 6.893735361099243, "val_ap_after_30it": 0.0008326189645680455, "peak_mem_GB": 4.733838848, "n_flip_preds": 32, "first_pred_k": 100, "skipped_nonfinite": 0, "minutes": 0.9967920263608296, "tcm_film_nonzero_after_train": 2.830284357070923}
+15:54:44 job time min 1.0 smoke_terradetr_rf
+--- RESULT smoke_terradetr_rf/result.json
+{"key":"terradetr_rf","sec_per_iter_bs8":1.0445053577423096,"est_epoch_min":6.893735361099243,"val_ap_after_30it":0.0008326189645680455,"peak_mem_GB":4.733838848,"n_flip_preds":32,"first_pred_k":100,"skipped_nonfinite":0,"minutes":0.9967920263608296,"tcm_film_nonzero_after_train":2.830284357070923}
+
+====================================================================================================
+== RUN smoke_tr_rellis   |   smoke6 (smoke test smoke6, gpu1.log)
+====================================================================================================
+15:54:08 rfdetr matcher: scipy linear_sum_assignment (torch_linear_assignment missing)
+15:54:18 rfdetr ? num_classes 9 resolution 448 loss weights {'loss_ce': 1.0, 'loss_bbox': 5.0, 'loss_giou': 2.0}
+15:54:20 smoke_tr_rellis/ft init from checkpoint: loaded 488 tensors; missing 0
+15:55:11 smoke_tr_rellis/ft {"epoch": 1, "loss": 8.5746, "terrain_ce": 0.0, "val_raw": 0.1975, "val_raw_recall": 0.2836, "train_s": 19.4339, "iters": 20, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.1975, "epoch_s": 51.0155}
+15:55:23 smoke_tr_rellis val AP50 0.1975 recall 0.2836
+15:57:03 smoke_tr_rellis test AP50 0.1813 recall 0.1798
+15:57:36 smoke_tr_rellis DONE transfer test AP50 0.1813
+15:57:36 job time min 3.9 smoke_tr_rellis
+--- RESULT smoke_tr_rellis/result.json
+{"key":"rf_detr","lr":0.0002,"seed":0,"cfg":{"tcm":false,"rfs":false,"ssa":false,"ema":false},"best_val":0.19749522462053237,"best_epoch":1,"best_val_raw":0.19749522462053237,"best_epoch_raw":1,"stopped_by":"max_epochs","minutes":1.3091067592302958,"skipped_nonfinite":0,"iters_per_epoch":302,"eval":{"val":{"mAP50":0.19749522462053237,"recall":0.28363047001620745,"precision":0.7822164948453608,"ap":[0.0001423960508828555,NaN,NaN,NaN,0.0,0.9518323388101546,NaN,0.027202822811486338,0.00829856543013805]},"test":{"mAP50":0.18127486232079754,"recall":0.17975415762834418,"precision":0.6116546150574224,"ap":[0.3952507609662481,0.19180657287692035,0.03805949248691341,4.42411922921717e-05,0.0,0.9819362051120708,0.003022632126263782,0.0021377389143005703,0.01921611721216847]}},"job":{"type":"transfer","key":"rf_detr","dataset":"rellis","init_run":"rf_detr","lr":0.0002,"epochs":1,"name":"smoke_tr_rellis","max_iters":20},"names":["pole","vehicle","object","building","log","person","fence","barrier","rubble"]}
+
+====================================================================================================
+== RUN smoke_tr_goose   |   smoke6 (smoke test smoke6, gpu1.log)
+====================================================================================================
+15:57:51 smoke_tr_goose/ft init from checkpoint: loaded 530 tensors; missing 0
+15:58:11 smoke_tr_goose/ft {"epoch": 1, "loss": 3.357, "terrain_ce": 0.0, "val_raw": 0.0401, "val_raw_recall": 0.1581, "train_s": 9.7967, "iters": 20, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.0401, "epoch_s": 19.8124}
+15:58:14 smoke_tr_goose val AP50 0.0401 recall 0.1581
+15:58:49 smoke_tr_goose test AP50 0.0443 recall 0.1895
+15:58:57 smoke_tr_goose DONE transfer test AP50 0.0443
+15:58:57 job time min 1.3 smoke_tr_goose
+--- RESULT smoke_tr_goose/result.json
+{"key":"detr_r50","lr":0.0001,"seed":0,"cfg":{"tcm":false,"rfs":false,"ssa":false,"ema":false},"best_val":0.04008767508777435,"best_epoch":1,"best_val_raw":0.04008767508777435,"best_epoch_raw":1,"stopped_by":"max_epochs","minutes":0.44616463979085286,"skipped_nonfinite":0,"iters_per_epoch":481,"eval":{"val":{"mAP50":0.04008767508777435,"recall":0.15810276679841898,"precision":0.13096270598438856,"ap":[0.006925776266166056,0.2733018489621541,0.0,NaN,0.0,0.0,0.00038610038610038615,0.0,NaN]},"test":{"mAP50":0.044327757829362754,"recall":0.1894766302826756,"precision":0.17774709015584927,"ap":[0.003205884682049606,0.30425636548388363,0.0,NaN,0.0,0.0,0.00046456491093169297,0.002367489728674287,NaN]}},"job":{"type":"transfer","key":"detr_r50","dataset":"goose","init_run":"detr_r50","lr":0.0001,"epochs":1,"name":"smoke_tr_goose","max_iters":20},"names":["pole","vehicle","object","log","bicycle","person","sign","rock","picnic-table"]}
+
+====================================================================================================
+== RUN terradetr_rf   |   w2b (transdet-w2b, gpu0.log)
+== job: {"type": "main", "key": "terradetr_rf", "name": "terradetr_rf"}   (plan file wave2_B.json)
+====================================================================================================
+16:13:31 rfdetr matcher: scipy linear_sum_assignment (torch_linear_assignment missing)
+16:13:43 rfdetr ? num_classes 9 resolution 448 loss weights {'loss_ce': 1.0, 'loss_bbox': 5.0, 'loss_giou': 2.0}
+16:13:44 TCM attached rfdetr levels [(1, 256, 32, 32)]
+16:13:44 terradetr_rf/tune5e-05 RFS class repeat factors {'pole': 1.0, 'vehicle': 1.0, 'object': 1.0, 'log': 1.0, 'bicycle': 12.59, 'person': 2.63, 'sign': 1.52, 'rock': 1.0, 'picnic-table': 1.0}
+16:17:26 terradetr_rf/tune5e-05 {"epoch": 1, "loss": 8.3773, "terrain_ce": 1.6455, "val_raw": 0.4383, "val_raw_recall": 0.3765, "train_s": 178.963, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_ema": 0.4403, "val_ema_recall": 0.3798, "val_sel": 0.4403, "epoch_s": 222.6777}
+16:20:43 terradetr_rf/tune5e-05 {"epoch": 2, "loss": 7.101, "terrain_ce": 1.2563, "val_raw": 0.4688, "val_raw_recall": 0.4801, "train_s": 176.3212, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_ema": 0.4701, "val_ema_recall": 0.4859, "val_sel": 0.4701, "epoch_s": 196.0703}
+16:23:59 terradetr_rf/tune5e-05 {"epoch": 3, "loss": 6.7272, "terrain_ce": 1.1488, "val_raw": 0.5031, "val_raw_recall": 0.5182, "train_s": 177.7147, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_ema": 0.5015, "val_ema_recall": 0.5149, "val_sel": 0.5015, "epoch_s": 196.3711}
+16:27:15 terradetr_rf/tune5e-05 {"epoch": 4, "loss": 6.5794, "terrain_ce": 1.0877, "val_raw": 0.4941, "val_raw_recall": 0.5075, "train_s": 177.8016, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_ema": 0.4939, "val_ema_recall": 0.51, "val_sel": 0.4939, "epoch_s": 196.2503}
+16:27:15 terradetr_rf TUNE lr 5e-05 best val AP50 0.5015
+16:27:16 rfdetr matcher: scipy linear_sum_assignment (torch_linear_assignment missing)
+16:27:20 rfdetr ? num_classes 9 resolution 448 loss weights {'loss_ce': 1.0, 'loss_bbox': 5.0, 'loss_giou': 2.0}
+16:27:21 TCM attached rfdetr levels [(1, 256, 32, 32)]
+16:27:21 terradetr_rf/tune0.0001 RFS class repeat factors {'pole': 1.0, 'vehicle': 1.0, 'object': 1.0, 'log': 1.0, 'bicycle': 12.59, 'person': 2.63, 'sign': 1.52, 'rock': 1.0, 'picnic-table': 1.0}
+16:30:37 terradetr_rf/tune0.0001 {"epoch": 1, "loss": 8.1243, "terrain_ce": 1.5526, "val_raw": 0.4661, "val_raw_recall": 0.4303, "train_s": 178.3512, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_ema": 0.4663, "val_ema_recall": 0.4187, "val_sel": 0.4663, "epoch_s": 196.6143}
+16:33:56 terradetr_rf/tune0.0001 {"epoch": 2, "loss": 6.8168, "terrain_ce": 0.9572, "val_raw": 0.4793, "val_raw_recall": 0.4619, "train_s": 180.0774, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_ema": 0.4758, "val_ema_recall": 0.4668, "val_sel": 0.4758, "epoch_s": 198.6295}
+16:37:14 terradetr_rf/tune0.0001 {"epoch": 3, "loss": 6.3852, "terrain_ce": 0.6638, "val_raw": 0.5042, "val_raw_recall": 0.5282, "train_s": 179.129, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_ema": 0.5016, "val_ema_recall": 0.5265, "val_sel": 0.5016, "epoch_s": 197.9069}
+16:40:31 terradetr_rf/tune0.0001 {"epoch": 4, "loss": 6.1784, "terrain_ce": 0.5965, "val_raw": 0.5078, "val_raw_recall": 0.5158, "train_s": 178.4323, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_ema": 0.5074, "val_ema_recall": 0.5133, "val_sel": 0.5074, "epoch_s": 197.1885}
+16:40:31 terradetr_rf TUNE lr 0.0001 best val AP50 0.5074
+16:40:32 rfdetr matcher: scipy linear_sum_assignment (torch_linear_assignment missing)
+16:40:36 rfdetr ? num_classes 9 resolution 448 loss weights {'loss_ce': 1.0, 'loss_bbox': 5.0, 'loss_giou': 2.0}
+16:40:37 TCM attached rfdetr levels [(1, 256, 32, 32)]
+16:40:37 terradetr_rf/tune0.0002 RFS class repeat factors {'pole': 1.0, 'vehicle': 1.0, 'object': 1.0, 'log': 1.0, 'bicycle': 12.59, 'person': 2.63, 'sign': 1.52, 'rock': 1.0, 'picnic-table': 1.0}
+16:43:55 terradetr_rf/tune0.0002 {"epoch": 1, "loss": 7.9905, "terrain_ce": 1.3913, "val_raw": 0.4674, "val_raw_recall": 0.4378, "train_s": 179.4183, "iters": 396, "lr": 0.0002, "skipped_nonfinite": 0, "val_ema": 0.465, "val_ema_recall": 0.4245, "val_sel": 0.465, "epoch_s": 197.9425}
+16:47:14 terradetr_rf/tune0.0002 {"epoch": 2, "loss": 6.8205, "terrain_ce": 0.6111, "val_raw": 0.4579, "val_raw_recall": 0.4295, "train_s": 180.8643, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_ema": 0.4571, "val_ema_recall": 0.4287, "val_sel": 0.4571, "epoch_s": 199.3311}
+16:50:34 terradetr_rf/tune0.0002 {"epoch": 3, "loss": 6.3381, "terrain_ce": 0.4344, "val_raw": 0.5041, "val_raw_recall": 0.5431, "train_s": 181.0145, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_ema": 0.5007, "val_ema_recall": 0.5439, "val_sel": 0.5007, "epoch_s": 200.0531}
+16:53:53 terradetr_rf/tune0.0002 {"epoch": 4, "loss": 6.0057, "terrain_ce": 0.3962, "val_raw": 0.5255, "val_raw_recall": 0.5464, "train_s": 182.6669, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_ema": 0.525, "val_ema_recall": 0.5464, "val_sel": 0.525, "epoch_s": 198.8124}
+16:53:53 terradetr_rf TUNE lr 0.0002 best val AP50 0.5250
+16:53:54 rfdetr matcher: scipy linear_sum_assignment (torch_linear_assignment missing)
+16:53:58 rfdetr ? num_classes 9 resolution 448 loss weights {'loss_ce': 1.0, 'loss_bbox': 5.0, 'loss_giou': 2.0}
+16:53:58 TCM attached rfdetr levels [(1, 256, 32, 32)]
+16:53:59 terradetr_rf/final RFS class repeat factors {'pole': 1.0, 'vehicle': 1.0, 'object': 1.0, 'log': 1.0, 'bicycle': 12.59, 'person': 2.63, 'sign': 1.52, 'rock': 1.0, 'picnic-table': 1.0}
+16:57:18 terradetr_rf/final {"epoch": 1, "loss": 8.0238, "terrain_ce": 1.4022, "val_raw": 0.4366, "val_raw_recall": 0.4229, "train_s": 181.2996, "iters": 396, "lr": 0.0002, "skipped_nonfinite": 0, "val_ema": 0.4473, "val_ema_recall": 0.4187, "val_sel": 0.4473, "epoch_s": 199.2218}
+17:00:39 terradetr_rf/final {"epoch": 2, "loss": 6.9837, "terrain_ce": 0.6402, "val_raw": 0.4287, "val_raw_recall": 0.4585, "train_s": 180.9891, "iters": 396, "lr": 0.0002, "skipped_nonfinite": 0, "val_ema": 0.44, "val_ema_recall": 0.4594, "val_sel": 0.44, "epoch_s": 200.8219}
+17:03:59 terradetr_rf/final {"epoch": 3, "loss": 6.7054, "terrain_ce": 0.4163, "val_raw": 0.4515, "val_raw_recall": 0.4801, "train_s": 180.0835, "iters": 396, "lr": 0.0002, "skipped_nonfinite": 0, "val_ema": 0.463, "val_ema_recall": 0.4751, "val_sel": 0.463, "epoch_s": 200.2554}
+17:07:18 terradetr_rf/final {"epoch": 4, "loss": 6.4416, "terrain_ce": 0.3459, "val_raw": 0.5081, "val_raw_recall": 0.4859, "train_s": 180.8996, "iters": 396, "lr": 0.0002, "skipped_nonfinite": 0, "val_ema": 0.5054, "val_ema_recall": 0.4627, "val_sel": 0.5054, "epoch_s": 199.3559}
+17:10:38 terradetr_rf/final {"epoch": 5, "loss": 6.3048, "terrain_ce": 0.2803, "val_raw": 0.4591, "val_raw_recall": 0.4561, "train_s": 181.049, "iters": 396, "lr": 0.0002, "skipped_nonfinite": 0, "val_ema": 0.4882, "val_ema_recall": 0.4652, "val_sel": 0.4882, "epoch_s": 199.4398}
+17:13:57 terradetr_rf/final {"epoch": 6, "loss": 6.1247, "terrain_ce": 0.2415, "val_raw": 0.4928, "val_raw_recall": 0.51, "train_s": 180.5491, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_ema": 0.5083, "val_ema_recall": 0.5083, "val_sel": 0.5083, "epoch_s": 199.3222}
+17:17:17 terradetr_rf/final {"epoch": 7, "loss": 6.0051, "terrain_ce": 0.2292, "val_raw": 0.4955, "val_raw_recall": 0.4859, "train_s": 180.7226, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_ema": 0.5307, "val_ema_recall": 0.5265, "val_sel": 0.5307, "epoch_s": 199.4658}
+17:20:36 terradetr_rf/final {"epoch": 8, "loss": 5.8561, "terrain_ce": 0.2073, "val_raw": 0.5148, "val_raw_recall": 0.4784, "train_s": 180.5518, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_ema": 0.5298, "val_ema_recall": 0.5207, "val_sel": 0.5298, "epoch_s": 199.1284}
+17:23:56 terradetr_rf/final {"epoch": 9, "loss": 5.6963, "terrain_ce": 0.1858, "val_raw": 0.5474, "val_raw_recall": 0.5058, "train_s": 181.2206, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_ema": 0.5481, "val_ema_recall": 0.5464, "val_sel": 0.5481, "epoch_s": 199.8567}
+17:27:15 terradetr_rf/final {"epoch": 10, "loss": 5.579, "terrain_ce": 0.158, "val_raw": 0.5214, "val_raw_recall": 0.5556, "train_s": 181.6555, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_ema": 0.5377, "val_ema_recall": 0.5448, "val_sel": 0.5377, "epoch_s": 199.9047}
+17:30:35 terradetr_rf/final {"epoch": 11, "loss": 5.3678, "terrain_ce": 0.1278, "val_raw": 0.5648, "val_raw_recall": 0.5431, "train_s": 181.5601, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_ema": 0.5652, "val_ema_recall": 0.5697, "val_sel": 0.5652, "epoch_s": 200.0733}
+17:33:58 terradetr_rf/final {"epoch": 12, "loss": 5.2595, "terrain_ce": 0.1485, "val_raw": 0.5417, "val_raw_recall": 0.5489, "train_s": 184.1591, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_ema": 0.5554, "val_ema_recall": 0.5514, "val_sel": 0.5554, "epoch_s": 202.3413}
+17:37:19 terradetr_rf/final {"epoch": 13, "loss": 5.1006, "terrain_ce": 0.1488, "val_raw": 0.5602, "val_raw_recall": 0.5788, "train_s": 183.0385, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_ema": 0.5691, "val_ema_recall": 0.5614, "val_sel": 0.5691, "epoch_s": 201.4823}
+17:40:48 terradetr_rf/final {"epoch": 14, "loss": 5.0762, "terrain_ce": 0.1304, "val_raw": 0.5593, "val_raw_recall": 0.5531, "train_s": 189.0784, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_ema": 0.5581, "val_ema_recall": 0.563, "val_sel": 0.5581, "epoch_s": 209.1557}
+17:44:11 terradetr_rf/final {"epoch": 15, "loss": 5.0363, "terrain_ce": 0.1149, "val_raw": 0.559, "val_raw_recall": 0.5547, "train_s": 182.1634, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_ema": 0.5574, "val_ema_recall": 0.5572, "val_sel": 0.5574, "epoch_s": 202.2703}
+17:47:31 terradetr_rf/final {"epoch": 16, "loss": 5.0414, "terrain_ce": 0.143, "val_raw": 0.5594, "val_raw_recall": 0.558, "train_s": 180.3574, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_ema": 0.5587, "val_ema_recall": 0.5597, "val_sel": 0.5587, "epoch_s": 200.498}
+17:47:42 terradetr_rf val AP50 0.5691 recall 0.5614
+17:48:13 terradetr_rf calib AP50 0.4023 recall 0.5328
+17:48:48 terradetr_rf shift AP50 0.4202 recall 0.5851
+17:49:13 raw val AP50 0.5648 recall 0.5431
+17:49:42 raw calib AP50 0.3845 recall 0.5167
+17:50:18 raw shift AP50 0.3989 recall 0.5784
+17:50:32 terradetr_rf DONE lr 0.0002 best ep 13 val 0.5691 calib 0.4023 shift 0.4202
+17:50:32 job time min 97.4 terradetr_rf
+--- RESULT terradetr_rf/result.json
+{"key":"terradetr_rf","lr":0.0002,"seed":0,"cfg":{"tcm":true,"rfs":true,"ssa":true,"ema":true},"best_val":0.5690937636410441,"best_epoch":13,"best_val_raw":0.564792126707634,"best_epoch_raw":11,"stopped_by":"max_epochs","minutes":53.62401938041051,"skipped_nonfinite":0,"iters_per_epoch":396,"tune":[{"lr":5e-05,"best_val":0.5015442008242049,"best_epoch":3,"minutes":14.150895643234254},{"lr":0.0001,"best_val":0.5074485883292809,"best_epoch":4,"minutes":13.254724371433259},{"lr":0.0002,"best_val":0.5249513996691703,"best_epoch":4,"minutes":13.349533744653066}],"chosen_lr":0.0002,"eval":{"val":{"mAP50":0.5690937636410441,"recall":0.5613598673300166,"precision":0.5827395091053048,"ap":[0.6717730592542064,0.8421898224802551,0.4446444807142662,0.38916341392736187,NaN,0.7610492681921254,0.4033815576971211,0.47145474322197334,NaN]},"calib":{"mAP50":0.4022507603516843,"recall":0.5327653997378768,"precision":0.6202485380116959,"ap":[0.3319685017227565,0.8612380209605737,0.16563815578118773,0.31485354472097926,0.017045454545454544,0.9204919193426788,0.43621211570593765,0.1705583700339061,NaN]},"shift":{"mAP50":0.42018949762069036,"recall":0.5850860420650096,"precision":0.6993355481727574,"ap":[0.4324969232293539,0.8131397400469667,0.4708809056420513,0.2524974147821739,0.009090909090909092,0.6193231764250414,0.0597071506238063,0.2526633400929842,0.8719059186529265]}},"job":{"type":"main","key":"terradetr_rf","name":"terradetr_rf"}}
+--- RESULT terradetr_rf/raw/eval.json
+{"val":{"mAP50":0.564792126707634,"recall":0.543117744610282,"precision":0.6060100166944908,"ap":[0.6776113072021346,0.8193009224692367,0.4262429753674142,0.3730266877759254,NaN,0.7460988623779322,0.3897621545102253,0.5215019772505698,NaN]},"calib":{"mAP50":0.3845021648159108,"recall":0.5167103538663171,"precision":0.6201996927803379,"ap":[0.3228904588800343,0.861338563933004,0.18473222502581385,0.30718107707784315,0.009219245174301354,0.918158567774936,0.3460908694976127,0.1264063111637413,NaN]},"shift":{"mAP50":0.3989308182996137,"recall":0.5783938814531548,"precision":0.7054525014052838,"ap":[0.4205552908916401,0.8155353667957415,0.4682984684239928,0.2573465013233743,0.004545454545454546,0.5958612369920405,0.04963090134258587,0.09628175566937186,0.8823223887123217]}}
+
+====================================================================================================
+== RUN terradetr_rf_s1   |   w2b (transdet-w2b, gpu0.log)
+== job: {"type": "seed", "key": "terradetr_rf", "lr": "from:terradetr_rf", "seed": 1, "name": "terradetr_rf_s1"}   (plan file wave2_B.json)
+====================================================================================================
+17:50:38 lr from terradetr_rf 0.0002
+17:50:38 rfdetr matcher: scipy linear_sum_assignment (torch_linear_assignment missing)
+17:50:43 rfdetr ? num_classes 9 resolution 448 loss weights {'loss_ce': 1.0, 'loss_bbox': 5.0, 'loss_giou': 2.0}
+17:50:43 TCM attached rfdetr levels [(1, 256, 32, 32)]
+17:50:43 terradetr_rf_s1/final RFS class repeat factors {'pole': 1.0, 'vehicle': 1.0, 'object': 1.0, 'log': 1.0, 'bicycle': 12.59, 'person': 2.63, 'sign': 1.52, 'rock': 1.0, 'picnic-table': 1.0}
+17:54:02 terradetr_rf_s1/final {"epoch": 1, "loss": 8.0429, "terrain_ce": 1.3709, "val_raw": 0.3976, "val_raw_recall": 0.4163, "train_s": 178.2218, "iters": 396, "lr": 0.0002, "skipped_nonfinite": 0, "val_ema": 0.3987, "val_ema_recall": 0.4055, "val_sel": 0.3987, "epoch_s": 198.8718}
+17:57:23 terradetr_rf_s1/final {"epoch": 2, "loss": 7.1195, "terrain_ce": 0.6264, "val_raw": 0.4719, "val_raw_recall": 0.4793, "train_s": 180.6769, "iters": 396, "lr": 0.0002, "skipped_nonfinite": 0, "val_ema": 0.4769, "val_ema_recall": 0.4959, "val_sel": 0.4769, "epoch_s": 200.9191}
+18:00:44 terradetr_rf_s1/final {"epoch": 3, "loss": 6.7459, "terrain_ce": 0.4506, "val_raw": 0.4804, "val_raw_recall": 0.5381, "train_s": 180.945, "iters": 396, "lr": 0.0002, "skipped_nonfinite": 0, "val_ema": 0.4778, "val_ema_recall": 0.5182, "val_sel": 0.4778, "epoch_s": 201.206}
+18:04:05 terradetr_rf_s1/final {"epoch": 4, "loss": 6.5156, "terrain_ce": 0.3398, "val_raw": 0.4919, "val_raw_recall": 0.4842, "train_s": 179.9607, "iters": 396, "lr": 0.0002, "skipped_nonfinite": 0, "val_ema": 0.4838, "val_ema_recall": 0.4959, "val_sel": 0.4838, "epoch_s": 200.7842}
+18:07:25 terradetr_rf_s1/final {"epoch": 5, "loss": 6.2484, "terrain_ce": 0.2586, "val_raw": 0.4832, "val_raw_recall": 0.4818, "train_s": 180.3648, "iters": 396, "lr": 0.0002, "skipped_nonfinite": 0, "val_ema": 0.4877, "val_ema_recall": 0.5017, "val_sel": 0.4877, "epoch_s": 200.2663}
+18:10:46 terradetr_rf_s1/final {"epoch": 6, "loss": 6.1225, "terrain_ce": 0.2543, "val_raw": 0.535, "val_raw_recall": 0.4876, "train_s": 180.5785, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_ema": 0.5493, "val_ema_recall": 0.5066, "val_sel": 0.5493, "epoch_s": 201.0279}
+18:14:12 terradetr_rf_s1/final {"epoch": 7, "loss": 5.9915, "terrain_ce": 0.2261, "val_raw": 0.5298, "val_raw_recall": 0.5075, "train_s": 185.9187, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_ema": 0.5395, "val_ema_recall": 0.5191, "val_sel": 0.5395, "epoch_s": 205.8477}
+18:17:32 terradetr_rf_s1/final {"epoch": 8, "loss": 5.8253, "terrain_ce": 0.1922, "val_raw": 0.5329, "val_raw_recall": 0.4809, "train_s": 180.2733, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_ema": 0.5528, "val_ema_recall": 0.5348, "val_sel": 0.5528, "epoch_s": 200.1841}
+18:20:54 terradetr_rf_s1/final {"epoch": 9, "loss": 5.6986, "terrain_ce": 0.1969, "val_raw": 0.5231, "val_raw_recall": 0.5779, "train_s": 180.868, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_ema": 0.547, "val_ema_recall": 0.5539, "val_sel": 0.547, "epoch_s": 201.1032}
+18:24:15 terradetr_rf_s1/final {"epoch": 10, "loss": 5.6099, "terrain_ce": 0.1801, "val_raw": 0.5503, "val_raw_recall": 0.5332, "train_s": 180.7122, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_ema": 0.5632, "val_ema_recall": 0.5556, "val_sel": 0.5632, "epoch_s": 201.1118}
+18:27:35 terradetr_rf_s1/final {"epoch": 11, "loss": 5.3351, "terrain_ce": 0.1404, "val_raw": 0.5552, "val_raw_recall": 0.5879, "train_s": 180.0089, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_ema": 0.5636, "val_ema_recall": 0.5912, "val_sel": 0.5636, "epoch_s": 200.6715}
+18:30:56 terradetr_rf_s1/final {"epoch": 12, "loss": 5.247, "terrain_ce": 0.1295, "val_raw": 0.5563, "val_raw_recall": 0.5638, "train_s": 180.5133, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_ema": 0.5638, "val_ema_recall": 0.568, "val_sel": 0.5638, "epoch_s": 201.1067}
+18:34:17 terradetr_rf_s1/final {"epoch": 13, "loss": 5.1956, "terrain_ce": 0.1352, "val_raw": 0.5568, "val_raw_recall": 0.5846, "train_s": 180.5046, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_ema": 0.5485, "val_ema_recall": 0.5829, "val_sel": 0.5485, "epoch_s": 200.6201}
+18:37:37 terradetr_rf_s1/final {"epoch": 14, "loss": 5.0678, "terrain_ce": 0.1365, "val_raw": 0.5565, "val_raw_recall": 0.568, "train_s": 179.3405, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_ema": 0.5611, "val_ema_recall": 0.5746, "val_sel": 0.5611, "epoch_s": 199.9494}
+18:40:57 terradetr_rf_s1/final {"epoch": 15, "loss": 5.0981, "terrain_ce": 0.1206, "val_raw": 0.5583, "val_raw_recall": 0.5697, "train_s": 179.9068, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_ema": 0.5578, "val_ema_recall": 0.5688, "val_sel": 0.5578, "epoch_s": 200.1383}
+18:44:18 terradetr_rf_s1/final {"epoch": 16, "loss": 5.0235, "terrain_ce": 0.141, "val_raw": 0.5582, "val_raw_recall": 0.568, "train_s": 180.1512, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_ema": 0.5582, "val_ema_recall": 0.5705, "val_sel": 0.5582, "epoch_s": 200.3616}
+18:44:28 terradetr_rf_s1 val AP50 0.5638 recall 0.5680
+18:44:58 terradetr_rf_s1 calib AP50 0.3955 recall 0.5341
+18:45:32 terradetr_rf_s1 shift AP50 0.4008 recall 0.5727
+18:45:59 raw val AP50 0.5583 recall 0.5697
+18:46:33 raw calib AP50 0.4040 recall 0.5419
+18:47:12 raw shift AP50 0.4067 recall 0.5722
+18:47:29 terradetr_rf_s1 DONE lr 0.0002 best ep 12 val 0.5638 calib 0.3955 shift 0.4008
+18:47:29 job time min 56.9 terradetr_rf_s1
+--- RESULT terradetr_rf_s1/result.json
+{"key":"terradetr_rf","lr":0.0002,"seed":1,"cfg":{"tcm":true,"rfs":true,"ssa":true,"ema":true},"best_val":0.5637611711827376,"best_epoch":12,"best_val_raw":0.5583386466426526,"best_epoch_raw":15,"stopped_by":"early_stopping","minutes":53.662560439109804,"skipped_nonfinite":0,"iters_per_epoch":396,"tune":[],"chosen_lr":0.0002,"eval":{"val":{"mAP50":0.5637611711827376,"recall":0.5679933665008292,"precision":0.5755007704160247,"ap":[0.6985324858417759,0.8017772577891223,0.33767032719119267,0.3543848782513676,NaN,0.79007696007696,0.47757472379076044,0.48631156533798436,NaN]},"calib":{"mAP50":0.3954955084862575,"recall":0.5340760157273918,"precision":0.6232575201760822,"ap":[0.34089795879588736,0.8652353614075186,0.16473296266378218,0.32285191742161107,0.00933609958506224,0.8803676429633602,0.3772592497292339,0.2032828753236043,NaN]},"shift":{"mAP50":0.40083231230510485,"recall":0.5726577437858509,"precision":0.6898485698261357,"ap":[0.4425218511805717,0.7936590433325371,0.46272492458132364,0.24614046176750048,0.0,0.5295078127287366,0.04034223612967419,0.22875827961995382,0.863836201405646]}},"job":{"type":"seed","key":"terradetr_rf","lr":"from:terradetr_rf","seed":1,"name":"terradetr_rf_s1"}}
+--- RESULT terradetr_rf_s1/raw/eval.json
+{"val":{"mAP50":0.5583386466426526,"recall":0.5696517412935324,"precision":0.5599078341013825,"ap":[0.6942088158256144,0.7945776939742535,0.3393578044510443,0.34904131485020495,NaN,0.7722507607694241,0.4822226407678363,0.47671149586019157,NaN]},"calib":{"mAP50":0.40404814646678583,"recall":0.5419397116644823,"precision":0.6253623188405797,"ap":[0.3474915944403669,0.863020407534788,0.1755272469872216,0.3244436806423733,0.0015625,0.9119668560204868,0.41291618738858266,0.19545669872046745,NaN]},"shift":{"mAP50":0.4067198774699094,"recall":0.5721797323135756,"precision":0.6795580110497238,"ap":[0.43667145760873793,0.7789901191420097,0.45828229859991715,0.2470535348270469,0.0,0.5396317441054198,0.06537425424526645,0.2686532166224956,0.8658222720782909]}}
+
+====================================================================================================
+== RUN terradetr_rf_s2   |   w2b (transdet-w2b, gpu0.log)
+== job: {"type": "seed", "key": "terradetr_rf", "lr": "from:terradetr_rf", "seed": 2, "name": "terradetr_rf_s2"}   (plan file wave2_B.json)
+====================================================================================================
+18:47:30 lr from terradetr_rf 0.0002
+18:47:30 rfdetr matcher: scipy linear_sum_assignment (torch_linear_assignment missing)
+18:47:35 rfdetr ? num_classes 9 resolution 448 loss weights {'loss_ce': 1.0, 'loss_bbox': 5.0, 'loss_giou': 2.0}
+18:47:35 TCM attached rfdetr levels [(1, 256, 32, 32)]
+18:47:35 terradetr_rf_s2/final RFS class repeat factors {'pole': 1.0, 'vehicle': 1.0, 'object': 1.0, 'log': 1.0, 'bicycle': 12.59, 'person': 2.63, 'sign': 1.52, 'rock': 1.0, 'picnic-table': 1.0}
+18:50:47 terradetr_rf_s2/final {"epoch": 1, "loss": 7.9868, "terrain_ce": 1.3945, "val_raw": 0.408, "val_raw_recall": 0.4121, "train_s": 173.1864, "iters": 396, "lr": 0.0002, "skipped_nonfinite": 0, "val_ema": 0.4099, "val_ema_recall": 0.4013, "val_sel": 0.4099, "epoch_s": 191.1735}
+18:54:00 terradetr_rf_s2/final {"epoch": 2, "loss": 7.0147, "terrain_ce": 0.6248, "val_raw": 0.4659, "val_raw_recall": 0.3698, "train_s": 174.9534, "iters": 396, "lr": 0.0002, "skipped_nonfinite": 0, "val_ema": 0.4634, "val_ema_recall": 0.3881, "val_sel": 0.4634, "epoch_s": 193.176}
+18:57:12 terradetr_rf_s2/final {"epoch": 3, "loss": 6.7021, "terrain_ce": 0.3803, "val_raw": 0.5017, "val_raw_recall": 0.4619, "train_s": 174.7614, "iters": 396, "lr": 0.0002, "skipped_nonfinite": 0, "val_ema": 0.5, "val_ema_recall": 0.476, "val_sel": 0.5, "epoch_s": 192.5163}
+19:00:24 terradetr_rf_s2/final {"epoch": 4, "loss": 6.6001, "terrain_ce": 0.3038, "val_raw": 0.4622, "val_raw_recall": 0.4204, "train_s": 174.0029, "iters": 396, "lr": 0.0002, "skipped_nonfinite": 0, "val_ema": 0.4901, "val_ema_recall": 0.437, "val_sel": 0.4901, "epoch_s": 191.6036}
+19:03:36 terradetr_rf_s2/final {"epoch": 5, "loss": 6.3053, "terrain_ce": 0.2866, "val_raw": 0.4784, "val_raw_recall": 0.5257, "train_s": 174.7115, "iters": 396, "lr": 0.0002, "skipped_nonfinite": 0, "val_ema": 0.4956, "val_ema_recall": 0.5058, "val_sel": 0.4956, "epoch_s": 192.3097}
+19:06:48 terradetr_rf_s2/final {"epoch": 6, "loss": 6.1412, "terrain_ce": 0.2653, "val_raw": 0.4917, "val_raw_recall": 0.5174, "train_s": 174.389, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_ema": 0.5152, "val_ema_recall": 0.5124, "val_sel": 0.5152, "epoch_s": 191.8914}
+19:10:00 terradetr_rf_s2/final {"epoch": 7, "loss": 5.9744, "terrain_ce": 0.2375, "val_raw": 0.5468, "val_raw_recall": 0.4826, "train_s": 173.9804, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_ema": 0.557, "val_ema_recall": 0.5174, "val_sel": 0.557, "epoch_s": 191.6356}
+19:13:12 terradetr_rf_s2/final {"epoch": 8, "loss": 5.8188, "terrain_ce": 0.1939, "val_raw": 0.5612, "val_raw_recall": 0.5249, "train_s": 174.4118, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_ema": 0.578, "val_ema_recall": 0.5539, "val_sel": 0.578, "epoch_s": 192.1766}
+19:16:24 terradetr_rf_s2/final {"epoch": 9, "loss": 5.6805, "terrain_ce": 0.1805, "val_raw": 0.5304, "val_raw_recall": 0.4784, "train_s": 174.3744, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_ema": 0.5511, "val_ema_recall": 0.5348, "val_sel": 0.5511, "epoch_s": 192.0742}
+19:19:39 terradetr_rf_s2/final {"epoch": 10, "loss": 5.5308, "terrain_ce": 0.1711, "val_raw": 0.5399, "val_raw_recall": 0.5224, "train_s": 174.349, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_ema": 0.5486, "val_ema_recall": 0.5531, "val_sel": 0.5486, "epoch_s": 194.5311}
+19:22:49 terradetr_rf_s2/final {"epoch": 11, "loss": 5.3227, "terrain_ce": 0.167, "val_raw": 0.5816, "val_raw_recall": 0.5597, "train_s": 172.8886, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_ema": 0.5718, "val_ema_recall": 0.5464, "val_sel": 0.5718, "epoch_s": 190.3798}
+19:26:01 terradetr_rf_s2/final {"epoch": 12, "loss": 5.2605, "terrain_ce": 0.1366, "val_raw": 0.5624, "val_raw_recall": 0.5531, "train_s": 174.1553, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_ema": 0.566, "val_ema_recall": 0.5539, "val_sel": 0.566, "epoch_s": 191.5277}
+19:26:09 terradetr_rf_s2 val AP50 0.5780 recall 0.5539
+19:26:35 terradetr_rf_s2 calib AP50 0.4240 recall 0.5377
+19:27:04 terradetr_rf_s2 shift AP50 0.3870 recall 0.5770
+19:27:26 raw val AP50 0.5816 recall 0.5597
+19:27:51 raw calib AP50 0.4109 recall 0.5488
+19:28:21 raw shift AP50 0.3954 recall 0.5980
+19:28:34 terradetr_rf_s2 DONE lr 0.0002 best ep 8 val 0.5780 calib 0.4240 shift 0.3870
+19:28:34 job time min 41.1 terradetr_rf_s2
+--- RESULT terradetr_rf_s2/result.json
+{"key":"terradetr_rf","lr":0.0002,"seed":2,"cfg":{"tcm":true,"rfs":true,"ssa":true,"ema":true},"best_val":0.5779685727953767,"best_epoch":8,"best_val_raw":0.5816008657187839,"best_epoch_raw":11,"stopped_by":"early_stopping","minutes":38.511941814422606,"skipped_nonfinite":0,"iters_per_epoch":396,"tune":[],"chosen_lr":0.0002,"eval":{"val":{"mAP50":0.5779685727953767,"recall":0.5538971807628524,"precision":0.567359507313318,"ap":[0.6665328311595703,0.8206430132688233,0.4144244467983499,0.3526688641882476,NaN,0.8437696600710299,0.4991331157517603,0.44860807832985583,NaN]},"calib":{"mAP50":0.42397026314375696,"recall":0.5376802096985583,"precision":0.6032190342897131,"ap":[0.32425424441318873,0.871062034817502,0.15870436353170522,0.3133712341136682,0.0043859649122807015,0.917802292883409,0.5348831519466795,0.2672988185316223,NaN]},"shift":{"mAP50":0.386998798977438,"recall":0.5769598470363289,"precision":0.6392437404190087,"ap":[0.3897772190967003,0.7745306457530046,0.4771009940861069,0.23093175808742886,0.0006097560975609757,0.39834306984259676,0.07871060995741479,0.29933440960540836,0.8336507282707202]}},"job":{"type":"seed","key":"terradetr_rf","lr":"from:terradetr_rf","seed":2,"name":"terradetr_rf_s2"}}
+--- RESULT terradetr_rf_s2/raw/eval.json
+{"val":{"mAP50":0.5816008657187839,"recall":0.5597014925373134,"precision":0.525974025974026,"ap":[0.667594600484401,0.7954606024416233,0.41281790179184025,0.36992076531920615,NaN,0.816766180156273,0.47863634295403007,0.5300096668841133,NaN]},"calib":{"mAP50":0.4109480908013334,"recall":0.5488204456094364,"precision":0.5758176412289395,"ap":[0.30219052347227293,0.8804381293152868,0.17181088474357983,0.327414550415234,0.006949300699300699,0.9135458531238582,0.43638765474493035,0.24884782989620408,NaN]},"shift":{"mAP50":0.39540624825080706,"recall":0.5979923518164436,"precision":0.6529471544715447,"ap":[0.41089135892645257,0.7914644160248426,0.4774320927061143,0.26782296597412447,0.0,0.5474988717368916,0.04620971828959193,0.20246083267441556,0.8148759779248305]}}
+
+====================================================================================================
+== RUN terradetr_rf_no_tcm   |   w2b (transdet-w2b, gpu0.log)
+== job: {"type": "ablation", "key": "terradetr_rf", "lr": "from:terradetr_rf", "seed": 0, "cfg": {"tcm": false}, "name": "terradetr_rf_no_tcm"}   (plan file wave2_B.json)
+====================================================================================================
+19:28:35 lr from terradetr_rf 0.0002
+19:28:35 rfdetr matcher: scipy linear_sum_assignment (torch_linear_assignment missing)
+19:28:40 rfdetr ? num_classes 9 resolution 448 loss weights {'loss_ce': 1.0, 'loss_bbox': 5.0, 'loss_giou': 2.0}
+19:28:40 terradetr_rf_no_tcm/final RFS class repeat factors {'pole': 1.0, 'vehicle': 1.0, 'object': 1.0, 'log': 1.0, 'bicycle': 12.59, 'person': 2.63, 'sign': 1.52, 'rock': 1.0, 'picnic-table': 1.0}
+19:31:50 terradetr_rf_no_tcm/final {"epoch": 1, "loss": 7.7287, "terrain_ce": 0.0, "val_raw": 0.4412, "val_raw_recall": 0.427, "train_s": 171.9431, "iters": 396, "lr": 0.0002, "skipped_nonfinite": 0, "val_ema": 0.4488, "val_ema_recall": 0.4295, "val_sel": 0.4488, "epoch_s": 189.8453}
+19:35:01 terradetr_rf_no_tcm/final {"epoch": 2, "loss": 6.858, "terrain_ce": 0.0, "val_raw": 0.4183, "val_raw_recall": 0.4461, "train_s": 174.0222, "iters": 396, "lr": 0.0002, "skipped_nonfinite": 0, "val_ema": 0.4249, "val_ema_recall": 0.4444, "val_sel": 0.4249, "epoch_s": 191.4992}
+19:38:12 terradetr_rf_no_tcm/final {"epoch": 3, "loss": 6.5677, "terrain_ce": 0.0, "val_raw": 0.4949, "val_raw_recall": 0.5191, "train_s": 173.694, "iters": 396, "lr": 0.0002, "skipped_nonfinite": 0, "val_ema": 0.497, "val_ema_recall": 0.5249, "val_sel": 0.497, "epoch_s": 191.1608}
+19:41:23 terradetr_rf_no_tcm/final {"epoch": 4, "loss": 6.3637, "terrain_ce": 0.0, "val_raw": 0.4786, "val_raw_recall": 0.4627, "train_s": 173.016, "iters": 396, "lr": 0.0002, "skipped_nonfinite": 0, "val_ema": 0.4917, "val_ema_recall": 0.442, "val_sel": 0.4917, "epoch_s": 190.5822}
+19:44:34 terradetr_rf_no_tcm/final {"epoch": 5, "loss": 6.1786, "terrain_ce": 0.0, "val_raw": 0.469, "val_raw_recall": 0.4171, "train_s": 173.9509, "iters": 396, "lr": 0.0002, "skipped_nonfinite": 0, "val_ema": 0.4939, "val_ema_recall": 0.461, "val_sel": 0.4939, "epoch_s": 191.416}
+19:47:45 terradetr_rf_no_tcm/final {"epoch": 6, "loss": 6.0297, "terrain_ce": 0.0, "val_raw": 0.4589, "val_raw_recall": 0.5108, "train_s": 173.7966, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_ema": 0.4818, "val_ema_recall": 0.4992, "val_sel": 0.4818, "epoch_s": 191.1961}
+19:50:56 terradetr_rf_no_tcm/final {"epoch": 7, "loss": 5.9005, "terrain_ce": 0.0, "val_raw": 0.5002, "val_raw_recall": 0.5041, "train_s": 173.0293, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_ema": 0.5228, "val_ema_recall": 0.5299, "val_sel": 0.5228, "epoch_s": 190.7859}
+19:54:14 terradetr_rf_no_tcm/final {"epoch": 8, "loss": 5.7831, "terrain_ce": 0.0, "val_raw": 0.4985, "val_raw_recall": 0.4784, "train_s": 179.6338, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_ema": 0.5096, "val_ema_recall": 0.5075, "val_sel": 0.5096, "epoch_s": 197.4358}
+19:57:25 terradetr_rf_no_tcm/final {"epoch": 9, "loss": 5.6344, "terrain_ce": 0.0, "val_raw": 0.5179, "val_raw_recall": 0.4925, "train_s": 173.0125, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_ema": 0.5261, "val_ema_recall": 0.5149, "val_sel": 0.5261, "epoch_s": 190.8906}
+20:00:36 terradetr_rf_no_tcm/final {"epoch": 10, "loss": 5.5221, "terrain_ce": 0.0, "val_raw": 0.508, "val_raw_recall": 0.5083, "train_s": 173.8868, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_ema": 0.502, "val_ema_recall": 0.534, "val_sel": 0.502, "epoch_s": 191.4571}
+20:03:48 terradetr_rf_no_tcm/final {"epoch": 11, "loss": 5.3229, "terrain_ce": 0.0, "val_raw": 0.5133, "val_raw_recall": 0.5323, "train_s": 174.3789, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_ema": 0.5161, "val_ema_recall": 0.5406, "val_sel": 0.5161, "epoch_s": 192.1577}
+20:06:59 terradetr_rf_no_tcm/final {"epoch": 12, "loss": 5.222, "terrain_ce": 0.0, "val_raw": 0.5194, "val_raw_recall": 0.5332, "train_s": 172.9671, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_ema": 0.5233, "val_ema_recall": 0.5207, "val_sel": 0.5233, "epoch_s": 190.5894}
+20:10:11 terradetr_rf_no_tcm/final {"epoch": 13, "loss": 5.0557, "terrain_ce": 0.0, "val_raw": 0.5243, "val_raw_recall": 0.5224, "train_s": 174.0721, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_ema": 0.5244, "val_ema_recall": 0.5191, "val_sel": 0.5244, "epoch_s": 192.0443}
+20:10:20 terradetr_rf_no_tcm val AP50 0.5261 recall 0.5149
+20:10:45 terradetr_rf_no_tcm calib AP50 0.3853 recall 0.5229
+20:11:15 terradetr_rf_no_tcm shift AP50 0.3772 recall 0.5722
+20:11:37 raw val AP50 0.5243 recall 0.5224
+20:12:05 raw calib AP50 0.3902 recall 0.5220
+20:12:35 raw shift AP50 0.3980 recall 0.5793
+20:12:48 terradetr_rf_no_tcm DONE lr 0.0002 best ep 9 val 0.5261 calib 0.3853 shift 0.3772
+20:12:48 job time min 44.2 terradetr_rf_no_tcm
+--- RESULT terradetr_rf_no_tcm/result.json
+{"key":"terradetr_rf","lr":0.0002,"seed":0,"cfg":{"tcm":false,"rfs":true,"ssa":true,"ema":true},"best_val":0.5260866737672749,"best_epoch":9,"best_val_raw":0.5242885284696233,"best_epoch_raw":13,"stopped_by":"early_stopping","minutes":41.6028759042422,"skipped_nonfinite":0,"iters_per_epoch":396,"tune":[],"chosen_lr":0.0002,"eval":{"val":{"mAP50":0.5260866737672749,"recall":0.5149253731343284,"precision":0.5511551155115512,"ap":[0.6520974797542909,0.7789454344491318,0.39745021177192674,0.3433575996190982,NaN,0.6627298039927096,0.4379982809350074,0.4100279058487599,NaN]},"calib":{"mAP50":0.38534494828624444,"recall":0.5229357798165137,"precision":0.6105072463768116,"ap":[0.3028534087357272,0.8374906853215038,0.14570154941523972,0.32480340827981075,0.010223908216136194,0.9130434782608695,0.39923692317071086,0.14940622488995758,NaN]},"shift":{"mAP50":0.3772180691902273,"recall":0.5721797323135756,"precision":0.671343766864544,"ap":[0.4524200399870834,0.8020738883891574,0.46222789365625233,0.21534996404333145,0.004545454545454546,0.3808116497251057,0.0173715364773159,0.2089541904788114,0.8512080054095337]}},"job":{"type":"ablation","key":"terradetr_rf","lr":"from:terradetr_rf","seed":0,"cfg":{"tcm":false},"name":"terradetr_rf_no_tcm"}}
+--- RESULT terradetr_rf_no_tcm/raw/eval.json
+{"val":{"mAP50":0.5242885284696233,"recall":0.5223880597014925,"precision":0.5555555555555556,"ap":[0.6604284231805765,0.7686837727322507,0.3941280987156772,0.35415033109376826,NaN,0.7137799887799888,0.40622207598941085,0.37262700879569044,NaN]},"calib":{"mAP50":0.3901759718319774,"recall":0.5219528178243774,"precision":0.6035545883206384,"ap":[0.32735297309249145,0.8377624034401131,0.17800193058823247,0.32636675166546514,0.017588325652841783,0.9134067603494113,0.396251803759307,0.12467682610795688,NaN]},"shift":{"mAP50":0.3980444883931237,"recall":0.5793499043977055,"precision":0.6576719576719576,"ap":[0.4556646663421647,0.8130922665949829,0.46121791756179054,0.22601406238921581,0.0008064516129032258,0.5212450308686623,0.038113353762265954,0.20767038299924273,0.858576263406885]}}
+
+====================================================================================================
+== RUN terradetr_rf_no_rfs   |   w2b (transdet-w2b, gpu0.log)
+== job: {"type": "ablation", "key": "terradetr_rf", "lr": "from:terradetr_rf", "seed": 0, "cfg": {"rfs": false}, "name": "terradetr_rf_no_rfs"}   (plan file wave2_B.json)
+====================================================================================================
+20:12:48 lr from terradetr_rf 0.0002
+20:12:48 rfdetr matcher: scipy linear_sum_assignment (torch_linear_assignment missing)
+20:12:53 rfdetr ? num_classes 9 resolution 448 loss weights {'loss_ce': 1.0, 'loss_bbox': 5.0, 'loss_giou': 2.0}
+20:12:53 TCM attached rfdetr levels [(1, 256, 32, 32)]
+20:16:04 terradetr_rf_no_rfs/final {"epoch": 1, "loss": 8.0375, "terrain_ce": 1.3941, "val_raw": 0.4361, "val_raw_recall": 0.4536, "train_s": 172.8337, "iters": 396, "lr": 0.0002, "skipped_nonfinite": 0, "val_ema": 0.438, "val_ema_recall": 0.4428, "val_sel": 0.438, "epoch_s": 190.7534}
+20:19:15 terradetr_rf_no_rfs/final {"epoch": 2, "loss": 7.0295, "terrain_ce": 0.6584, "val_raw": 0.3768, "val_raw_recall": 0.461, "train_s": 174.0066, "iters": 396, "lr": 0.0002, "skipped_nonfinite": 0, "val_ema": 0.3753, "val_ema_recall": 0.4652, "val_sel": 0.3753, "epoch_s": 191.0512}
+20:22:27 terradetr_rf_no_rfs/final {"epoch": 3, "loss": 6.7468, "terrain_ce": 0.44, "val_raw": 0.4792, "val_raw_recall": 0.4842, "train_s": 174.3615, "iters": 396, "lr": 0.0002, "skipped_nonfinite": 0, "val_ema": 0.4734, "val_ema_recall": 0.4818, "val_sel": 0.4734, "epoch_s": 192.1311}
+20:25:41 terradetr_rf_no_rfs/final {"epoch": 4, "loss": 6.5376, "terrain_ce": 0.3306, "val_raw": 0.4733, "val_raw_recall": 0.4386, "train_s": 175.0072, "iters": 396, "lr": 0.0002, "skipped_nonfinite": 0, "val_ema": 0.4675, "val_ema_recall": 0.4362, "val_sel": 0.4675, "epoch_s": 193.8136}
+20:29:01 terradetr_rf_no_rfs/final {"epoch": 5, "loss": 6.3546, "terrain_ce": 0.2745, "val_raw": 0.4638, "val_raw_recall": 0.4096, "train_s": 180.6708, "iters": 396, "lr": 0.0002, "skipped_nonfinite": 0, "val_ema": 0.4824, "val_ema_recall": 0.4585, "val_sel": 0.4824, "epoch_s": 199.6207}
+20:32:21 terradetr_rf_no_rfs/final {"epoch": 6, "loss": 6.1606, "terrain_ce": 0.2394, "val_raw": 0.5286, "val_raw_recall": 0.5514, "train_s": 182.2211, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_ema": 0.5333, "val_ema_recall": 0.5498, "val_sel": 0.5333, "epoch_s": 200.0016}
+20:35:40 terradetr_rf_no_rfs/final {"epoch": 7, "loss": 6.0101, "terrain_ce": 0.2248, "val_raw": 0.5178, "val_raw_recall": 0.5332, "train_s": 181.5849, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_ema": 0.517, "val_ema_recall": 0.5017, "val_sel": 0.517, "epoch_s": 199.2461}
+20:38:59 terradetr_rf_no_rfs/final {"epoch": 8, "loss": 5.91, "terrain_ce": 0.1955, "val_raw": 0.5079, "val_raw_recall": 0.5249, "train_s": 181.0741, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_ema": 0.5258, "val_ema_recall": 0.5464, "val_sel": 0.5258, "epoch_s": 198.6572}
+20:42:18 terradetr_rf_no_rfs/final {"epoch": 9, "loss": 5.7003, "terrain_ce": 0.1841, "val_raw": 0.5352, "val_raw_recall": 0.558, "train_s": 181.5554, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_ema": 0.5373, "val_ema_recall": 0.5431, "val_sel": 0.5373, "epoch_s": 199.3901}
+20:45:38 terradetr_rf_no_rfs/final {"epoch": 10, "loss": 5.5893, "terrain_ce": 0.1601, "val_raw": 0.5448, "val_raw_recall": 0.563, "train_s": 182.0324, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_ema": 0.5507, "val_ema_recall": 0.5614, "val_sel": 0.5507, "epoch_s": 199.9881}
+20:48:59 terradetr_rf_no_rfs/final {"epoch": 11, "loss": 5.4123, "terrain_ce": 0.1551, "val_raw": 0.5484, "val_raw_recall": 0.524, "train_s": 182.3274, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_ema": 0.554, "val_ema_recall": 0.5647, "val_sel": 0.554, "epoch_s": 200.7421}
+20:52:18 terradetr_rf_no_rfs/final {"epoch": 12, "loss": 5.2758, "terrain_ce": 0.1408, "val_raw": 0.5576, "val_raw_recall": 0.5572, "train_s": 181.2424, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_ema": 0.5589, "val_ema_recall": 0.5638, "val_sel": 0.5589, "epoch_s": 199.0959}
+20:55:38 terradetr_rf_no_rfs/final {"epoch": 13, "loss": 5.1839, "terrain_ce": 0.1352, "val_raw": 0.5636, "val_raw_recall": 0.5705, "train_s": 181.5581, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_ema": 0.5637, "val_ema_recall": 0.5663, "val_sel": 0.5637, "epoch_s": 200.2058}
+20:59:00 terradetr_rf_no_rfs/final {"epoch": 14, "loss": 5.0939, "terrain_ce": 0.1158, "val_raw": 0.5679, "val_raw_recall": 0.5638, "train_s": 183.4465, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_ema": 0.5659, "val_ema_recall": 0.5647, "val_sel": 0.5659, "epoch_s": 201.6042}
+21:02:20 terradetr_rf_no_rfs/final {"epoch": 15, "loss": 5.0655, "terrain_ce": 0.1181, "val_raw": 0.5635, "val_raw_recall": 0.5647, "train_s": 182.0003, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_ema": 0.5666, "val_ema_recall": 0.568, "val_sel": 0.5666, "epoch_s": 200.2595}
+21:05:39 terradetr_rf_no_rfs/final {"epoch": 16, "loss": 5.049, "terrain_ce": 0.1273, "val_raw": 0.562, "val_raw_recall": 0.563, "train_s": 181.2627, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_ema": 0.564, "val_ema_recall": 0.5655, "val_sel": 0.564, "epoch_s": 199.0596}
+21:05:48 terradetr_rf_no_rfs val AP50 0.5666 recall 0.5680
+21:06:15 terradetr_rf_no_rfs calib AP50 0.4172 recall 0.5396
+21:06:52 terradetr_rf_no_rfs shift AP50 0.4121 recall 0.5774
+21:07:22 raw val AP50 0.5679 recall 0.5638
+21:07:55 raw calib AP50 0.4194 recall 0.5344
+21:08:35 raw shift AP50 0.4101 recall 0.5727
+21:08:46 terradetr_rf_no_rfs DONE lr 0.0002 best ep 15 val 0.5666 calib 0.4172 shift 0.4121
+21:08:46 job time min 56.0 terradetr_rf_no_rfs
+--- RESULT terradetr_rf_no_rfs/result.json
+{"key":"terradetr_rf","lr":0.0002,"seed":0,"cfg":{"tcm":true,"rfs":false,"ssa":true,"ema":true},"best_val":0.5666195301554413,"best_epoch":15,"best_val_raw":0.5678658303560472,"best_epoch_raw":14,"stopped_by":"max_epochs","minutes":52.84095277388891,"skipped_nonfinite":0,"iters_per_epoch":396,"tune":[],"chosen_lr":0.0002,"eval":{"val":{"mAP50":0.5666195301554413,"recall":0.5679933665008292,"precision":0.5800970873786407,"ap":[0.7134263369859191,0.7964098191897258,0.4191165389251213,0.4008508452422423,NaN,0.8023809523809524,0.40407710019256354,0.43007511817156413,NaN]},"calib":{"mAP50":0.41717001647666374,"recall":0.5396461336828309,"precision":0.6246833152370612,"ap":[0.3213698495418886,0.8762890324971877,0.17173012468821722,0.31045657310017727,0.012228260869565216,0.9136038307735411,0.5003617417085521,0.23132071863418088,NaN]},"shift":{"mAP50":0.4120993553217428,"recall":0.5774378585086042,"precision":0.6740780911062907,"ap":[0.4295556410981374,0.7771398727733867,0.47009386326039393,0.26012524106674484,0.0,0.6079925599226517,0.05936064289491242,0.2597619395994461,0.844864437280012]}},"job":{"type":"ablation","key":"terradetr_rf","lr":"from:terradetr_rf","seed":0,"cfg":{"rfs":false},"name":"terradetr_rf_no_rfs"}}
+--- RESULT terradetr_rf_no_rfs/raw/eval.json
+{"val":{"mAP50":0.5678658303560472,"recall":0.5638474295190713,"precision":0.5852272727272727,"ap":[0.7125130533401148,0.7927335453581035,0.41947625933388494,0.4038821839590467,NaN,0.8126745435016112,0.39658218837962467,0.4371990386199446,NaN]},"calib":{"mAP50":0.41936296375690163,"recall":0.5344036697247706,"precision":0.6279411764705882,"ap":[0.3262387238011486,0.8730241410912118,0.172153361546675,0.309215774717088,0.011479591836734693,0.9135390853795899,0.5144738840989845,0.23477914758378055,NaN]},"shift":{"mAP50":0.4100971215039674,"recall":0.5726577437858509,"precision":0.6765513454146074,"ap":[0.430107725656083,0.7749902110426138,0.4708030780982367,0.2598685784575745,0.0,0.5961873088457997,0.05900562623036752,0.2588371838211124,0.8410743813839192]}}
+
+====================================================================================================
+== RUN terradetr_rf_no_ssa   |   w2b (transdet-w2b, gpu0.log)
+== job: {"type": "ablation", "key": "terradetr_rf", "lr": "from:terradetr_rf", "seed": 0, "cfg": {"ssa": false}, "name": "terradetr_rf_no_ssa"}   (plan file wave2_B.json)
+====================================================================================================
+21:08:47 lr from terradetr_rf 0.0002
+21:08:47 rfdetr matcher: scipy linear_sum_assignment (torch_linear_assignment missing)
+21:08:52 rfdetr ? num_classes 9 resolution 448 loss weights {'loss_ce': 1.0, 'loss_bbox': 5.0, 'loss_giou': 2.0}
+21:08:52 TCM attached rfdetr levels [(1, 256, 32, 32)]
+21:08:52 terradetr_rf_no_ssa/final RFS class repeat factors {'pole': 1.0, 'vehicle': 1.0, 'object': 1.0, 'log': 1.0, 'bicycle': 12.59, 'person': 2.63, 'sign': 1.52, 'rock': 1.0, 'picnic-table': 1.0}
+21:12:15 terradetr_rf_no_ssa/final {"epoch": 1, "loss": 7.8821, "terrain_ce": 1.3874, "val_raw": 0.467, "val_raw_recall": 0.432, "train_s": 184.9046, "iters": 396, "lr": 0.0002, "skipped_nonfinite": 0, "val_ema": 0.4656, "val_ema_recall": 0.4262, "val_sel": 0.4656, "epoch_s": 203.0116}
+21:15:37 terradetr_rf_no_ssa/final {"epoch": 2, "loss": 6.6856, "terrain_ce": 0.5657, "val_raw": 0.4709, "val_raw_recall": 0.4602, "train_s": 182.9732, "iters": 396, "lr": 0.0002, "skipped_nonfinite": 0, "val_ema": 0.4758, "val_ema_recall": 0.4511, "val_sel": 0.4758, "epoch_s": 201.4285}
+21:18:58 terradetr_rf_no_ssa/final {"epoch": 3, "loss": 6.2283, "terrain_ce": 0.3592, "val_raw": 0.4891, "val_raw_recall": 0.5315, "train_s": 183.1528, "iters": 396, "lr": 0.0002, "skipped_nonfinite": 0, "val_ema": 0.4933, "val_ema_recall": 0.5265, "val_sel": 0.4933, "epoch_s": 201.0052}
+21:22:17 terradetr_rf_no_ssa/final {"epoch": 4, "loss": 5.901, "terrain_ce": 0.2957, "val_raw": 0.5227, "val_raw_recall": 0.5017, "train_s": 181.5259, "iters": 396, "lr": 0.0002, "skipped_nonfinite": 0, "val_ema": 0.5226, "val_ema_recall": 0.4801, "val_sel": 0.5226, "epoch_s": 199.4147}
+21:25:37 terradetr_rf_no_ssa/final {"epoch": 5, "loss": 5.6314, "terrain_ce": 0.2408, "val_raw": 0.4949, "val_raw_recall": 0.4851, "train_s": 181.8565, "iters": 396, "lr": 0.0002, "skipped_nonfinite": 0, "val_ema": 0.4953, "val_ema_recall": 0.4983, "val_sel": 0.4953, "epoch_s": 199.7614}
+21:28:56 terradetr_rf_no_ssa/final {"epoch": 6, "loss": 5.3329, "terrain_ce": 0.1753, "val_raw": 0.4889, "val_raw_recall": 0.5108, "train_s": 181.8488, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_ema": 0.5046, "val_ema_recall": 0.5216, "val_sel": 0.5046, "epoch_s": 199.4814}
+21:32:15 terradetr_rf_no_ssa/final {"epoch": 7, "loss": 5.0746, "terrain_ce": 0.1768, "val_raw": 0.524, "val_raw_recall": 0.5075, "train_s": 180.704, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_ema": 0.531, "val_ema_recall": 0.5207, "val_sel": 0.531, "epoch_s": 198.6679}
+21:35:35 terradetr_rf_no_ssa/final {"epoch": 8, "loss": 4.8635, "terrain_ce": 0.156, "val_raw": 0.5069, "val_raw_recall": 0.5008, "train_s": 181.3566, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_ema": 0.5125, "val_ema_recall": 0.5357, "val_sel": 0.5125, "epoch_s": 199.8073}
+21:38:54 terradetr_rf_no_ssa/final {"epoch": 9, "loss": 4.6132, "terrain_ce": 0.1429, "val_raw": 0.5072, "val_raw_recall": 0.5257, "train_s": 181.4235, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_ema": 0.5117, "val_ema_recall": 0.524, "val_sel": 0.5117, "epoch_s": 199.0105}
+21:42:13 terradetr_rf_no_ssa/final {"epoch": 10, "loss": 4.3935, "terrain_ce": 0.1137, "val_raw": 0.5028, "val_raw_recall": 0.5381, "train_s": 181.0112, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_ema": 0.5166, "val_ema_recall": 0.524, "val_sel": 0.5166, "epoch_s": 198.6522}
+21:45:32 terradetr_rf_no_ssa/final {"epoch": 11, "loss": 4.0597, "terrain_ce": 0.0838, "val_raw": 0.5219, "val_raw_recall": 0.5199, "train_s": 181.2919, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_ema": 0.5169, "val_ema_recall": 0.5249, "val_sel": 0.5169, "epoch_s": 199.5}
+21:45:41 terradetr_rf_no_ssa val AP50 0.5310 recall 0.5207
+21:46:07 terradetr_rf_no_ssa calib AP50 0.3847 recall 0.5357
+21:46:37 terradetr_rf_no_ssa shift AP50 0.3678 recall 0.5483
+21:47:00 raw val AP50 0.5240 recall 0.5075
+21:47:26 raw calib AP50 0.3861 recall 0.5203
+21:47:56 raw shift AP50 0.3610 recall 0.5153
+21:48:09 terradetr_rf_no_ssa DONE lr 0.0002 best ep 7 val 0.5310 calib 0.3847 shift 0.3678
+21:48:09 job time min 39.4 terradetr_rf_no_ssa
+--- RESULT terradetr_rf_no_ssa/result.json
+{"key":"terradetr_rf","lr":0.0002,"seed":0,"cfg":{"tcm":true,"rfs":true,"ssa":false,"ema":true},"best_val":0.5309982993288438,"best_epoch":7,"best_val_raw":0.5240099557287714,"best_epoch_raw":7,"stopped_by":"early_stopping","minutes":36.75449893871943,"skipped_nonfinite":0,"iters_per_epoch":396,"tune":[],"chosen_lr":0.0002,"eval":{"val":{"mAP50":0.5309982993288438,"recall":0.5207296849087893,"precision":0.5338461538461539,"ap":[0.6166738578916644,0.8094572188376313,0.3335819012665436,0.30449922615299324,NaN,0.731921485405806,0.4258654411010291,0.4949889646462392,NaN]},"calib":{"mAP50":0.38470249350779706,"recall":0.5357142857142857,"precision":0.6013208202989225,"ap":[0.3137954448006242,0.8579551026691041,0.15876398420652324,0.30061199100096747,0.005780346820809248,0.9146013312561959,0.40887662505245737,0.11723512225569485,NaN]},"shift":{"mAP50":0.3678187949966932,"recall":0.5482791586998088,"precision":0.6465753424657534,"ap":[0.3237088535648211,0.7424444322977274,0.4570080936307519,0.20684689617151225,0.011859649122807018,0.6240458536705504,0.03596620498229588,0.06266760294804263,0.8458215685817302]}},"job":{"type":"ablation","key":"terradetr_rf","lr":"from:terradetr_rf","seed":0,"cfg":{"ssa":false},"name":"terradetr_rf_no_ssa"}}
+--- RESULT terradetr_rf_no_ssa/raw/eval.json
+{"val":{"mAP50":0.5240099557287714,"recall":0.5074626865671642,"precision":0.548202614379085,"ap":[0.6184276841994039,0.7839687494193407,0.3206070026871315,0.30261790664804755,NaN,0.7379307932056445,0.41595856489067995,0.48855898905115225,NaN]},"calib":{"mAP50":0.3861304942550367,"recall":0.5203145478374837,"precision":0.6201262532491645,"ap":[0.33040922665705913,0.8441130337091258,0.15887776103115522,0.29393546550744776,0.028124999999999997,0.9177965398992001,0.39647326316247095,0.11931366407383474,NaN]},"shift":{"mAP50":0.3610454773114379,"recall":0.5152963671128107,"precision":0.6753168376584189,"ap":[0.3091401342569007,0.7268271593460423,0.44281481424792773,0.1968614954449046,0.003084004602991945,0.6341265269782856,0.02654118195770665,0.0650597372962324,0.8449542416719487]}}
+
+====================================================================================================
+== RUN terradetr_rf_rellis   |   w2b (transdet-w2b, gpu0.log)
+== job: {"type": "transfer", "key": "terradetr_rf", "dataset": "rellis", "init_run": "terradetr_rf", "lr": "from:terradetr_rf", "epochs": 6, "name": "terradetr_rf_rellis"}   (plan file wave2_B.json)
+====================================================================================================
+21:48:10 lr from terradetr_rf 0.0002
+21:48:10 rfdetr matcher: scipy linear_sum_assignment (torch_linear_assignment missing)
+21:48:15 rfdetr ? num_classes 9 resolution 448 loss weights {'loss_ce': 1.0, 'loss_bbox': 5.0, 'loss_giou': 2.0}
+21:48:15 TCM attached rfdetr levels [(1, 256, 32, 32)]
+21:48:17 terradetr_rf_rellis/ft init from checkpoint: loaded 496 tensors; missing 0
+21:48:17 terradetr_rf_rellis/ft RFS class repeat factors {'pole': 1.0, 'vehicle': 1.0, 'object': 1.0, 'building': 1.0, 'log': 1.03, 'person': 1.0, 'fence': 1.0, 'barrier': 1.0, 'rubble': 1.0}
+21:51:16 terradetr_rf_rellis/ft {"epoch": 1, "loss": 7.176, "terrain_ce": 1.3553, "val_raw": 0.4531, "val_raw_recall": 0.6045, "train_s": 151.5505, "iters": 302, "lr": 0.0002, "skipped_nonfinite": 0, "val_ema": 0.4493, "val_ema_recall": 0.6062, "val_sel": 0.4493, "epoch_s": 178.7179}
+21:54:17 terradetr_rf_rellis/ft {"epoch": 2, "loss": 5.991, "terrain_ce": 0.2961, "val_raw": 0.4275, "val_raw_recall": 0.6521, "train_s": 152.5631, "iters": 302, "lr": 0.0002, "skipped_nonfinite": 0, "val_ema": 0.4274, "val_ema_recall": 0.6494, "val_sel": 0.4274, "epoch_s": 181.4393}
+21:57:15 terradetr_rf_rellis/ft {"epoch": 3, "loss": 5.5242, "terrain_ce": 0.2395, "val_raw": 0.4205, "val_raw_recall": 0.5791, "train_s": 149.8826, "iters": 302, "lr": 0.0001, "skipped_nonfinite": 0, "val_ema": 0.421, "val_ema_recall": 0.5829, "val_sel": 0.421, "epoch_s": 177.8965}
+22:00:13 terradetr_rf_rellis/ft {"epoch": 4, "loss": 5.1433, "terrain_ce": 0.2188, "val_raw": 0.4347, "val_raw_recall": 0.6434, "train_s": 149.9302, "iters": 302, "lr": 0.0001, "skipped_nonfinite": 0, "val_ema": 0.4346, "val_ema_recall": 0.6348, "val_sel": 0.4346, "epoch_s": 178.1808}
+22:03:16 terradetr_rf_rellis/ft {"epoch": 5, "loss": 4.9091, "terrain_ce": 0.2077, "val_raw": 0.4477, "val_raw_recall": 0.6397, "train_s": 152.1984, "iters": 302, "lr": 0.0, "skipped_nonfinite": 0, "val_ema": 0.447, "val_ema_recall": 0.6407, "val_sel": 0.447, "epoch_s": 182.6767}
+22:06:25 terradetr_rf_rellis/ft {"epoch": 6, "loss": 4.8517, "terrain_ce": 0.1882, "val_raw": 0.4469, "val_raw_recall": 0.6343, "train_s": 157.0715, "iters": 302, "lr": 0.0, "skipped_nonfinite": 0, "val_ema": 0.4465, "val_ema_recall": 0.6353, "val_sel": 0.4465, "epoch_s": 189.0885}
+22:06:41 terradetr_rf_rellis val AP50 0.4493 recall 0.6062
+22:07:41 terradetr_rf_rellis test AP50 0.3056 recall 0.3138
+22:08:18 terradetr_rf_rellis DONE transfer test AP50 0.3056
+22:08:18 job time min 20.1 terradetr_rf_rellis
+--- RESULT terradetr_rf_rellis/result.json
+{"key":"terradetr_rf","lr":0.0002,"seed":0,"cfg":{"tcm":true,"rfs":true,"ssa":true,"ema":true},"best_val":0.4493384479079621,"best_epoch":1,"best_val_raw":0.4531224707099131,"best_epoch_raw":1,"stopped_by":"max_epochs","minutes":18.248263955116272,"skipped_nonfinite":0,"iters_per_epoch":302,"eval":{"val":{"mAP50":0.4493384479079621,"recall":0.6061588330632091,"precision":0.7477592829705506,"ap":[0.001131998254391019,NaN,NaN,NaN,0.17878764129365368,0.9880386423066143,NaN,0.6549458021510476,0.42378815553410387]},"test":{"mAP50":0.3055599946752659,"recall":0.3138105567606652,"precision":0.49540280210157617,"ap":[0.34378207837487945,0.28426655693901925,0.24036493250767718,0.00039223415537576595,0.11476547126583021,0.984576696410856,0.03200645074073992,0.17824644492436095,0.5716390867586543]}},"job":{"type":"transfer","key":"terradetr_rf","dataset":"rellis","init_run":"terradetr_rf","lr":"from:terradetr_rf","epochs":6,"name":"terradetr_rf_rellis"},"names":["pole","vehicle","object","building","log","person","fence","barrier","rubble"]}
+
+====================================================================================================
+== RUN terradetr_rf_goose   |   w2b (transdet-w2b, gpu0.log)
+== job: {"type": "transfer", "key": "terradetr_rf", "dataset": "goose", "init_run": "terradetr_rf", "lr": "from:terradetr_rf", "epochs": 6, "name": "terradetr_rf_goose"}   (plan file wave2_B.json)
+====================================================================================================
+22:08:19 lr from terradetr_rf 0.0002
+22:08:19 rfdetr matcher: scipy linear_sum_assignment (torch_linear_assignment missing)
+22:08:23 rfdetr ? num_classes 9 resolution 448 loss weights {'loss_ce': 1.0, 'loss_bbox': 5.0, 'loss_giou': 2.0}
+22:08:23 TCM attached rfdetr levels [(1, 256, 32, 32)]
+22:08:25 terradetr_rf_goose/ft init from checkpoint: loaded 496 tensors; missing 0
+22:08:25 terradetr_rf_goose/ft RFS class repeat factors {'pole': 1.0, 'vehicle': 1.0, 'object': 1.38, 'bicycle': 1.12, 'person': 1.0, 'sign': 1.0, 'rock': 1.08}
+22:12:20 terradetr_rf_goose/ft {"epoch": 1, "loss": 7.5803, "terrain_ce": 1.1502, "val_raw": 0.3332, "val_raw_recall": 0.3557, "train_s": 226.5409, "iters": 481, "lr": 0.0002, "skipped_nonfinite": 0, "val_ema": 0.328, "val_ema_recall": 0.3491, "val_sel": 0.328, "epoch_s": 234.9502}
+22:16:10 terradetr_rf_goose/ft {"epoch": 2, "loss": 6.8825, "terrain_ce": 0.4358, "val_raw": 0.4567, "val_raw_recall": 0.4229, "train_s": 224.8079, "iters": 481, "lr": 0.0002, "skipped_nonfinite": 0, "val_ema": 0.4654, "val_ema_recall": 0.4216, "val_sel": 0.4654, "epoch_s": 229.1901}
+22:19:59 terradetr_rf_goose/ft {"epoch": 3, "loss": 6.6102, "terrain_ce": 0.3626, "val_raw": 0.48, "val_raw_recall": 0.4374, "train_s": 225.3285, "iters": 481, "lr": 0.0001, "skipped_nonfinite": 0, "val_ema": 0.4789, "val_ema_recall": 0.4308, "val_sel": 0.4789, "epoch_s": 229.5443}
+22:23:50 terradetr_rf_goose/ft {"epoch": 4, "loss": 6.3014, "terrain_ce": 0.2954, "val_raw": 0.5183, "val_raw_recall": 0.4598, "train_s": 227.0027, "iters": 481, "lr": 0.0001, "skipped_nonfinite": 0, "val_ema": 0.5186, "val_ema_recall": 0.4638, "val_sel": 0.5186, "epoch_s": 231.2371}
+22:27:41 terradetr_rf_goose/ft {"epoch": 5, "loss": 6.1461, "terrain_ce": 0.2652, "val_raw": 0.5306, "val_raw_recall": 0.502, "train_s": 226.1363, "iters": 481, "lr": 0.0, "skipped_nonfinite": 0, "val_ema": 0.5278, "val_ema_recall": 0.5033, "val_sel": 0.5278, "epoch_s": 230.4088}
+22:31:31 terradetr_rf_goose/ft {"epoch": 6, "loss": 6.0178, "terrain_ce": 0.2323, "val_raw": 0.5304, "val_raw_recall": 0.4941, "train_s": 226.7, "iters": 481, "lr": 0.0, "skipped_nonfinite": 0, "val_ema": 0.527, "val_ema_recall": 0.4941, "val_sel": 0.527, "epoch_s": 230.7226}
+22:31:34 terradetr_rf_goose val AP50 0.5278 recall 0.5033
+22:32:00 terradetr_rf_goose test AP50 0.3991 recall 0.5278
+22:32:07 terradetr_rf_goose DONE transfer test AP50 0.3991
+22:32:07 job time min 23.8 terradetr_rf_goose
+--- RESULT terradetr_rf_goose/result.json
+{"key":"terradetr_rf","lr":0.0002,"seed":0,"cfg":{"tcm":true,"rfs":true,"ssa":true,"ema":true},"best_val":0.5277700006084,"best_epoch":5,"best_val_raw":0.5306294433346915,"best_epoch_raw":5,"stopped_by":"max_epochs","minutes":23.213956662019093,"skipped_nonfinite":0,"iters_per_epoch":481,"eval":{"val":{"mAP50":0.5277700006084,"recall":0.5032938076416338,"precision":0.5281501340482574,"ap":[0.39068853683328647,0.574090089437318,0.8783812388591801,NaN,0.43991416847343856,0.576609479798466,0.43434591393403427,0.4003605769230769,NaN]},"test":{"mAP50":0.39908469892545967,"recall":0.5278477469913239,"precision":0.5619811050672774,"ap":[0.42715149278410214,0.6266728306226956,0.2503141603141603,NaN,0.2539089944357951,0.5478144085391261,0.47914088591476356,0.20859011986757467,NaN]}},"job":{"type":"transfer","key":"terradetr_rf","dataset":"goose","init_run":"terradetr_rf","lr":"from:terradetr_rf","epochs":6,"name":"terradetr_rf_goose"},"names":["pole","vehicle","object","log","bicycle","person","sign","rock","picnic-table"]}
+
+====================================================================================================
+== RUN efficiency   |   w2b (transdet-w2b, post.log)
+====================================================================================================
+00:29:21 EFF {"key": "terradetr_rf", "params_M": 32.148573, "gflops": 58.83901184, "latency_ms_fp32": 29.798221588134766, "fps_fp32": 33.5590497252422, "latency_ms_fp16": 23.432440757751465, "fps_fp16": 42.67587872463518, "peak_mem_GB_bs8_infer": 0.936308736}
+

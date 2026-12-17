@@ -1,0 +1,180 @@
+# DETR-R50 - run log
+# One log file for every run of this model, appended in time order.
+# Source: Kaggle worker logs of the original notebooks (listed in each section header).
+# Removed: library warnings, weight-download progress bars, duplicate driver copies. Nothing else was changed.
+# After the last section of a run its result.json is appended (the per-epoch history is not repeated; it is in the log lines above).
+# Times are Kaggle clock times (UTC) as printed by the job, not edited.
+# Efficiency (batch 1, 448x448, one T4; from results/eff_all): {"key":"detr_r50","params_M":41.503694,"gflops":38.468677632,"latency_ms_fp32":24.34586763381958,"fps_fp32":41.074732477838246,"latency_ms_fp16":34.69623804092407,"fps_fp16":28.821568459972635,"peak_mem_GB_bs8_infer":0.655528448}
+
+====================================================================================================
+== RUN smoke_detr_r50   |   smoke (smoke test smoke, gpu0.log)
+====================================================================================================
+08:19:52 smoke_detr_r50 {"epoch": 1, "loss": 4.5026, "terrain_ce": 0.0, "val_raw": 0.0003, "val_raw_recall": 0.0, "train_s": 22.9598, "iters": 30, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.0003, "epoch_s": 28.6102}
+08:19:55 smoke_detr_r50 SMOKE {"key": "detr_r50", "sec_per_iter_bs8": 0.7653277556101481, "est_epoch_min": 5.051163187026977, "val_ap_after_30it": 0.0002898550724637681, "peak_mem_GB": 2.559636992, "n_flip_preds": 32, "first_pred_k": 100, "skipped_nonfinite": 0, "minutes": 0.908891483147939}
+08:19:55 job time min 1.0 smoke_detr_r50
+
+====================================================================================================
+== RUN smoke_detr_r50   |   smoke2 (smoke test smoke2, gpu0.log)
+====================================================================================================
+08:29:41 smoke_detr_r50 {"epoch": 1, "loss": 4.6345, "terrain_ce": 0.0, "val_raw": 0.0008, "val_raw_recall": 0.0, "train_s": 7.8124, "iters": 15, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.0008, "epoch_s": 12.9309}
+08:29:44 smoke_detr_r50 SMOKE {"key": "detr_r50", "sec_per_iter_bs8": 0.5208243370056153, "est_epoch_min": 3.4374406242370608, "val_ap_after_30it": 0.0007894736842105262, "peak_mem_GB": 8.098636288, "n_flip_preds": 32, "first_pred_k": 100, "skipped_nonfinite": 0, "minutes": 0.24529847701390584}
+08:29:44 job time min 0.3 smoke_detr_r50
+
+====================================================================================================
+== RUN smoke_detr_r50   |   smoke4 (smoke test smoke4, gpu0.log)
+====================================================================================================
+08:43:37 smoke_detr_r50 {"epoch": 1, "loss": 4.6333, "terrain_ce": 0.0, "val_raw": 0.0004, "val_raw_recall": 0.0, "train_s": 5.0168, "iters": 15, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.0004, "epoch_s": 6.6116}
+08:43:38 smoke_detr_r50 SMOKE {"key": "detr_r50", "sec_per_iter_bs8": 0.3344532171885172, "est_epoch_min": 2.2073912334442136, "val_ap_after_30it": 0.00035398230088495576, "peak_mem_GB": 15.304942592, "n_flip_preds": 32, "first_pred_k": 100, "skipped_nonfinite": 0, "minutes": 0.23963048855463664}
+08:43:38 job time min 0.3 smoke_detr_r50
+--- RESULT smoke_detr_r50/result.json
+{"key":"detr_r50","sec_per_iter_bs8":0.3344532171885172,"est_epoch_min":2.2073912334442136,"val_ap_after_30it":0.00035398230088495576,"peak_mem_GB":15.304942592,"n_flip_preds":32,"first_pred_k":100,"skipped_nonfinite":0,"minutes":0.23963048855463664}
+
+====================================================================================================
+== RUN detr_r50   |   w1b (transdet-w1b, gpu1.log)
+== job: {"type": "main", "key": "detr_r50", "name": "detr_r50"}   (plan file wave1_B.json)
+====================================================================================================
+12:17:37 detr_r50/tune5e-05 {"epoch": 1, "loss": 3.1448, "terrain_ce": 0.0, "val_raw": 0.014, "val_raw_recall": 0.0, "train_s": 103.1842, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.014, "epoch_s": 112.1196}
+12:19:30 detr_r50/tune5e-05 {"epoch": 2, "loss": 2.2736, "terrain_ce": 0.0, "val_raw": 0.0189, "val_raw_recall": 0.058, "train_s": 103.1917, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.0189, "epoch_s": 112.8035}
+12:21:22 detr_r50/tune5e-05 {"epoch": 3, "loss": 2.0772, "terrain_ce": 0.0, "val_raw": 0.025, "val_raw_recall": 0.1277, "train_s": 102.8537, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.025, "epoch_s": 111.8567}
+12:23:14 detr_r50/tune5e-05 {"epoch": 4, "loss": 2.0377, "terrain_ce": 0.0, "val_raw": 0.0261, "val_raw_recall": 0.16, "train_s": 103.6734, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.0261, "epoch_s": 112.4516}
+12:23:14 detr_r50 TUNE lr 5e-05 best val AP50 0.0261
+12:25:09 detr_r50/tune0.0001 {"epoch": 1, "loss": 2.9352, "terrain_ce": 0.0, "val_raw": 0.0138, "val_raw_recall": 0.0755, "train_s": 104.0244, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_sel": 0.0138, "epoch_s": 112.9984}
+12:27:03 detr_r50/tune0.0001 {"epoch": 2, "loss": 2.2462, "terrain_ce": 0.0, "val_raw": 0.049, "val_raw_recall": 0.2877, "train_s": 104.1585, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.049, "epoch_s": 113.931}
+12:28:56 detr_r50/tune0.0001 {"epoch": 3, "loss": 2.0166, "terrain_ce": 0.0, "val_raw": 0.0676, "val_raw_recall": 0.3599, "train_s": 104.0041, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.0676, "epoch_s": 113.0221}
+12:30:49 detr_r50/tune0.0001 {"epoch": 4, "loss": 1.9135, "terrain_ce": 0.0, "val_raw": 0.0833, "val_raw_recall": 0.3723, "train_s": 104.4276, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.0833, "epoch_s": 113.0274}
+12:30:49 detr_r50 TUNE lr 0.0001 best val AP50 0.0833
+12:32:44 detr_r50/tune0.0002 {"epoch": 1, "loss": 3.1052, "terrain_ce": 0.0, "val_raw": 0.0119, "val_raw_recall": 0.0755, "train_s": 103.8704, "iters": 396, "lr": 0.0002, "skipped_nonfinite": 0, "val_sel": 0.0119, "epoch_s": 112.9006}
+12:34:37 detr_r50/tune0.0002 {"epoch": 2, "loss": 2.4611, "terrain_ce": 0.0, "val_raw": 0.027, "val_raw_recall": 0.1733, "train_s": 104.6048, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_sel": 0.027, "epoch_s": 113.5606}
+12:36:31 detr_r50/tune0.0002 {"epoch": 3, "loss": 2.1194, "terrain_ce": 0.0, "val_raw": 0.0536, "val_raw_recall": 0.3698, "train_s": 104.1772, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.0536, "epoch_s": 113.3761}
+12:38:24 detr_r50/tune0.0002 {"epoch": 4, "loss": 1.982, "terrain_ce": 0.0, "val_raw": 0.0611, "val_raw_recall": 0.3731, "train_s": 104.5689, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.0611, "epoch_s": 113.1524}
+12:38:24 detr_r50 TUNE lr 0.0002 best val AP50 0.0611
+12:40:19 detr_r50/final {"epoch": 1, "loss": 2.9398, "terrain_ce": 0.0, "val_raw": 0.0184, "val_raw_recall": 0.0357, "train_s": 104.518, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_sel": 0.0184, "epoch_s": 113.852}
+12:42:14 detr_r50/final {"epoch": 2, "loss": 2.27, "terrain_ce": 0.0, "val_raw": 0.039, "val_raw_recall": 0.3275, "train_s": 105.0055, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_sel": 0.039, "epoch_s": 114.8023}
+12:44:08 detr_r50/final {"epoch": 3, "loss": 2.1295, "terrain_ce": 0.0, "val_raw": 0.0853, "val_raw_recall": 0.3226, "train_s": 105.0721, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_sel": 0.0853, "epoch_s": 114.3704}
+12:46:02 detr_r50/final {"epoch": 4, "loss": 2.0163, "terrain_ce": 0.0, "val_raw": 0.0947, "val_raw_recall": 0.3847, "train_s": 104.6467, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_sel": 0.0947, "epoch_s": 113.494}
+12:47:55 detr_r50/final {"epoch": 5, "loss": 1.895, "terrain_ce": 0.0, "val_raw": 0.119, "val_raw_recall": 0.4096, "train_s": 103.7736, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_sel": 0.119, "epoch_s": 112.63}
+12:49:48 detr_r50/final {"epoch": 6, "loss": 1.8232, "terrain_ce": 0.0, "val_raw": 0.1229, "val_raw_recall": 0.466, "train_s": 104.3864, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_sel": 0.1229, "epoch_s": 113.337}
+12:51:41 detr_r50/final {"epoch": 7, "loss": 1.7378, "terrain_ce": 0.0, "val_raw": 0.1376, "val_raw_recall": 0.4494, "train_s": 103.9567, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_sel": 0.1376, "epoch_s": 113.1861}
+12:53:35 detr_r50/final {"epoch": 8, "loss": 1.689, "terrain_ce": 0.0, "val_raw": 0.158, "val_raw_recall": 0.4793, "train_s": 104.1986, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.158, "epoch_s": 113.5193}
+12:55:29 detr_r50/final {"epoch": 9, "loss": 1.6113, "terrain_ce": 0.0, "val_raw": 0.1634, "val_raw_recall": 0.5033, "train_s": 104.7944, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.1634, "epoch_s": 114.1514}
+12:57:22 detr_r50/final {"epoch": 10, "loss": 1.5729, "terrain_ce": 0.0, "val_raw": 0.1639, "val_raw_recall": 0.5025, "train_s": 104.4758, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.1639, "epoch_s": 113.5035}
+12:59:15 detr_r50/final {"epoch": 11, "loss": 1.5251, "terrain_ce": 0.0, "val_raw": 0.1606, "val_raw_recall": 0.4975, "train_s": 104.1889, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.1606, "epoch_s": 112.9371}
+13:01:10 detr_r50/final {"epoch": 12, "loss": 1.499, "terrain_ce": 0.0, "val_raw": 0.1838, "val_raw_recall": 0.5365, "train_s": 105.4552, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.1838, "epoch_s": 114.9006}
+13:03:06 detr_r50/final {"epoch": 13, "loss": 1.4655, "terrain_ce": 0.0, "val_raw": 0.1818, "val_raw_recall": 0.524, "train_s": 106.1262, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.1818, "epoch_s": 115.372}
+13:05:00 detr_r50/final {"epoch": 14, "loss": 1.4519, "terrain_ce": 0.0, "val_raw": 0.1874, "val_raw_recall": 0.5108, "train_s": 105.3289, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.1874, "epoch_s": 114.456}
+13:06:53 detr_r50/final {"epoch": 15, "loss": 1.4395, "terrain_ce": 0.0, "val_raw": 0.1898, "val_raw_recall": 0.5216, "train_s": 104.4394, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.1898, "epoch_s": 113.4107}
+13:08:47 detr_r50/final {"epoch": 16, "loss": 1.4369, "terrain_ce": 0.0, "val_raw": 0.1921, "val_raw_recall": 0.524, "train_s": 104.5467, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.1921, "epoch_s": 113.7715}
+13:08:57 detr_r50 val AP50 0.1921 recall 0.5240
+13:09:23 detr_r50 calib AP50 0.1548 recall 0.5007
+13:09:54 detr_r50 shift AP50 0.1444 recall 0.4379
+13:10:07 detr_r50 DONE lr 0.0001 best ep 16 val 0.1921 calib 0.1548 shift 0.1444
+13:10:07 job time min 54.6 detr_r50
+--- RESULT detr_r50/result.json
+{"key":"detr_r50","lr":0.0001,"seed":0,"cfg":{"tcm":false,"rfs":false,"ssa":false,"ema":false},"best_val":0.19213242013449253,"best_epoch":16,"best_val_raw":0.19213242013449253,"best_epoch_raw":16,"stopped_by":"max_epochs","minutes":30.38060236374537,"skipped_nonfinite":0,"iters_per_epoch":396,"tune":[{"lr":5e-05,"best_val":0.026053513587578316,"best_epoch":4,"minutes":7.668598250548045},{"lr":0.0001,"best_val":0.08325109237745594,"best_epoch":4,"minutes":7.568431150913239},{"lr":0.0002,"best_val":0.0611045192852474,"best_epoch":4,"minutes":7.56838682492574}],"chosen_lr":0.0001,"eval":{"val":{"mAP50":0.19213242013449253,"recall":0.5240464344941956,"precision":0.20804755372656608,"ap":[0.25145687710338116,0.542809044530297,0.11047590010784593,0.17221004463962777,NaN,0.0,0.023652882205513783,0.24432219235478198,NaN]},"calib":{"mAP50":0.1547595966423478,"recall":0.5006553079947575,"precision":0.24381301558203483,"ap":[0.09114356247523134,0.5939390964233288,0.0014065934421296303,0.15500975771186504,0.0,0.30434782608695654,0.03299366478552372,0.059236272213747464,NaN]},"shift":{"mAP50":0.14436438493311476,"recall":0.4378585086042065,"precision":0.26302443522360536,"ap":[0.1351545055665888,0.45892989997781175,0.028258853905594638,0.11965984516573117,0.0,0.0,0.0,0.016675905395417592,0.5406004543868888]}},"job":{"type":"main","key":"detr_r50","name":"detr_r50"}}
+
+====================================================================================================
+== RUN detr_r50_rellis   |   w2b (transdet-w2b, gpu0.log)
+== job: {"type": "transfer", "key": "detr_r50", "dataset": "rellis", "init_run": "detr_r50", "lr": 0.0001, "epochs": 6, "name": "detr_r50_rellis"}   (plan file wave2_B.json)
+====================================================================================================
+23:11:01 detr_r50_rellis/ft init from checkpoint: loaded 530 tensors; missing 0
+23:12:42 detr_r50_rellis/ft {"epoch": 1, "loss": 2.5845, "terrain_ce": 0.0, "val_raw": 0.073, "val_raw_recall": 0.3776, "train_s": 86.6104, "iters": 302, "lr": 0.0001, "skipped_nonfinite": 0, "val_sel": 0.073, "epoch_s": 100.1787}
+23:14:23 detr_r50_rellis/ft {"epoch": 2, "loss": 2.1026, "terrain_ce": 0.0, "val_raw": 0.1193, "val_raw_recall": 0.45, "train_s": 86.9413, "iters": 302, "lr": 0.0001, "skipped_nonfinite": 0, "val_sel": 0.1193, "epoch_s": 101.4845}
+23:16:08 detr_r50_rellis/ft {"epoch": 3, "loss": 1.8957, "terrain_ce": 0.0, "val_raw": 0.1473, "val_raw_recall": 0.4646, "train_s": 90.4121, "iters": 302, "lr": 0.0001, "skipped_nonfinite": 0, "val_sel": 0.1473, "epoch_s": 105.1269}
+23:17:51 detr_r50_rellis/ft {"epoch": 4, "loss": 1.7736, "terrain_ce": 0.0, "val_raw": 0.2267, "val_raw_recall": 0.5073, "train_s": 89.3725, "iters": 302, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.2267, "epoch_s": 103.0679}
+23:19:33 detr_r50_rellis/ft {"epoch": 5, "loss": 1.6745, "terrain_ce": 0.0, "val_raw": 0.2143, "val_raw_recall": 0.5462, "train_s": 87.6325, "iters": 302, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.2143, "epoch_s": 101.4343}
+23:21:14 detr_r50_rellis/ft {"epoch": 6, "loss": 1.6315, "terrain_ce": 0.0, "val_raw": 0.2097, "val_raw_recall": 0.5473, "train_s": 87.2211, "iters": 302, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.2097, "epoch_s": 100.8513}
+23:21:27 detr_r50_rellis val AP50 0.2267 recall 0.5073
+23:22:17 detr_r50_rellis test AP50 0.1304 recall 0.2972
+23:22:53 detr_r50_rellis DONE transfer test AP50 0.1304
+23:22:53 job time min 12.0 detr_r50_rellis
+--- RESULT detr_r50_rellis/result.json
+{"key":"detr_r50","lr":0.0001,"seed":0,"cfg":{"tcm":false,"rfs":false,"ssa":false,"ema":false},"best_val":0.22669286780520004,"best_epoch":4,"best_val_raw":0.22669286780520004,"best_epoch_raw":4,"stopped_by":"max_epochs","minutes":10.254367510477701,"skipped_nonfinite":0,"iters_per_epoch":302,"eval":{"val":{"mAP50":0.22669286780520004,"recall":0.5072933549432739,"precision":0.33361111111111114,"ap":[0.0,NaN,NaN,NaN,0.005481035370824042,0.6160846232712307,NaN,0.46012374242917936,0.051774937954766106]},"test":{"mAP50":0.13043277173878565,"recall":0.29718004338394793,"precision":0.1470760365551704,"ap":[0.06875753984651456,0.11216409523087319,0.005473991520012623,3.358059617208616e-05,0.0,0.9194276481707805,0.0006697840348711513,0.036634742116551516,0.030733564133295227]}},"job":{"type":"transfer","key":"detr_r50","dataset":"rellis","init_run":"detr_r50","lr":0.0001,"epochs":6,"name":"detr_r50_rellis"},"names":["pole","vehicle","object","building","log","person","fence","barrier","rubble"]}
+
+====================================================================================================
+== RUN detr_r50_goose   |   w2b (transdet-w2b, gpu0.log)
+== job: {"type": "transfer", "key": "detr_r50", "dataset": "goose", "init_run": "detr_r50", "lr": 0.0001, "epochs": 6, "name": "detr_r50_goose"}   (plan file wave2_B.json)
+====================================================================================================
+23:22:57 detr_r50_goose/ft init from checkpoint: loaded 530 tensors; missing 0
+23:25:05 detr_r50_goose/ft {"epoch": 1, "loss": 2.7813, "terrain_ce": 0.0, "val_raw": 0.0515, "val_raw_recall": 0.2174, "train_s": 125.3873, "iters": 481, "lr": 0.0001, "skipped_nonfinite": 0, "val_sel": 0.0515, "epoch_s": 128.0508}
+23:27:13 detr_r50_goose/ft {"epoch": 2, "loss": 2.6104, "terrain_ce": 0.0, "val_raw": 0.0674, "val_raw_recall": 0.224, "train_s": 124.9111, "iters": 481, "lr": 0.0001, "skipped_nonfinite": 0, "val_sel": 0.0674, "epoch_s": 127.6756}
+23:29:22 detr_r50_goose/ft {"epoch": 3, "loss": 2.4702, "terrain_ce": 0.0, "val_raw": 0.0704, "val_raw_recall": 0.2385, "train_s": 126.7467, "iters": 481, "lr": 0.0001, "skipped_nonfinite": 0, "val_sel": 0.0704, "epoch_s": 129.4029}
+23:31:34 detr_r50_goose/ft {"epoch": 4, "loss": 2.3763, "terrain_ce": 0.0, "val_raw": 0.1045, "val_raw_recall": 0.2582, "train_s": 129.4255, "iters": 481, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.1045, "epoch_s": 132.2741}
+23:33:48 detr_r50_goose/ft {"epoch": 5, "loss": 2.3198, "terrain_ce": 0.0, "val_raw": 0.0952, "val_raw_recall": 0.2675, "train_s": 130.787, "iters": 481, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.0952, "epoch_s": 133.3684}
+23:36:03 detr_r50_goose/ft {"epoch": 6, "loss": 2.2792, "terrain_ce": 0.0, "val_raw": 0.1037, "val_raw_recall": 0.278, "train_s": 132.4635, "iters": 481, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.1037, "epoch_s": 134.9913}
+23:36:06 detr_r50_goose val AP50 0.1045 recall 0.2582
+23:36:18 detr_r50_goose test AP50 0.1015 recall 0.3135
+23:36:27 detr_r50_goose DONE transfer test AP50 0.1015
+23:36:27 job time min 13.5 detr_r50_goose
+--- RESULT detr_r50_goose/result.json
+{"key":"detr_r50","lr":0.0001,"seed":0,"cfg":{"tcm":false,"rfs":false,"ssa":false,"ema":false},"best_val":0.10450007815711441,"best_epoch":4,"best_val_raw":0.10450007815711441,"best_epoch_raw":4,"stopped_by":"max_epochs","minutes":13.140432286262513,"skipped_nonfinite":0,"iters_per_epoch":481,"eval":{"val":{"mAP50":0.10450007815711441,"recall":0.25823451910408435,"precision":0.09218989280245023,"ap":[0.021351656006285184,0.3041088655401477,0.0,NaN,0.007352941176470588,0.28888888888888886,0.05620387314368624,0.05359432234432235,NaN]},"test":{"mAP50":0.10152600602187177,"recall":0.31346207668625803,"precision":0.11713497062778683,"ap":[0.03614416387439376,0.35886857084460017,0.0,NaN,0.0,0.20557750942847686,0.08175121872025855,0.02834057928537307,NaN]}},"job":{"type":"transfer","key":"detr_r50","dataset":"goose","init_run":"detr_r50","lr":0.0001,"epochs":6,"name":"detr_r50_goose"},"names":["pole","vehicle","object","log","bicycle","person","sign","rock","picnic-table"]}
+
+====================================================================================================
+== RUN detr_r50_s1   |   w2b (transdet-w2b, gpu1.log)
+== job: {"type": "seed", "key": "detr_r50", "lr": 0.0001, "seed": 1, "name": "detr_r50_s1"}   (plan file wave2_B.json)
+====================================================================================================
+17:41:55 detr_r50_s1/final {"epoch": 1, "loss": 2.9696, "terrain_ce": 0.0, "val_raw": 0.0193, "val_raw_recall": 0.0456, "train_s": 110.8929, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_sel": 0.0193, "epoch_s": 121.2717}
+17:43:53 detr_r50_s1/final {"epoch": 2, "loss": 2.276, "terrain_ce": 0.0, "val_raw": 0.0215, "val_raw_recall": 0.2595, "train_s": 108.1525, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_sel": 0.0215, "epoch_s": 118.7151}
+17:45:53 detr_r50_s1/final {"epoch": 3, "loss": 2.1395, "terrain_ce": 0.0, "val_raw": 0.0553, "val_raw_recall": 0.3093, "train_s": 110.2258, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_sel": 0.0553, "epoch_s": 119.7456}
+17:47:56 detr_r50_s1/final {"epoch": 4, "loss": 2.0358, "terrain_ce": 0.0, "val_raw": 0.0591, "val_raw_recall": 0.3972, "train_s": 111.4017, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_sel": 0.0591, "epoch_s": 122.5916}
+17:50:08 detr_r50_s1/final {"epoch": 5, "loss": 1.9315, "terrain_ce": 0.0, "val_raw": 0.0854, "val_raw_recall": 0.3997, "train_s": 121.4378, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_sel": 0.0854, "epoch_s": 132.8089}
+17:52:08 detr_r50_s1/final {"epoch": 6, "loss": 1.8456, "terrain_ce": 0.0, "val_raw": 0.1015, "val_raw_recall": 0.4245, "train_s": 110.1464, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_sel": 0.1015, "epoch_s": 119.9494}
+17:54:09 detr_r50_s1/final {"epoch": 7, "loss": 1.777, "terrain_ce": 0.0, "val_raw": 0.1061, "val_raw_recall": 0.4577, "train_s": 110.2417, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_sel": 0.1061, "epoch_s": 121.0309}
+17:56:08 detr_r50_s1/final {"epoch": 8, "loss": 1.6903, "terrain_ce": 0.0, "val_raw": 0.1394, "val_raw_recall": 0.5406, "train_s": 108.12, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.1394, "epoch_s": 118.339}
+17:58:09 detr_r50_s1/final {"epoch": 9, "loss": 1.6201, "terrain_ce": 0.0, "val_raw": 0.151, "val_raw_recall": 0.5158, "train_s": 110.7337, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.151, "epoch_s": 120.9631}
+18:00:08 detr_r50_s1/final {"epoch": 10, "loss": 1.5849, "terrain_ce": 0.0, "val_raw": 0.1726, "val_raw_recall": 0.51, "train_s": 108.6886, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.1726, "epoch_s": 119.0107}
+18:02:08 detr_r50_s1/final {"epoch": 11, "loss": 1.5395, "terrain_ce": 0.0, "val_raw": 0.1522, "val_raw_recall": 0.5025, "train_s": 110.3804, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.1522, "epoch_s": 120.6519}
+18:04:09 detr_r50_s1/final {"epoch": 12, "loss": 1.5051, "terrain_ce": 0.0, "val_raw": 0.1721, "val_raw_recall": 0.5091, "train_s": 109.1849, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.1721, "epoch_s": 120.3547}
+18:06:08 detr_r50_s1/final {"epoch": 13, "loss": 1.4834, "terrain_ce": 0.0, "val_raw": 0.1809, "val_raw_recall": 0.5191, "train_s": 108.5545, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.1809, "epoch_s": 118.7369}
+18:08:08 detr_r50_s1/final {"epoch": 14, "loss": 1.4539, "terrain_ce": 0.0, "val_raw": 0.1818, "val_raw_recall": 0.5315, "train_s": 110.4713, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.1818, "epoch_s": 120.7132}
+18:10:07 detr_r50_s1/final {"epoch": 15, "loss": 1.4473, "terrain_ce": 0.0, "val_raw": 0.1789, "val_raw_recall": 0.5315, "train_s": 108.8839, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.1789, "epoch_s": 118.7716}
+18:12:07 detr_r50_s1/final {"epoch": 16, "loss": 1.4461, "terrain_ce": 0.0, "val_raw": 0.1778, "val_raw_recall": 0.5274, "train_s": 110.0236, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.1778, "epoch_s": 120.1489}
+18:12:17 detr_r50_s1 val AP50 0.1818 recall 0.5315
+18:12:48 detr_r50_s1 calib AP50 0.1424 recall 0.4869
+18:13:22 detr_r50_s1 shift AP50 0.1547 recall 0.4694
+18:13:37 detr_r50_s1 DONE lr 0.0001 best ep 14 val 0.1818 calib 0.1424 shift 0.1547
+18:13:37 job time min 33.8 detr_r50_s1
+--- RESULT detr_r50_s1/result.json
+{"key":"detr_r50","lr":0.0001,"seed":1,"cfg":{"tcm":false,"rfs":false,"ssa":false,"ema":false},"best_val":0.18179418129678745,"best_epoch":14,"best_val_raw":0.18179418129678745,"best_epoch_raw":14,"stopped_by":"max_epochs","minutes":32.31055098374684,"skipped_nonfinite":0,"iters_per_epoch":396,"tune":[],"chosen_lr":0.0001,"eval":{"val":{"mAP50":0.18179418129678745,"recall":0.5315091210613598,"precision":0.22269662921348315,"ap":[0.18699047826435677,0.5025205949315162,0.0600603696750209,0.19416298079152003,NaN,0.0,0.07081379304021747,0.25801105237488087,NaN]},"calib":{"mAP50":0.14236715839341427,"recall":0.48689384010484926,"precision":0.2652914021927294,"ap":[0.09141465899713651,0.6190523330501083,0.0008400000729086183,0.14023841996156894,0.0,0.14782608695652172,0.028684439292958563,0.11088132881611142,NaN]},"shift":{"mAP50":0.15473948656787467,"recall":0.4694072657743786,"precision":0.2801556420233463,"ap":[0.14931111886437792,0.4926977328182717,0.014833413389400906,0.14595813319532042,0.0,0.0,0.0,0.055857437849672203,0.5339975429938288]}},"job":{"type":"seed","key":"detr_r50","lr":0.0001,"seed":1,"name":"detr_r50_s1"}}
+
+====================================================================================================
+== RUN detr_r50_s2   |   w2b (transdet-w2b, gpu1.log)
+== job: {"type": "seed", "key": "detr_r50", "lr": 0.0001, "seed": 2, "name": "detr_r50_s2"}   (plan file wave2_B.json)
+====================================================================================================
+18:15:40 detr_r50_s2/final {"epoch": 1, "loss": 3.0165, "terrain_ce": 0.0, "val_raw": 0.0186, "val_raw_recall": 0.0398, "train_s": 111.315, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_sel": 0.0186, "epoch_s": 121.3658}
+18:17:41 detr_r50_s2/final {"epoch": 2, "loss": 2.4134, "terrain_ce": 0.0, "val_raw": 0.028, "val_raw_recall": 0.2637, "train_s": 111.4664, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_sel": 0.028, "epoch_s": 121.7493}
+18:19:40 detr_r50_s2/final {"epoch": 3, "loss": 2.2099, "terrain_ce": 0.0, "val_raw": 0.0587, "val_raw_recall": 0.3192, "train_s": 108.7904, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_sel": 0.0587, "epoch_s": 119.0737}
+18:21:41 detr_r50_s2/final {"epoch": 4, "loss": 2.0389, "terrain_ce": 0.0, "val_raw": 0.0784, "val_raw_recall": 0.3939, "train_s": 111.2812, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_sel": 0.0784, "epoch_s": 121.033}
+18:23:40 detr_r50_s2/final {"epoch": 5, "loss": 2.2234, "terrain_ce": 0.0, "val_raw": 0.0909, "val_raw_recall": 0.3648, "train_s": 108.8166, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_sel": 0.0909, "epoch_s": 118.9946}
+18:25:41 detr_r50_s2/final {"epoch": 6, "loss": 1.9013, "terrain_ce": 0.0, "val_raw": 0.0977, "val_raw_recall": 0.4726, "train_s": 110.5217, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_sel": 0.0977, "epoch_s": 120.7176}
+18:27:42 detr_r50_s2/final {"epoch": 7, "loss": 1.8109, "terrain_ce": 0.0, "val_raw": 0.1264, "val_raw_recall": 0.4469, "train_s": 110.4247, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_sel": 0.1264, "epoch_s": 121.0777}
+18:29:41 detr_r50_s2/final {"epoch": 8, "loss": 1.7503, "terrain_ce": 0.0, "val_raw": 0.1143, "val_raw_recall": 0.4851, "train_s": 108.7062, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.1143, "epoch_s": 118.588}
+18:31:41 detr_r50_s2/final {"epoch": 9, "loss": 1.6781, "terrain_ce": 0.0, "val_raw": 0.1151, "val_raw_recall": 0.4552, "train_s": 110.4987, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.1151, "epoch_s": 120.5255}
+18:33:40 detr_r50_s2/final {"epoch": 10, "loss": 1.6237, "terrain_ce": 0.0, "val_raw": 0.1156, "val_raw_recall": 0.4842, "train_s": 108.124, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.1156, "epoch_s": 118.2054}
+18:35:40 detr_r50_s2/final {"epoch": 11, "loss": 1.5722, "terrain_ce": 0.0, "val_raw": 0.129, "val_raw_recall": 0.5108, "train_s": 110.68, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.129, "epoch_s": 120.7983}
+18:37:42 detr_r50_s2/final {"epoch": 12, "loss": 1.543, "terrain_ce": 0.0, "val_raw": 0.1309, "val_raw_recall": 0.4859, "train_s": 110.2806, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.1309, "epoch_s": 121.2666}
+18:39:41 detr_r50_s2/final {"epoch": 13, "loss": 1.5122, "terrain_ce": 0.0, "val_raw": 0.1452, "val_raw_recall": 0.5033, "train_s": 108.9815, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.1452, "epoch_s": 119.3237}
+18:41:42 detr_r50_s2/final {"epoch": 14, "loss": 1.5013, "terrain_ce": 0.0, "val_raw": 0.1441, "val_raw_recall": 0.5025, "train_s": 110.9864, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.1441, "epoch_s": 121.1782}
+18:43:41 detr_r50_s2/final {"epoch": 15, "loss": 1.4948, "terrain_ce": 0.0, "val_raw": 0.1434, "val_raw_recall": 0.5033, "train_s": 108.5401, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.1434, "epoch_s": 118.7858}
+18:45:52 detr_r50_s2/final {"epoch": 16, "loss": 1.4889, "terrain_ce": 0.0, "val_raw": 0.1475, "val_raw_recall": 0.51, "train_s": 118.9616, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.1475, "epoch_s": 130.6482}
+18:46:03 detr_r50_s2 val AP50 0.1475 recall 0.5100
+18:46:37 detr_r50_s2 calib AP50 0.1546 recall 0.4862
+18:47:16 detr_r50_s2 shift AP50 0.1516 recall 0.4517
+18:47:32 detr_r50_s2 DONE lr 0.0001 best ep 16 val 0.1475 calib 0.1546 shift 0.1516
+18:47:32 job time min 33.9 detr_r50_s2
+--- RESULT detr_r50_s2/result.json
+{"key":"detr_r50","lr":0.0001,"seed":2,"cfg":{"tcm":false,"rfs":false,"ssa":false,"ema":false},"best_val":0.14750189680499778,"best_epoch":16,"best_val_raw":0.14750189680499778,"best_epoch_raw":16,"stopped_by":"max_epochs","minutes":32.23224932750066,"skipped_nonfinite":0,"iters_per_epoch":396,"tune":[],"chosen_lr":0.0001,"eval":{"val":{"mAP50":0.14750189680499778,"recall":0.5099502487562189,"precision":0.20466871020985616,"ap":[0.20095326423035176,0.49106081881547864,0.02227360444364951,0.18098579533320674,NaN,0.0,0.037315327793167125,0.0999244670191308,NaN]},"calib":{"mAP50":0.15457955226096387,"recall":0.48623853211009177,"precision":0.2600083693681127,"ap":[0.09281201986857862,0.575696428405716,0.006466095161219313,0.1363597786662058,0.0,0.28260869565217395,0.05529368047059334,0.08739971986322394,NaN]},"shift":{"mAP50":0.15162348872055048,"recall":0.4517208413001912,"precision":0.27245508982035926,"ap":[0.13077057066063583,0.46405888415459395,0.026303979053916363,0.12050636842526444,0.0,0.0,0.0,0.01993795965323144,0.6030336365373123]}},"job":{"type":"seed","key":"detr_r50","lr":0.0001,"seed":2,"name":"detr_r50_s2"}}
+
+====================================================================================================
+== RUN efficiency   |   w2b (transdet-w2b, post.log)
+====================================================================================================
+00:27:33 Grounding-DINO prompt: 'pole. vehicle. object. log. bicycle. person. sign. rock. picnic table.' tokens per class [1, 1, 1, 1, 1, 1, 1, 1, 2]
+00:28:05 rfdetr matcher: scipy linear_sum_assignment (torch_linear_assignment missing)
+00:28:08 rfdetr ? num_classes 9 resolution 448 loss weights {'loss_ce': 1.0, 'loss_bbox': 5.0, 'loss_giou': 2.0}
+00:28:08 flop count failed rf_detr AssertionError('Expected gradient function to be set') - retrying with grad on
+00:28:56 rfdetr matcher: scipy linear_sum_assignment (torch_linear_assignment missing)
+00:29:00 rfdetr ? num_classes 9 resolution 448 loss weights {'loss_ce': 1.0, 'loss_bbox': 5.0, 'loss_giou': 2.0}
+00:29:00 TCM attached rfdetr levels [(1, 256, 32, 32)]
+00:29:01 flop count failed terradetr_rf AssertionError('Expected gradient function to be set') - retrying with grad on
+00:29:08 TCM attached hf-encoder levels [(1, 256, 56, 56), (1, 256, 28, 28), (1, 256, 14, 14)]
+00:29:21 EFF {"key": "detr_r50", "params_M": 41.503694, "gflops": 38.468677632, "latency_ms_fp32": 24.34586763381958, "fps_fp32": 41.074732477838246, "latency_ms_fp16": 34.69623804092407, "fps_fp16": 28.821568459972635, "peak_mem_GB_bs8_infer": 0.655528448}
+

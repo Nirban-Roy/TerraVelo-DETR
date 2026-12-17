@@ -1,0 +1,163 @@
+# YOLOS-S - run log
+# One log file for every run of this model, appended in time order.
+# Source: Kaggle worker logs of the original notebooks (listed in each section header).
+# Removed: library warnings, weight-download progress bars, duplicate driver copies. Nothing else was changed.
+# After the last section of a run its result.json is appended (the per-epoch history is not repeated; it is in the log lines above).
+# Times are Kaggle clock times (UTC) as printed by the job, not edited.
+# Efficiency (batch 1, 448x448, one T4; from results/eff_all): {"key":"yolos_s","params_M":30.653198,"gflops":52.601450496,"latency_ms_fp32":69.9480938911438,"fps_fp32":14.296315229922385,"latency_ms_fp16":58.4736442565918,"fps_fp16":17.101721856292016,"peak_mem_GB_bs8_infer":0.3239936}
+
+====================================================================================================
+== RUN smoke_yolos_s   |   smoke (smoke test smoke, gpu1.log)
+====================================================================================================
+08:20:14 smoke_yolos_s {"epoch": 1, "loss": 3.9936, "terrain_ce": 0.0, "val_raw": 0.0061, "val_raw_recall": 0.0, "train_s": 8.9579, "iters": 30, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.0061, "epoch_s": 10.9379}
+08:20:15 smoke_yolos_s SMOKE {"key": "yolos_s", "sec_per_iter_bs8": 0.29859612782796224, "est_epoch_min": 1.9707344436645509, "val_ap_after_30it": 0.006074383410120503, "peak_mem_GB": 8.108634624, "n_flip_preds": 32, "first_pred_k": 100, "skipped_nonfinite": 0, "minutes": 0.2146414836247762}
+08:20:15 job time min 0.2 smoke_yolos_s
+
+====================================================================================================
+== RUN smoke_yolos_s   |   smoke2 (smoke test smoke2, gpu1.log)
+====================================================================================================
+08:29:53 smoke_yolos_s {"epoch": 1, "loss": 4.316, "terrain_ce": 0.0, "val_raw": 0.0008, "val_raw_recall": 0.0, "train_s": 5.5753, "iters": 15, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.0008, "epoch_s": 7.5078}
+08:29:55 smoke_yolos_s SMOKE {"key": "yolos_s", "sec_per_iter_bs8": 0.3716840108235677, "est_epoch_min": 2.453114471435547, "val_ap_after_30it": 0.000758870758870759, "peak_mem_GB": 8.277922304, "n_flip_preds": 32, "first_pred_k": 100, "skipped_nonfinite": 0, "minutes": 0.1535466194152832}
+08:29:55 job time min 0.2 smoke_yolos_s
+--- RESULT smoke_yolos_s/result.json
+{"key":"yolos_s","sec_per_iter_bs8":0.3716840108235677,"est_epoch_min":2.453114471435547,"val_ap_after_30it":0.000758870758870759,"peak_mem_GB":8.277922304,"n_flip_preds":32,"first_pred_k":100,"skipped_nonfinite":0,"minutes":0.1535466194152832}
+
+====================================================================================================
+== RUN yolos_s   |   w1a (transdet-w1a, gpu0.log)
+== job: {"type": "main", "key": "yolos_s", "name": "yolos_s"}   (plan file wave1_A.json)
+====================================================================================================
+11:26:05 yolos_s/tune5e-05 {"epoch": 1, "loss": 2.5007, "terrain_ce": 0.0, "val_raw": 0.061, "val_raw_recall": 0.3599, "train_s": 106.4721, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.061, "epoch_s": 116.6941}
+11:28:01 yolos_s/tune5e-05 {"epoch": 2, "loss": 1.9048, "terrain_ce": 0.0, "val_raw": 0.0985, "val_raw_recall": 0.4022, "train_s": 105.3277, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.0985, "epoch_s": 115.5758}
+11:29:57 yolos_s/tune5e-05 {"epoch": 3, "loss": 1.6748, "terrain_ce": 0.0, "val_raw": 0.13, "val_raw_recall": 0.5182, "train_s": 106.1062, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.13, "epoch_s": 115.7636}
+11:31:53 yolos_s/tune5e-05 {"epoch": 4, "loss": 1.5479, "terrain_ce": 0.0, "val_raw": 0.1348, "val_raw_recall": 0.4934, "train_s": 106.0184, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.1348, "epoch_s": 116.0398}
+11:31:53 yolos_s TUNE lr 5e-05 best val AP50 0.1348
+11:33:50 yolos_s/tune0.0001 {"epoch": 1, "loss": 2.5637, "terrain_ce": 0.0, "val_raw": 0.0265, "val_raw_recall": 0.2546, "train_s": 106.4899, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_sel": 0.0265, "epoch_s": 115.976}
+11:35:45 yolos_s/tune0.0001 {"epoch": 2, "loss": 2.1933, "terrain_ce": 0.0, "val_raw": 0.0599, "val_raw_recall": 0.2604, "train_s": 105.2226, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.0599, "epoch_s": 114.9332}
+11:37:41 yolos_s/tune0.0001 {"epoch": 3, "loss": 1.8115, "terrain_ce": 0.0, "val_raw": 0.0907, "val_raw_recall": 0.4453, "train_s": 106.2416, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.0907, "epoch_s": 115.9938}
+11:39:37 yolos_s/tune0.0001 {"epoch": 4, "loss": 1.6345, "terrain_ce": 0.0, "val_raw": 0.1106, "val_raw_recall": 0.461, "train_s": 106.2206, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.1106, "epoch_s": 116.1827}
+11:39:37 yolos_s TUNE lr 0.0001 best val AP50 0.1106
+11:41:35 yolos_s/tune0.0002 {"epoch": 1, "loss": 3.3795, "terrain_ce": 0.0, "val_raw": 0.0002, "val_raw_recall": 0.0307, "train_s": 106.3497, "iters": 396, "lr": 0.0002, "skipped_nonfinite": 0, "val_sel": 0.0002, "epoch_s": 116.2265}
+11:43:30 yolos_s/tune0.0002 {"epoch": 2, "loss": 3.6618, "terrain_ce": 0.0, "val_raw": 0.0004, "val_raw_recall": 0.0, "train_s": 105.0935, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_sel": 0.0004, "epoch_s": 115.1163}
+11:45:25 yolos_s/tune0.0002 {"epoch": 3, "loss": 3.2885, "terrain_ce": 0.0, "val_raw": 0.0011, "val_raw_recall": 0.0124, "train_s": 105.9594, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.0011, "epoch_s": 115.6343}
+11:47:22 yolos_s/tune0.0002 {"epoch": 4, "loss": 3.149, "terrain_ce": 0.0, "val_raw": 0.0012, "val_raw_recall": 0.0182, "train_s": 105.9323, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.0012, "epoch_s": 116.1898}
+11:47:22 yolos_s TUNE lr 0.0002 best val AP50 0.0012
+11:49:20 yolos_s/final {"epoch": 1, "loss": 2.4637, "terrain_ce": 0.0, "val_raw": 0.0375, "val_raw_recall": 0.3781, "train_s": 106.495, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.0375, "epoch_s": 116.808}
+11:51:15 yolos_s/final {"epoch": 2, "loss": 1.9722, "terrain_ce": 0.0, "val_raw": 0.0796, "val_raw_recall": 0.3408, "train_s": 105.3741, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.0796, "epoch_s": 115.6525}
+11:53:12 yolos_s/final {"epoch": 3, "loss": 1.8286, "terrain_ce": 0.0, "val_raw": 0.0728, "val_raw_recall": 0.3872, "train_s": 106.4231, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.0728, "epoch_s": 116.2121}
+11:55:08 yolos_s/final {"epoch": 4, "loss": 1.6871, "terrain_ce": 0.0, "val_raw": 0.1172, "val_raw_recall": 0.4046, "train_s": 106.3224, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.1172, "epoch_s": 115.9677}
+11:57:04 yolos_s/final {"epoch": 5, "loss": 1.6165, "terrain_ce": 0.0, "val_raw": 0.1082, "val_raw_recall": 0.4221, "train_s": 105.955, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.1082, "epoch_s": 116.4629}
+11:58:59 yolos_s/final {"epoch": 6, "loss": 1.5468, "terrain_ce": 0.0, "val_raw": 0.1575, "val_raw_recall": 0.49, "train_s": 105.2803, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.1575, "epoch_s": 115.158}
+12:00:55 yolos_s/final {"epoch": 7, "loss": 1.4749, "terrain_ce": 0.0, "val_raw": 0.2344, "val_raw_recall": 0.4884, "train_s": 106.0588, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.2344, "epoch_s": 115.5948}
+12:02:51 yolos_s/final {"epoch": 8, "loss": 1.4031, "terrain_ce": 0.0, "val_raw": 0.2023, "val_raw_recall": 0.4635, "train_s": 106.1833, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.2023, "epoch_s": 116.3339}
+12:04:48 yolos_s/final {"epoch": 9, "loss": 1.3443, "terrain_ce": 0.0, "val_raw": 0.2209, "val_raw_recall": 0.51, "train_s": 105.723, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.2209, "epoch_s": 116.4469}
+12:06:43 yolos_s/final {"epoch": 10, "loss": 1.28, "terrain_ce": 0.0, "val_raw": 0.2477, "val_raw_recall": 0.5464, "train_s": 105.3662, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.2477, "epoch_s": 115.6281}
+12:08:40 yolos_s/final {"epoch": 11, "loss": 1.2262, "terrain_ce": 0.0, "val_raw": 0.2647, "val_raw_recall": 0.5373, "train_s": 106.6024, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.2647, "epoch_s": 116.3698}
+12:10:36 yolos_s/final {"epoch": 12, "loss": 1.1589, "terrain_ce": 0.0, "val_raw": 0.2507, "val_raw_recall": 0.5398, "train_s": 106.3896, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.2507, "epoch_s": 116.2592}
+12:12:33 yolos_s/final {"epoch": 13, "loss": 1.1115, "terrain_ce": 0.0, "val_raw": 0.2481, "val_raw_recall": 0.539, "train_s": 105.6855, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.2481, "epoch_s": 116.9774}
+12:14:28 yolos_s/final {"epoch": 14, "loss": 1.0777, "terrain_ce": 0.0, "val_raw": 0.2764, "val_raw_recall": 0.5415, "train_s": 105.2301, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.2764, "epoch_s": 115.4777}
+12:16:24 yolos_s/final {"epoch": 15, "loss": 1.0442, "terrain_ce": 0.0, "val_raw": 0.2885, "val_raw_recall": 0.5423, "train_s": 106.1461, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.2885, "epoch_s": 115.8956}
+12:18:20 yolos_s/final {"epoch": 16, "loss": 1.0354, "terrain_ce": 0.0, "val_raw": 0.2862, "val_raw_recall": 0.5398, "train_s": 106.253, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.2862, "epoch_s": 115.6734}
+12:18:30 yolos_s val AP50 0.2885 recall 0.5423
+12:18:58 yolos_s calib AP50 0.2457 recall 0.4990
+12:19:29 yolos_s shift AP50 0.1622 recall 0.4245
+12:19:44 yolos_s DONE lr 5e-05 best ep 15 val 0.2885 calib 0.2457 shift 0.1622
+12:19:44 job time min 55.6 yolos_s
+--- RESULT yolos_s/result.json
+{"key":"yolos_s","lr":5e-05,"seed":0,"cfg":{"tcm":false,"rfs":false,"ssa":false,"ema":false},"best_val":0.2885460173468755,"best_epoch":15,"best_val_raw":0.2885460173468755,"best_epoch_raw":15,"stopped_by":"max_epochs","minutes":30.95874156951904,"skipped_nonfinite":0,"iters_per_epoch":396,"tune":[{"lr":5e-05,"best_val":0.13478242980609484,"best_epoch":4,"minutes":7.778588831424713},{"lr":0.0001,"best_val":0.11056330681006231,"best_epoch":4,"minutes":7.727559022108713},{"lr":0.0002,"best_val":0.0011997992019218949,"best_epoch":4,"minutes":7.729161516825358}],"chosen_lr":5e-05,"eval":{"val":{"mAP50":0.2885460173468755,"recall":0.5422885572139303,"precision":0.24530482519503033,"ap":[0.3312829560313684,0.5102011381745412,0.06543789193082378,0.24968889922770332,NaN,0.49867724867724866,0.21459818982344336,0.14993579756299932,NaN]},"calib":{"mAP50":0.24574786079589514,"recall":0.4990170380078637,"precision":0.29454425581012034,"ap":[0.12418755716514551,0.6377551554611525,0.06800806046206107,0.13710063168789277,0.0,0.8616600790513834,0.03818959004307921,0.09908181249644663,NaN]},"shift":{"mAP50":0.16217507355546526,"recall":0.42447418738049714,"precision":0.3109292811221508,"ap":[0.13663132762150657,0.41281372985088494,0.2305158254315493,0.061271951607891534,0.0,0.09803921568627451,0.0001358695652173913,0.0058854720046995265,0.5142822702311636]}},"job":{"type":"main","key":"yolos_s","name":"yolos_s"}}
+
+====================================================================================================
+== RUN yolos_s_s1   |   w2a2 (transdet-w2a2, gpu1.log)
+== job: {"type": "seed", "key": "yolos_s", "lr": 5e-05, "seed": 1, "name": "yolos_s_s1"}   (plan file wave2_A.json)
+====================================================================================================
+18:58:49 yolos_s_s1/final {"epoch": 1, "loss": 2.4976, "terrain_ce": 0.0, "val_raw": 0.0666, "val_raw_recall": 0.3615, "train_s": 104.9268, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.0666, "epoch_s": 113.6451}
+19:00:43 yolos_s_s1/final {"epoch": 2, "loss": 1.9582, "terrain_ce": 0.0, "val_raw": 0.0673, "val_raw_recall": 0.3806, "train_s": 104.5274, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.0673, "epoch_s": 113.443}
+19:02:36 yolos_s_s1/final {"epoch": 3, "loss": 1.8313, "terrain_ce": 0.0, "val_raw": 0.0762, "val_raw_recall": 0.4055, "train_s": 104.4135, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.0762, "epoch_s": 113.1476}
+19:04:29 yolos_s_s1/final {"epoch": 4, "loss": 1.74, "terrain_ce": 0.0, "val_raw": 0.1033, "val_raw_recall": 0.4627, "train_s": 104.6778, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.1033, "epoch_s": 113.2501}
+19:06:23 yolos_s_s1/final {"epoch": 5, "loss": 1.6526, "terrain_ce": 0.0, "val_raw": 0.1297, "val_raw_recall": 0.4469, "train_s": 105.0312, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.1297, "epoch_s": 113.5509}
+19:08:17 yolos_s_s1/final {"epoch": 6, "loss": 1.5804, "terrain_ce": 0.0, "val_raw": 0.1299, "val_raw_recall": 0.466, "train_s": 105.8258, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.1299, "epoch_s": 114.4281}
+19:10:11 yolos_s_s1/final {"epoch": 7, "loss": 1.4839, "terrain_ce": 0.0, "val_raw": 0.1509, "val_raw_recall": 0.471, "train_s": 105.2371, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.1509, "epoch_s": 113.85}
+19:12:05 yolos_s_s1/final {"epoch": 8, "loss": 1.393, "terrain_ce": 0.0, "val_raw": 0.1843, "val_raw_recall": 0.5124, "train_s": 104.8513, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.1843, "epoch_s": 113.4671}
+19:13:59 yolos_s_s1/final {"epoch": 9, "loss": 1.3398, "terrain_ce": 0.0, "val_raw": 0.2007, "val_raw_recall": 0.5307, "train_s": 105.5758, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.2007, "epoch_s": 114.1297}
+19:15:52 yolos_s_s1/final {"epoch": 10, "loss": 1.2793, "terrain_ce": 0.0, "val_raw": 0.1861, "val_raw_recall": 0.5133, "train_s": 104.9086, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.1861, "epoch_s": 113.3273}
+19:17:46 yolos_s_s1/final {"epoch": 11, "loss": 1.2298, "terrain_ce": 0.0, "val_raw": 0.1981, "val_raw_recall": 0.5224, "train_s": 105.6403, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.1981, "epoch_s": 113.9247}
+19:19:40 yolos_s_s1/final {"epoch": 12, "loss": 1.1696, "terrain_ce": 0.0, "val_raw": 0.2162, "val_raw_recall": 0.5232, "train_s": 105.022, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.2162, "epoch_s": 113.623}
+19:21:35 yolos_s_s1/final {"epoch": 13, "loss": 1.1217, "terrain_ce": 0.0, "val_raw": 0.2029, "val_raw_recall": 0.5431, "train_s": 105.4206, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.2029, "epoch_s": 115.1595}
+19:23:28 yolos_s_s1/final {"epoch": 14, "loss": 1.0805, "terrain_ce": 0.0, "val_raw": 0.2042, "val_raw_recall": 0.5348, "train_s": 105.1372, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.2042, "epoch_s": 113.4814}
+19:25:22 yolos_s_s1/final {"epoch": 15, "loss": 1.0614, "terrain_ce": 0.0, "val_raw": 0.2059, "val_raw_recall": 0.5357, "train_s": 105.0826, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.2059, "epoch_s": 113.382}
+19:27:16 yolos_s_s1/final {"epoch": 16, "loss": 1.045, "terrain_ce": 0.0, "val_raw": 0.2069, "val_raw_recall": 0.5381, "train_s": 105.7034, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.2069, "epoch_s": 113.9857}
+19:27:24 yolos_s_s1 val AP50 0.2162 recall 0.5232
+19:27:48 yolos_s_s1 calib AP50 0.2245 recall 0.5036
+19:28:17 yolos_s_s1 shift AP50 0.1563 recall 0.4402
+19:28:29 yolos_s_s1 DONE lr 5e-05 best ep 12 val 0.2162 calib 0.2245 shift 0.1563
+19:28:29 job time min 31.6 yolos_s_s1
+--- RESULT yolos_s_s1/result.json
+{"key":"yolos_s","lr":5e-05,"seed":1,"cfg":{"tcm":false,"rfs":false,"ssa":false,"ema":false},"best_val":0.21623458164621187,"best_epoch":12,"best_val_raw":0.21623458164621187,"best_epoch_raw":12,"stopped_by":"early_stopping","minutes":30.387244403362274,"skipped_nonfinite":0,"iters_per_epoch":396,"tune":[],"chosen_lr":5e-05,"eval":{"val":{"mAP50":0.21623458164621187,"recall":0.5232172470978441,"precision":0.23242958673335087,"ap":[0.2922411884073147,0.4675641226761054,0.04466750631183336,0.21602173900003316,NaN,0.21428571428571427,0.18981032475785622,0.0890514760846257,NaN]},"calib":{"mAP50":0.22449872212927036,"recall":0.5036041939711664,"precision":0.29670993057651673,"ap":[0.13082798183334138,0.646903757420762,0.06266181170211686,0.13419274486928212,0.0,0.7233695652173914,0.01419553215288528,0.08383838383838384,NaN]},"shift":{"mAP50":0.1563330657596539,"recall":0.44024856596558315,"precision":0.2750543347017629,"ap":[0.11654177824359938,0.4720466833773139,0.1309939698390465,0.07416311026604477,0.0,0.11764705882352941,5.702554744525547e-05,0.005905511811023622,0.48964245392888195]}},"job":{"type":"seed","key":"yolos_s","lr":5e-05,"seed":1,"name":"yolos_s_s1"}}
+
+====================================================================================================
+== RUN yolos_s_s2   |   w2a2 (transdet-w2a2, gpu1.log)
+== job: {"type": "seed", "key": "yolos_s", "lr": 5e-05, "seed": 2, "name": "yolos_s_s2"}   (plan file wave2_A.json)
+====================================================================================================
+19:30:24 yolos_s_s2/final {"epoch": 1, "loss": 2.4856, "terrain_ce": 0.0, "val_raw": 0.0738, "val_raw_recall": 0.3176, "train_s": 105.1368, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.0738, "epoch_s": 113.8348}
+19:32:19 yolos_s_s2/final {"epoch": 2, "loss": 1.9805, "terrain_ce": 0.0, "val_raw": 0.0929, "val_raw_recall": 0.4594, "train_s": 106.1181, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.0929, "epoch_s": 115.0243}
+19:34:13 yolos_s_s2/final {"epoch": 3, "loss": 1.7792, "terrain_ce": 0.0, "val_raw": 0.0761, "val_raw_recall": 0.3566, "train_s": 105.278, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.0761, "epoch_s": 113.5954}
+19:36:07 yolos_s_s2/final {"epoch": 4, "loss": 1.7868, "terrain_ce": 0.0, "val_raw": 0.1119, "val_raw_recall": 0.3839, "train_s": 105.935, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.1119, "epoch_s": 114.5798}
+19:38:01 yolos_s_s2/final {"epoch": 5, "loss": 1.6404, "terrain_ce": 0.0, "val_raw": 0.1402, "val_raw_recall": 0.4801, "train_s": 105.2302, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.1402, "epoch_s": 113.6543}
+19:39:55 yolos_s_s2/final {"epoch": 6, "loss": 1.5566, "terrain_ce": 0.0, "val_raw": 0.1445, "val_raw_recall": 0.4403, "train_s": 105.7792, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.1445, "epoch_s": 114.2875}
+19:41:48 yolos_s_s2/final {"epoch": 7, "loss": 1.51, "terrain_ce": 0.0, "val_raw": 0.1283, "val_raw_recall": 0.4643, "train_s": 105.0528, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.1283, "epoch_s": 113.3286}
+19:43:42 yolos_s_s2/final {"epoch": 8, "loss": 1.4187, "terrain_ce": 0.0, "val_raw": 0.1442, "val_raw_recall": 0.49, "train_s": 104.9185, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.1442, "epoch_s": 113.4136}
+19:45:44 yolos_s_s2/final {"epoch": 9, "loss": 1.35, "terrain_ce": 0.0, "val_raw": 0.1885, "val_raw_recall": 0.5158, "train_s": 112.5197, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.1885, "epoch_s": 121.7034}
+19:47:37 yolos_s_s2/final {"epoch": 10, "loss": 1.2904, "terrain_ce": 0.0, "val_raw": 0.1975, "val_raw_recall": 0.5257, "train_s": 105.0547, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.1975, "epoch_s": 113.5776}
+19:49:31 yolos_s_s2/final {"epoch": 11, "loss": 1.2337, "terrain_ce": 0.0, "val_raw": 0.2092, "val_raw_recall": 0.5489, "train_s": 104.9284, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.2092, "epoch_s": 113.4504}
+19:51:25 yolos_s_s2/final {"epoch": 12, "loss": 1.1873, "terrain_ce": 0.0, "val_raw": 0.1972, "val_raw_recall": 0.5166, "train_s": 105.6927, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.1972, "epoch_s": 114.1591}
+19:53:18 yolos_s_s2/final {"epoch": 13, "loss": 1.1312, "terrain_ce": 0.0, "val_raw": 0.192, "val_raw_recall": 0.5108, "train_s": 104.9404, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.192, "epoch_s": 113.136}
+19:55:12 yolos_s_s2/final {"epoch": 14, "loss": 1.099, "terrain_ce": 0.0, "val_raw": 0.2056, "val_raw_recall": 0.5315, "train_s": 105.8662, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.2056, "epoch_s": 114.3385}
+19:57:06 yolos_s_s2/final {"epoch": 15, "loss": 1.0692, "terrain_ce": 0.0, "val_raw": 0.2051, "val_raw_recall": 0.534, "train_s": 105.0014, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.2051, "epoch_s": 113.4629}
+19:57:14 yolos_s_s2 val AP50 0.2092 recall 0.5489
+19:57:39 yolos_s_s2 calib AP50 0.2188 recall 0.4843
+19:58:07 yolos_s_s2 shift AP50 0.1544 recall 0.4498
+19:58:19 yolos_s_s2 DONE lr 5e-05 best ep 11 val 0.2092 calib 0.2188 shift 0.1544
+19:58:19 job time min 29.8 yolos_s_s2
+--- RESULT yolos_s_s2/result.json
+{"key":"yolos_s","lr":5e-05,"seed":2,"cfg":{"tcm":false,"rfs":false,"ssa":false,"ema":false},"best_val":0.20917219073453802,"best_epoch":11,"best_val_raw":0.20917219073453802,"best_epoch_raw":11,"stopped_by":"early_stopping","minutes":28.60149564743042,"skipped_nonfinite":0,"iters_per_epoch":396,"tune":[],"chosen_lr":5e-05,"eval":{"val":{"mAP50":0.20917219073453802,"recall":0.548922056384743,"precision":0.20444053638162232,"ap":[0.20948780834901476,0.5460435918942734,0.06263507692924604,0.24622541398688,NaN,0.19047619047619047,0.15962866443458076,0.04970858907158053,NaN]},"calib":{"mAP50":0.21882194476716077,"recall":0.4842726081258191,"precision":0.27418455533872316,"ap":[0.09644140091207287,0.5786846738767991,0.07819285485011429,0.15290834267774372,0.0,0.7229468599033816,0.03316852910687202,0.08823289681030266,NaN]},"shift":{"mAP50":0.15438940238707172,"recall":0.44980879541108987,"precision":0.25327604726100966,"ap":[0.10361436140029877,0.4232025351119474,0.1273507903274381,0.0781540361244135,0.0,0.058823529411764705,0.0008680555555555555,0.12800925925925924,0.46948205429296824]}},"job":{"type":"seed","key":"yolos_s","lr":5e-05,"seed":2,"name":"yolos_s_s2"}}
+
+====================================================================================================
+== RUN yolos_s_rellis   |   w2a2 (transdet-w2a2, gpu1.log)
+== job: {"type": "transfer", "key": "yolos_s", "dataset": "rellis", "init_run": "yolos_s", "lr": 5e-05, "epochs": 6, "name": "yolos_s_rellis"}   (plan file wave2_A.json)
+====================================================================================================
+21:24:35 yolos_s_rellis/ft init from checkpoint: loaded 212 tensors; missing 0
+21:26:31 yolos_s_rellis/ft {"epoch": 1, "loss": 2.3246, "terrain_ce": 0.0, "val_raw": 0.1388, "val_raw_recall": 0.4614, "train_s": 102.2043, "iters": 302, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.1388, "epoch_s": 116.7116}
+21:28:09 yolos_s_rellis/ft {"epoch": 2, "loss": 1.8306, "terrain_ce": 0.0, "val_raw": 0.1638, "val_raw_recall": 0.4279, "train_s": 84.6399, "iters": 302, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.1638, "epoch_s": 97.7791}
+21:29:47 yolos_s_rellis/ft {"epoch": 3, "loss": 1.699, "terrain_ce": 0.0, "val_raw": 0.2234, "val_raw_recall": 0.4922, "train_s": 84.7243, "iters": 302, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.2234, "epoch_s": 98.034}
+21:31:27 yolos_s_rellis/ft {"epoch": 4, "loss": 1.4846, "terrain_ce": 0.0, "val_raw": 0.2368, "val_raw_recall": 0.4959, "train_s": 86.1466, "iters": 302, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.2368, "epoch_s": 99.6188}
+21:33:03 yolos_s_rellis/ft {"epoch": 5, "loss": 1.3851, "terrain_ce": 0.0, "val_raw": 0.2609, "val_raw_recall": 0.4797, "train_s": 83.918, "iters": 302, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.2609, "epoch_s": 96.7468}
+21:34:40 yolos_s_rellis/ft {"epoch": 6, "loss": 1.3107, "terrain_ce": 0.0, "val_raw": 0.2606, "val_raw_recall": 0.4851, "train_s": 83.6588, "iters": 302, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.2606, "epoch_s": 97.0188}
+21:34:55 yolos_s_rellis val AP50 0.2609 recall 0.4797
+21:35:44 yolos_s_rellis test AP50 0.1738 recall 0.2414
+21:36:19 yolos_s_rellis DONE transfer test AP50 0.1738
+21:36:19 job time min 11.8 yolos_s_rellis
+--- RESULT yolos_s_rellis/result.json
+{"key":"yolos_s","lr":5e-05,"seed":0,"cfg":{"tcm":false,"rfs":false,"ssa":false,"ema":false},"best_val":0.2608622008594353,"best_epoch":5,"best_val_raw":0.2608622008594353,"best_epoch_raw":5,"stopped_by":"max_epochs","minutes":10.11965529123942,"skipped_nonfinite":0,"iters_per_epoch":302,"eval":{"val":{"mAP50":0.2608622008594353,"recall":0.47974068071312803,"precision":0.30841638981173863,"ap":[0.0002312673450508788,NaN,NaN,NaN,0.058802224911408504,0.7146044782387013,NaN,0.4729012994983022,0.05777173430371349]},"test":{"mAP50":0.17377868806522725,"recall":0.2413593637020969,"precision":0.2529086965095642,"ap":[0.06878689149556283,0.13153102760152086,0.02072460147721905,0.0,0.004623905624788757,0.9706465385986142,0.02314229595308556,0.07208733569949312,0.27246559613676097]}},"job":{"type":"transfer","key":"yolos_s","dataset":"rellis","init_run":"yolos_s","lr":5e-05,"epochs":6,"name":"yolos_s_rellis"},"names":["pole","vehicle","object","building","log","person","fence","barrier","rubble"]}
+
+====================================================================================================
+== RUN yolos_s_goose   |   w2a2 (transdet-w2a2, gpu1.log)
+== job: {"type": "transfer", "key": "yolos_s", "dataset": "goose", "init_run": "yolos_s", "lr": 5e-05, "epochs": 6, "name": "yolos_s_goose"}   (plan file wave2_A.json)
+====================================================================================================
+21:36:21 yolos_s_goose/ft init from checkpoint: loaded 212 tensors; missing 0
+21:38:28 yolos_s_goose/ft {"epoch": 1, "loss": 2.6671, "terrain_ce": 0.0, "val_raw": 0.0776, "val_raw_recall": 0.2358, "train_s": 125.1292, "iters": 481, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.0776, "epoch_s": 127.5609}
+21:40:38 yolos_s_goose/ft {"epoch": 2, "loss": 2.4796, "terrain_ce": 0.0, "val_raw": 0.1226, "val_raw_recall": 0.2372, "train_s": 126.9983, "iters": 481, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.1226, "epoch_s": 129.455}
+21:42:47 yolos_s_goose/ft {"epoch": 3, "loss": 2.3442, "terrain_ce": 0.0, "val_raw": 0.1616, "val_raw_recall": 0.274, "train_s": 126.7213, "iters": 481, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.1616, "epoch_s": 129.029}
+21:44:56 yolos_s_goose/ft {"epoch": 4, "loss": 2.2118, "terrain_ce": 0.0, "val_raw": 0.1877, "val_raw_recall": 0.2885, "train_s": 127.26, "iters": 481, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.1877, "epoch_s": 129.4795}
+21:47:06 yolos_s_goose/ft {"epoch": 5, "loss": 2.1162, "terrain_ce": 0.0, "val_raw": 0.1868, "val_raw_recall": 0.3043, "train_s": 127.1708, "iters": 481, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.1868, "epoch_s": 129.3983}
+21:49:15 yolos_s_goose/ft {"epoch": 6, "loss": 2.0577, "terrain_ce": 0.0, "val_raw": 0.1927, "val_raw_recall": 0.3096, "train_s": 126.6593, "iters": 481, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.1927, "epoch_s": 128.8875}
+21:49:17 yolos_s_goose val AP50 0.1927 recall 0.3096
+21:49:27 yolos_s_goose test AP50 0.1185 recall 0.3417
+21:49:34 yolos_s_goose DONE transfer test AP50 0.1185
+21:49:34 job time min 13.2 yolos_s_goose
+--- RESULT yolos_s_goose/result.json
+{"key":"yolos_s","lr":5e-05,"seed":0,"cfg":{"tcm":false,"rfs":false,"ssa":false,"ema":false},"best_val":0.19266801129348946,"best_epoch":6,"best_val_raw":0.19266801129348946,"best_epoch_raw":6,"stopped_by":"max_epochs","minutes":12.913167905807494,"skipped_nonfinite":0,"iters_per_epoch":481,"eval":{"val":{"mAP50":0.19266801129348946,"recall":0.3096179183135705,"precision":0.121036481418343,"ap":[0.06534612881621113,0.31972791249312377,0.3992493072202758,NaN,0.13887772500304468,0.27841269841269844,0.13351482107555288,0.013547486033519553,NaN]},"test":{"mAP50":0.11850952124608313,"recall":0.3417296389588581,"precision":0.13783359497645212,"ap":[0.0571581302483987,0.3624327888297061,0.028125,NaN,0.017654476670870115,0.20232427634737776,0.14249912700928552,0.019372849616943737,NaN]}},"job":{"type":"transfer","key":"yolos_s","dataset":"goose","init_run":"yolos_s","lr":5e-05,"epochs":6,"name":"yolos_s_goose"},"names":["pole","vehicle","object","log","bicycle","person","sign","rock","picnic-table"]}
+
+====================================================================================================
+== RUN efficiency   |   w2b (transdet-w2b, post.log)
+====================================================================================================
+00:29:21 EFF {"key": "yolos_s", "params_M": 30.653198, "gflops": 52.601450496, "latency_ms_fp32": 69.9480938911438, "fps_fp32": 14.296315229922385, "latency_ms_fp16": 58.4736442565918, "fps_fp16": 17.101721856292016, "peak_mem_GB_bs8_infer": 0.3239936}
+

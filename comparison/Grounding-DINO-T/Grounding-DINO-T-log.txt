@@ -1,0 +1,170 @@
+# Grounding-DINO-T - run log
+# One log file for every run of this model, appended in time order.
+# Source: Kaggle worker logs of the original notebooks (listed in each section header).
+# Removed: library warnings, weight-download progress bars, duplicate driver copies. Nothing else was changed.
+# After the last section of a run its result.json is appended (the per-epoch history is not repeated; it is in the log lines above).
+# Times are Kaggle clock times (UTC) as printed by the job, not edited.
+# Efficiency (batch 1, 448x448, one T4; from results/eff_all): {"key":"gdino_t","params_M":172.24909,"gflops":179.501894144,"latency_ms_fp32":131.5491819381714,"fps_fp32":7.601719640263546,"latency_ms_fp16":117.31334447860718,"fps_fp16":8.524179448164622,"peak_mem_GB_bs8_infer":3.158142464}
+
+====================================================================================================
+== RUN smoke_gdino_t   |   smoke4 (smoke test smoke4, gpu0.log)
+====================================================================================================
+08:43:12 Grounding-DINO prompt: 'pole. vehicle. object. log. bicycle. person. sign. rock. picnic table.' tokens per class [1, 1, 1, 1, 1, 1, 1, 1, 2]
+08:43:22 JOB FAILED smoke_gdino_t
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 100.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 44.81 MiB is free. Including non-PyTorch memory, this process has 14.52 GiB memory in use. Of the allocated memory 14.17 GiB is allocated by PyTorch, and 216.58 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+08:43:22 job time min 0.7 smoke_gdino_t
+
+====================================================================================================
+== RUN smoke_gdino_t   |   smoke5 (smoke test smoke5, gpu0.log)
+====================================================================================================
+10:47:05 Grounding-DINO prompt: 'pole. vehicle. object. log. bicycle. person. sign. rock. picnic table.' tokens per class [1, 1, 1, 1, 1, 1, 1, 1, 2]
+10:47:55 smoke_gdino_t {"epoch": 1, "loss": 129339.1219, "terrain_ce": 0.0, "val_raw": 0.2705, "val_raw_recall": 0.1892, "train_s": 36.1321, "iters": 15, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.2705, "epoch_s": 49.8775}
+10:48:03 smoke_gdino_t SMOKE {"key": "gdino_t", "sec_per_iter_bs8": 2.4088034947713215, "est_epoch_min": 15.898103065490721, "val_ap_after_30it": 0.2704639963065098, "peak_mem_GB": 9.401188864, "n_flip_preds": 32, "first_pred_k": 100, "skipped_nonfinite": 0, "minutes": 1.4046921292940775}
+10:48:03 job time min 1.5 smoke_gdino_t
+--- RESULT smoke_gdino_t/result.json
+{"key":"gdino_t","sec_per_iter_bs8":2.4088034947713215,"est_epoch_min":15.898103065490721,"val_ap_after_30it":0.2704639963065098,"peak_mem_GB":9.401188864,"n_flip_preds":32,"first_pred_k":100,"skipped_nonfinite":0,"minutes":1.4046921292940775}
+
+====================================================================================================
+== RUN gdino_t   |   w1b (transdet-w1b, gpu0.log)
+== job: {"type": "main", "key": "gdino_t", "name": "gdino_t"}   (plan file wave1_B.json)
+====================================================================================================
+10:58:14 Grounding-DINO prompt: 'pole. vehicle. object. log. bicycle. person. sign. rock. picnic table.' tokens per class [1, 1, 1, 1, 1, 1, 1, 1, 2]
+11:09:19 gdino_t/tune5e-05 {"epoch": 1, "loss": 18661.2245, "terrain_ce": 0.0, "val_raw": 0.1255, "val_raw_recall": 0.0033, "train_s": 626.4891, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.1255, "epoch_s": 664.7982}
+11:20:20 gdino_t/tune5e-05 {"epoch": 2, "loss": 4.9675, "terrain_ce": 0.0, "val_raw": 0.2753, "val_raw_recall": 0.2438, "train_s": 622.2426, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.2753, "epoch_s": 660.5837}
+11:31:19 gdino_t/tune5e-05 {"epoch": 3, "loss": 4.5446, "terrain_ce": 0.0, "val_raw": 0.296, "val_raw_recall": 0.2537, "train_s": 621.2851, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.296, "epoch_s": 659.3645}
+11:42:19 gdino_t/tune5e-05 {"epoch": 4, "loss": 4.4258, "terrain_ce": 0.0, "val_raw": 0.3076, "val_raw_recall": 0.3259, "train_s": 620.7962, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.3076, "epoch_s": 659.0764}
+11:42:19 gdino_t TUNE lr 5e-05 best val AP50 0.3076
+11:42:23 Grounding-DINO prompt: 'pole. vehicle. object. log. bicycle. person. sign. rock. picnic table.' tokens per class [1, 1, 1, 1, 1, 1, 1, 1, 2]
+11:53:23 gdino_t/tune0.0001 {"epoch": 1, "loss": 13962.7634, "terrain_ce": 0.0, "val_raw": 0.0533, "val_raw_recall": 0.0, "train_s": 620.2723, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_sel": 0.0533, "epoch_s": 659.4736}
+12:04:19 gdino_t/tune0.0001 {"epoch": 2, "loss": 4.9071, "terrain_ce": 0.0, "val_raw": 0.0583, "val_raw_recall": 0.0025, "train_s": 618.0, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.0583, "epoch_s": 656.4073}
+12:15:18 gdino_t/tune0.0001 {"epoch": 3, "loss": 4.515, "terrain_ce": 0.0, "val_raw": 0.0752, "val_raw_recall": 0.0614, "train_s": 619.981, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.0752, "epoch_s": 659.015}
+12:26:27 gdino_t/tune0.0001 {"epoch": 4, "loss": 4.3501, "terrain_ce": 0.0, "val_raw": 0.0873, "val_raw_recall": 0.0614, "train_s": 629.8154, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.0873, "epoch_s": 668.7654}
+12:26:27 gdino_t TUNE lr 0.0001 best val AP50 0.0873
+12:26:32 Grounding-DINO prompt: 'pole. vehicle. object. log. bicycle. person. sign. rock. picnic table.' tokens per class [1, 1, 1, 1, 1, 1, 1, 1, 2]
+12:37:40 gdino_t/tune0.0002 {"epoch": 1, "loss": 10567.2501, "terrain_ce": 0.0, "val_raw": 0.0108, "val_raw_recall": 0.0, "train_s": 628.5041, "iters": 396, "lr": 0.0002, "skipped_nonfinite": 0, "val_sel": 0.0108, "epoch_s": 667.9206}
+12:48:48 gdino_t/tune0.0002 {"epoch": 2, "loss": 4.7218, "terrain_ce": 0.0, "val_raw": 0.0673, "val_raw_recall": 0.0, "train_s": 628.5578, "iters": 396, "lr": 0.0001, "skipped_nonfinite": 0, "val_sel": 0.0673, "epoch_s": 668.0439}
+12:59:56 gdino_t/tune0.0002 {"epoch": 3, "loss": 4.1685, "terrain_ce": 0.0, "val_raw": 0.1038, "val_raw_recall": 0.0149, "train_s": 628.7823, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.1038, "epoch_s": 668.0871}
+13:11:07 gdino_t/tune0.0002 {"epoch": 4, "loss": 3.9438, "terrain_ce": 0.0, "val_raw": 0.0996, "val_raw_recall": 0.0265, "train_s": 633.4808, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.0996, "epoch_s": 670.9522}
+13:11:07 gdino_t TUNE lr 0.0002 best val AP50 0.1038
+13:11:11 Grounding-DINO prompt: 'pole. vehicle. object. log. bicycle. person. sign. rock. picnic table.' tokens per class [1, 1, 1, 1, 1, 1, 1, 1, 2]
+13:22:04 gdino_t/final {"epoch": 1, "loss": 18740.5306, "terrain_ce": 0.0, "val_raw": 0.0657, "val_raw_recall": 0.0, "train_s": 613.8259, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.0657, "epoch_s": 651.9115}
+13:32:55 gdino_t/final {"epoch": 2, "loss": 5.0744, "terrain_ce": 0.0, "val_raw": 0.1588, "val_raw_recall": 0.0896, "train_s": 613.6054, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.1588, "epoch_s": 651.5558}
+13:43:47 gdino_t/final {"epoch": 3, "loss": 4.577, "terrain_ce": 0.0, "val_raw": 0.2484, "val_raw_recall": 0.2322, "train_s": 614.103, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.2484, "epoch_s": 651.9064}
+13:54:37 gdino_t/final {"epoch": 4, "loss": 4.3731, "terrain_ce": 0.0, "val_raw": 0.2046, "val_raw_recall": 0.1874, "train_s": 613.0313, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.2046, "epoch_s": 650.49}
+14:05:28 gdino_t/final {"epoch": 5, "loss": 4.2334, "terrain_ce": 0.0, "val_raw": 0.2435, "val_raw_recall": 0.2927, "train_s": 613.1142, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.2435, "epoch_s": 650.5691}
+14:16:20 gdino_t/final {"epoch": 6, "loss": 4.0833, "terrain_ce": 0.0, "val_raw": 0.2181, "val_raw_recall": 0.2371, "train_s": 614.4889, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.2181, "epoch_s": 652.3079}
+14:27:13 gdino_t/final {"epoch": 7, "loss": 4.0462, "terrain_ce": 0.0, "val_raw": 0.2964, "val_raw_recall": 0.3068, "train_s": 614.4471, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.2964, "epoch_s": 652.4175}
+14:38:06 gdino_t/final {"epoch": 8, "loss": 3.9257, "terrain_ce": 0.0, "val_raw": 0.3399, "val_raw_recall": 0.3624, "train_s": 614.5243, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.3399, "epoch_s": 652.9316}
+14:48:56 gdino_t/final {"epoch": 9, "loss": 3.8729, "terrain_ce": 0.0, "val_raw": 0.299, "val_raw_recall": 0.34, "train_s": 613.6287, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.299, "epoch_s": 650.7683}
+14:59:48 gdino_t/final {"epoch": 10, "loss": 3.856, "terrain_ce": 0.0, "val_raw": 0.3314, "val_raw_recall": 0.3657, "train_s": 614.2483, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.3314, "epoch_s": 651.6055}
+15:10:40 gdino_t/final {"epoch": 11, "loss": 3.786, "terrain_ce": 0.0, "val_raw": 0.3229, "val_raw_recall": 0.4046, "train_s": 614.6685, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.3229, "epoch_s": 651.971}
+15:21:32 gdino_t/final {"epoch": 12, "loss": 3.7681, "terrain_ce": 0.0, "val_raw": 0.3286, "val_raw_recall": 0.4179, "train_s": 615.4306, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.3286, "epoch_s": 651.8283}
+15:22:09 gdino_t val AP50 0.3399 recall 0.3624
+15:23:58 gdino_t calib AP50 0.2570 recall 0.4214
+15:26:06 gdino_t shift AP50 0.2290 recall 0.5100
+15:27:01 gdino_t DONE lr 5e-05 best ep 8 val 0.3399 calib 0.2570 shift 0.2290
+15:27:01 job time min 269.4 gdino_t
+--- RESULT gdino_t/result.json
+{"key":"gdino_t","lr":5e-05,"seed":0,"cfg":{"tcm":false,"rfs":false,"ssa":false,"ema":false},"best_val":0.339925636751407,"best_epoch":8,"best_val_raw":0.339925636751407,"best_epoch_raw":8,"stopped_by":"early_stopping","minutes":130.40022124449413,"skipped_nonfinite":0,"iters_per_epoch":396,"tune":[{"lr":5e-05,"best_val":0.3075665229241395,"best_epoch":4,"minutes":44.64225382010142},{"lr":0.0001,"best_val":0.08729490101264083,"best_epoch":4,"minutes":44.12348792552948},{"lr":0.0002,"best_val":0.10381606794677513,"best_epoch":3,"minutes":44.647665003935494}],"chosen_lr":5e-05,"eval":{"val":{"mAP50":0.339925636751407,"recall":0.3623548922056385,"precision":0.6404494382022472,"ap":[0.38426588154135044,0.6642402675387478,0.19208320998052908,0.1683164876645271,NaN,0.46355678045827037,0.1724731780142897,0.33454365206213466,NaN]},"calib":{"mAP50":0.25701378097715694,"recall":0.4213630406290957,"precision":0.6247557003257329,"ap":[0.21441752084845384,0.6075197182070499,0.09028414180490935,0.20371554800724895,0.0,0.7132558666526058,0.1747031816738844,0.05221427062310349,NaN]},"shift":{"mAP50":0.22896447557054125,"recall":0.510038240917782,"precision":0.6886832141354648,"ap":[0.20842211854080117,0.6694845275919422,0.2564986016052496,0.14802484731857085,0.0,0.09166355760022409,0.005742358413466114,0.06551332598589116,0.6153309430787262]}},"job":{"type":"main","key":"gdino_t","name":"gdino_t"}}
+
+====================================================================================================
+== RUN gdino_t_s1   |   w2a2 (transdet-w2a2, gpu0.log)
+== job: {"type": "seed", "key": "gdino_t", "lr": 5e-05, "seed": 1, "name": "gdino_t_s1"}   (plan file wave2_A.json)
+====================================================================================================
+15:54:16 Grounding-DINO prompt: 'pole. vehicle. object. log. bicycle. person. sign. rock. picnic table.' tokens per class [1, 1, 1, 1, 1, 1, 1, 1, 2]
+16:05:44 gdino_t_s1/final {"epoch": 1, "loss": 19097.1093, "terrain_ce": 0.0, "val_raw": 0.0658, "val_raw_recall": 0.0, "train_s": 647.8366, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.0658, "epoch_s": 687.4755}
+16:17:11 gdino_t_s1/final {"epoch": 2, "loss": 5.1413, "terrain_ce": 0.0, "val_raw": 0.1235, "val_raw_recall": 0.0746, "train_s": 646.8945, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.1235, "epoch_s": 686.2575}
+16:28:37 gdino_t_s1/final {"epoch": 3, "loss": 4.734, "terrain_ce": 0.0, "val_raw": 0.1426, "val_raw_recall": 0.1509, "train_s": 647.4047, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.1426, "epoch_s": 686.5429}
+16:40:03 gdino_t_s1/final {"epoch": 4, "loss": 4.5252, "terrain_ce": 0.0, "val_raw": 0.1836, "val_raw_recall": 0.2803, "train_s": 647.1465, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.1836, "epoch_s": 686.1663}
+16:51:29 gdino_t_s1/final {"epoch": 5, "loss": 4.3714, "terrain_ce": 0.0, "val_raw": 0.1902, "val_raw_recall": 0.2811, "train_s": 646.4993, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.1902, "epoch_s": 685.808}
+17:02:55 gdino_t_s1/final {"epoch": 6, "loss": 4.2058, "terrain_ce": 0.0, "val_raw": 0.2419, "val_raw_recall": 0.2944, "train_s": 646.9546, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.2419, "epoch_s": 686.0662}
+17:14:21 gdino_t_s1/final {"epoch": 7, "loss": 4.0942, "terrain_ce": 0.0, "val_raw": 0.2132, "val_raw_recall": 0.2562, "train_s": 647.0907, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.2132, "epoch_s": 685.7302}
+17:25:47 gdino_t_s1/final {"epoch": 8, "loss": 4.05, "terrain_ce": 0.0, "val_raw": 0.2922, "val_raw_recall": 0.33, "train_s": 646.444, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.2922, "epoch_s": 685.6182}
+17:37:13 gdino_t_s1/final {"epoch": 9, "loss": 3.9513, "terrain_ce": 0.0, "val_raw": 0.3478, "val_raw_recall": 0.3823, "train_s": 646.7969, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.3478, "epoch_s": 686.0261}
+17:48:38 gdino_t_s1/final {"epoch": 10, "loss": 3.9411, "terrain_ce": 0.0, "val_raw": 0.3253, "val_raw_recall": 0.3267, "train_s": 647.0095, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.3253, "epoch_s": 685.5217}
+18:00:05 gdino_t_s1/final {"epoch": 11, "loss": 3.8807, "terrain_ce": 0.0, "val_raw": 0.3617, "val_raw_recall": 0.3483, "train_s": 648.091, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.3617, "epoch_s": 687.3017}
+18:11:33 gdino_t_s1/final {"epoch": 12, "loss": 3.8306, "terrain_ce": 0.0, "val_raw": 0.3695, "val_raw_recall": 0.3549, "train_s": 648.0479, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.3695, "epoch_s": 687.2643}
+18:23:00 gdino_t_s1/final {"epoch": 13, "loss": 3.7843, "terrain_ce": 0.0, "val_raw": 0.365, "val_raw_recall": 0.3789, "train_s": 648.7844, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.365, "epoch_s": 687.2759}
+18:34:27 gdino_t_s1/final {"epoch": 14, "loss": 3.7584, "terrain_ce": 0.0, "val_raw": 0.389, "val_raw_recall": 0.3889, "train_s": 648.0699, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.389, "epoch_s": 687.1207}
+18:45:55 gdino_t_s1/final {"epoch": 15, "loss": 3.7579, "terrain_ce": 0.0, "val_raw": 0.3829, "val_raw_recall": 0.3897, "train_s": 648.8098, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.3829, "epoch_s": 687.4281}
+18:57:27 gdino_t_s1/final {"epoch": 16, "loss": 3.7597, "terrain_ce": 0.0, "val_raw": 0.3838, "val_raw_recall": 0.3823, "train_s": 652.4675, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.3838, "epoch_s": 692.0677}
+18:58:07 gdino_t_s1 val AP50 0.3890 recall 0.3889
+19:00:07 gdino_t_s1 calib AP50 0.2882 recall 0.4404
+19:02:28 gdino_t_s1 shift AP50 0.2882 recall 0.5454
+19:03:29 gdino_t_s1 DONE lr 5e-05 best ep 14 val 0.3890 calib 0.2882 shift 0.2882
+19:03:29 job time min 189.7 gdino_t_s1
+--- RESULT gdino_t_s1/result.json
+{"key":"gdino_t","lr":5e-05,"seed":1,"cfg":{"tcm":false,"rfs":false,"ssa":false,"ema":false},"best_val":0.3890258584562999,"best_epoch":14,"best_val_raw":0.3890258584562999,"best_epoch_raw":14,"stopped_by":"max_epochs","minutes":183.69321120182673,"skipped_nonfinite":0,"iters_per_epoch":396,"tune":[],"chosen_lr":5e-05,"eval":{"val":{"mAP50":0.3890258584562999,"recall":0.3888888888888889,"precision":0.6847058823529412,"ap":[0.378107669979839,0.6583721199706049,0.31625071043081887,0.1801273679941403,NaN,0.7067602040816326,0.09704769923587389,0.38651523750118977,NaN]},"calib":{"mAP50":0.28823334125542444,"recall":0.44036697247706424,"precision":0.6257234726688103,"ap":[0.1927234981484616,0.621685972598979,0.11102799510733784,0.20002039319290105,0.0,0.8494082125603866,0.15742449035788308,0.17357616807744683,NaN]},"shift":{"mAP50":0.28823654066537713,"recall":0.5454110898661568,"precision":0.7399610136452242,"ap":[0.19296817822587908,0.6856535570743703,0.3188117879986414,0.17423813966841725,0.0,0.43944543685473586,0.006013965305182314,0.05946431819623616,0.7175334826649322]}},"job":{"type":"seed","key":"gdino_t","lr":5e-05,"seed":1,"name":"gdino_t_s1"}}
+
+====================================================================================================
+== RUN gdino_t_s2   |   w2a2 (transdet-w2a2, gpu1.log)
+== job: {"type": "seed", "key": "gdino_t", "lr": 5e-05, "seed": 2, "name": "gdino_t_s2"}   (plan file wave2_A.json)
+====================================================================================================
+15:54:16 Grounding-DINO prompt: 'pole. vehicle. object. log. bicycle. person. sign. rock. picnic table.' tokens per class [1, 1, 1, 1, 1, 1, 1, 1, 2]
+16:05:24 gdino_t_s2/final {"epoch": 1, "loss": 19338.4031, "terrain_ce": 0.0, "val_raw": 0.0684, "val_raw_recall": 0.0, "train_s": 627.7511, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.0684, "epoch_s": 666.6838}
+16:16:27 gdino_t_s2/final {"epoch": 2, "loss": 4.9166, "terrain_ce": 0.0, "val_raw": 0.14, "val_raw_recall": 0.0365, "train_s": 625.0474, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.14, "epoch_s": 663.5138}
+16:27:30 gdino_t_s2/final {"epoch": 3, "loss": 4.5386, "terrain_ce": 0.0, "val_raw": 0.2923, "val_raw_recall": 0.1352, "train_s": 624.6611, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.2923, "epoch_s": 662.7326}
+16:38:32 gdino_t_s2/final {"epoch": 4, "loss": 4.2747, "terrain_ce": 0.0, "val_raw": 0.2744, "val_raw_recall": 0.2968, "train_s": 624.8317, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.2744, "epoch_s": 662.3333}
+16:49:35 gdino_t_s2/final {"epoch": 5, "loss": 4.1298, "terrain_ce": 0.0, "val_raw": 0.241, "val_raw_recall": 0.2612, "train_s": 624.7818, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.241, "epoch_s": 662.344}
+17:00:37 gdino_t_s2/final {"epoch": 6, "loss": 3.9849, "terrain_ce": 0.0, "val_raw": 0.3129, "val_raw_recall": 0.3167, "train_s": 624.2814, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.3129, "epoch_s": 662.5223}
+17:11:39 gdino_t_s2/final {"epoch": 7, "loss": 3.9567, "terrain_ce": 0.0, "val_raw": 0.2533, "val_raw_recall": 0.3342, "train_s": 624.6442, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.2533, "epoch_s": 662.369}
+17:22:43 gdino_t_s2/final {"epoch": 8, "loss": 3.8855, "terrain_ce": 0.0, "val_raw": 0.3207, "val_raw_recall": 0.3234, "train_s": 624.9356, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.3207, "epoch_s": 663.1613}
+17:33:45 gdino_t_s2/final {"epoch": 9, "loss": 3.8557, "terrain_ce": 0.0, "val_raw": 0.3188, "val_raw_recall": 0.3002, "train_s": 624.7699, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.3188, "epoch_s": 662.162}
+17:44:48 gdino_t_s2/final {"epoch": 10, "loss": 3.8288, "terrain_ce": 0.0, "val_raw": 0.3208, "val_raw_recall": 0.3657, "train_s": 625.0643, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.3208, "epoch_s": 663.2412}
+17:55:52 gdino_t_s2/final {"epoch": 11, "loss": 3.7761, "terrain_ce": 0.0, "val_raw": 0.3253, "val_raw_recall": 0.3872, "train_s": 626.0399, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.3253, "epoch_s": 664.1093}
+18:06:56 gdino_t_s2/final {"epoch": 12, "loss": 3.7537, "terrain_ce": 0.0, "val_raw": 0.3108, "val_raw_recall": 0.3831, "train_s": 625.631, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.3108, "epoch_s": 663.3488}
+18:18:00 gdino_t_s2/final {"epoch": 13, "loss": 3.7392, "terrain_ce": 0.0, "val_raw": 0.3413, "val_raw_recall": 0.3914, "train_s": 626.0039, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.3413, "epoch_s": 664.1113}
+18:29:03 gdino_t_s2/final {"epoch": 14, "loss": 3.7053, "terrain_ce": 0.0, "val_raw": 0.3178, "val_raw_recall": 0.3773, "train_s": 626.1077, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.3178, "epoch_s": 663.7724}
+18:40:06 gdino_t_s2/final {"epoch": 15, "loss": 3.7223, "terrain_ce": 0.0, "val_raw": 0.325, "val_raw_recall": 0.3781, "train_s": 625.3774, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.325, "epoch_s": 663.0259}
+18:51:11 gdino_t_s2/final {"epoch": 16, "loss": 3.7158, "terrain_ce": 0.0, "val_raw": 0.3307, "val_raw_recall": 0.3698, "train_s": 626.7756, "iters": 396, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.3307, "epoch_s": 664.5483}
+18:51:49 gdino_t_s2 val AP50 0.3413 recall 0.3914
+18:53:42 gdino_t_s2 calib AP50 0.2546 recall 0.4391
+18:55:55 gdino_t_s2 shift AP50 0.2644 recall 0.5158
+18:56:52 gdino_t_s2 DONE lr 5e-05 best ep 13 val 0.3413 calib 0.2546 shift 0.2644
+18:56:52 job time min 183.1 gdino_t_s2
+--- RESULT gdino_t_s2/result.json
+{"key":"gdino_t","lr":5e-05,"seed":2,"cfg":{"tcm":false,"rfs":false,"ssa":false,"ema":false},"best_val":0.3412974195376433,"best_epoch":13,"best_val_raw":0.3412974195376433,"best_epoch_raw":13,"stopped_by":"max_epochs","minutes":177.43152444362642,"skipped_nonfinite":0,"iters_per_epoch":396,"tune":[],"chosen_lr":5e-05,"eval":{"val":{"mAP50":0.3412974195376433,"recall":0.3913764510779436,"precision":0.6773913043478261,"ap":[0.3425983220679859,0.6292113882981558,0.15401517630261832,0.2109203081940294,NaN,0.4599429689226463,0.23095766784645835,0.3614361051316092,NaN]},"calib":{"mAP50":0.25455224800447196,"recall":0.43905635648754915,"precision":0.6402400505369551,"ap":[0.15929944963416964,0.6430897961042832,0.11804923277282957,0.193576233561989,0.0,0.5538665925375486,0.2686172644084455,0.09991941501650986,NaN]},"shift":{"mAP50":0.2643747065527602,"recall":0.515774378585086,"precision":0.7481481481481481,"ap":[0.21367981299190603,0.6372229999566502,0.290924133113509,0.15469350937860535,0.0,0.2840117846346516,0.009981629605138024,0.1015048209093649,0.687353668385017]}},"job":{"type":"seed","key":"gdino_t","lr":5e-05,"seed":2,"name":"gdino_t_s2"}}
+
+====================================================================================================
+== RUN gdino_t_rellis   |   w2b (transdet-w2b, gpu1.log)
+== job: {"type": "transfer", "key": "gdino_t", "dataset": "rellis", "init_run": "gdino_t", "lr": 5e-05, "epochs": 6, "name": "gdino_t_rellis"}   (plan file wave2_B.json)
+====================================================================================================
+21:08:51 Grounding-DINO prompt: 'pole. vehicle. object. building. log. person. fence. barrier. rubble.' tokens per class [1, 1, 1, 1, 1, 1, 1, 1, 1]
+21:09:03 gdino_t_rellis/ft init from checkpoint: loaded 1056 tensors; missing 0
+21:17:48 gdino_t_rellis/ft {"epoch": 1, "loss": 4.662, "terrain_ce": 0.0, "val_raw": 0.2861, "val_raw_recall": 0.4614, "train_s": 486.6605, "iters": 302, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.2861, "epoch_s": 524.8383}
+21:26:36 gdino_t_rellis/ft {"epoch": 2, "loss": 4.1566, "terrain_ce": 0.0, "val_raw": 0.3542, "val_raw_recall": 0.5489, "train_s": 490.7352, "iters": 302, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.3542, "epoch_s": 527.5809}
+21:35:22 gdino_t_rellis/ft {"epoch": 3, "loss": 4.009, "terrain_ce": 0.0, "val_raw": 0.3644, "val_raw_recall": 0.5721, "train_s": 488.8879, "iters": 302, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.3644, "epoch_s": 526.6047}
+21:44:09 gdino_t_rellis/ft {"epoch": 4, "loss": 3.9054, "terrain_ce": 0.0, "val_raw": 0.3409, "val_raw_recall": 0.5927, "train_s": 489.9817, "iters": 302, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.3409, "epoch_s": 526.2812}
+21:53:18 gdino_t_rellis/ft {"epoch": 5, "loss": 3.8201, "terrain_ce": 0.0, "val_raw": 0.3575, "val_raw_recall": 0.5851, "train_s": 509.2562, "iters": 302, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.3575, "epoch_s": 549.7417}
+22:02:27 gdino_t_rellis/ft {"epoch": 6, "loss": 3.8114, "terrain_ce": 0.0, "val_raw": 0.347, "val_raw_recall": 0.5802, "train_s": 508.9531, "iters": 302, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.347, "epoch_s": 548.8976}
+22:03:07 gdino_t_rellis val AP50 0.3644 recall 0.5721
+22:05:52 gdino_t_rellis test AP50 0.2467 recall 0.2881
+22:07:41 gdino_t_rellis DONE transfer test AP50 0.2467
+22:07:41 job time min 59.1 gdino_t_rellis
+--- RESULT gdino_t_rellis/result.json
+{"key":"gdino_t","lr":5e-05,"seed":0,"cfg":{"tcm":false,"rfs":false,"ssa":false,"ema":false},"best_val":0.3644019435272739,"best_epoch":3,"best_val_raw":0.3644019435272739,"best_epoch_raw":3,"stopped_by":"max_epochs","minutes":53.67164180676142,"skipped_nonfinite":0,"iters_per_epoch":302,"eval":{"val":{"mAP50":0.3644019435272739,"recall":0.5721231766612642,"precision":0.8293113596233078,"ap":[0.00013248333534366494,NaN,NaN,NaN,0.027170306028653324,0.8350250191925722,NaN,0.635018867785587,0.3246630412942131]},"test":{"mAP50":0.2466957796800035,"recall":0.2880694143167028,"precision":0.5804634695848085,"ap":[0.2969663887635617,0.3019729664455391,0.1255282037640382,0.0009265042988094831,0.0032841961582612605,0.8876996525201619,0.027501737993518564,0.1785384750041774,0.3978438921719638]}},"job":{"type":"transfer","key":"gdino_t","dataset":"rellis","init_run":"gdino_t","lr":5e-05,"epochs":6,"name":"gdino_t_rellis"},"names":["pole","vehicle","object","building","log","person","fence","barrier","rubble"]}
+
+====================================================================================================
+== RUN gdino_t_goose   |   w2b (transdet-w2b, gpu1.log)
+== job: {"type": "transfer", "key": "gdino_t", "dataset": "goose", "init_run": "gdino_t", "lr": 5e-05, "epochs": 6, "name": "gdino_t_goose"}   (plan file wave2_B.json)
+====================================================================================================
+22:07:47 Grounding-DINO prompt: 'pole. vehicle. object. log. bicycle. person. sign. rock. picnic table.' tokens per class [1, 1, 1, 1, 1, 1, 1, 1, 2]
+22:08:03 gdino_t_goose/ft init from checkpoint: loaded 1056 tensors; missing 0
+22:21:18 gdino_t_goose/ft {"epoch": 1, "loss": 4.5821, "terrain_ce": 0.0, "val_raw": 0.1343, "val_raw_recall": 0.2332, "train_s": 783.3664, "iters": 481, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.1343, "epoch_s": 794.5215}
+22:34:38 gdino_t_goose/ft {"epoch": 2, "loss": 4.2525, "terrain_ce": 0.0, "val_raw": 0.2058, "val_raw_recall": 0.2516, "train_s": 788.6939, "iters": 481, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.2058, "epoch_s": 799.9386}
+22:48:06 gdino_t_goose/ft {"epoch": 3, "loss": 4.1861, "terrain_ce": 0.0, "val_raw": 0.2496, "val_raw_recall": 0.2991, "train_s": 796.9167, "iters": 481, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.2496, "epoch_s": 807.8053}
+23:01:18 gdino_t_goose/ft {"epoch": 4, "loss": 4.0294, "terrain_ce": 0.0, "val_raw": 0.2973, "val_raw_recall": 0.303, "train_s": 781.7272, "iters": 481, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.2973, "epoch_s": 791.9309}
+23:14:51 gdino_t_goose/ft {"epoch": 5, "loss": 4.0029, "terrain_ce": 0.0, "val_raw": 0.3375, "val_raw_recall": 0.3215, "train_s": 801.0413, "iters": 481, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.3375, "epoch_s": 812.8381}
+23:28:44 gdino_t_goose/ft {"epoch": 6, "loss": 3.9794, "terrain_ce": 0.0, "val_raw": 0.3341, "val_raw_recall": 0.3294, "train_s": 823.407, "iters": 481, "lr": 0.0, "skipped_nonfinite": 0, "val_sel": 0.3341, "epoch_s": 833.484}
+23:28:55 gdino_t_goose val AP50 0.3375 recall 0.3215
+23:29:49 gdino_t_goose test AP50 0.2679 recall 0.3848
+23:30:32 gdino_t_goose DONE transfer test AP50 0.2679
+23:30:32 job time min 82.8 gdino_t_goose
+--- RESULT gdino_t_goose/result.json
+{"key":"gdino_t","lr":5e-05,"seed":0,"cfg":{"tcm":false,"rfs":false,"ssa":false,"ema":false},"best_val":0.3374699119916126,"best_epoch":5,"best_val_raw":0.3374699119916126,"best_epoch_raw":5,"stopped_by":"max_epochs","minutes":80.98367861509323,"skipped_nonfinite":0,"iters_per_epoch":481,"eval":{"val":{"mAP50":0.3374699119916126,"recall":0.3214756258234519,"precision":0.5370018975332068,"ap":[0.21229888205722733,0.4517959293274152,0.5062043485259217,NaN,0.22053910225641835,0.366373897707231,0.32866469194213344,0.2764125321249413,NaN]},"test":{"mAP50":0.2679219422327617,"recall":0.38483067450321856,"precision":0.6163403614457831,"ap":[0.2700264088977443,0.5453429941352727,0.004475084663763909,NaN,0.12174179404354865,0.4607456087327809,0.3410512903221916,0.13207041483402956,NaN]}},"job":{"type":"transfer","key":"gdino_t","dataset":"goose","init_run":"gdino_t","lr":5e-05,"epochs":6,"name":"gdino_t_goose"},"names":["pole","vehicle","object","log","bicycle","person","sign","rock","picnic-table"]}
+
+====================================================================================================
+== RUN efficiency   |   w2b (transdet-w2b, post.log)
+====================================================================================================
+00:29:21 EFF {"key": "gdino_t", "params_M": 172.24909, "gflops": 179.501894144, "latency_ms_fp32": 131.5491819381714, "fps_fp32": 7.601719640263546, "latency_ms_fp16": 117.31334447860718, "fps_fp16": 8.524179448164622, "peak_mem_GB_bs8_infer": 3.158142464}
+
