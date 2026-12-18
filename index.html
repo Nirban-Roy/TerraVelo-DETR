@@ -1,528 +1,406 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light">
-<title>TerraVelo-DETR</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartNest</title>
 <style>
-:root{color-scheme:light;--bg:#d9eff5;--card:#fff;--ink:#0d2230;--soft:#436472;--line:#b4d9e2;--deep:#0b4f6c;--acc:#f28c28;--lite:#4aa3c2;--teal:#13a3a8}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:64px}
-body{background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
-h1,h2,h3{font-family:Georgia,'Times New Roman',serif;line-height:1.15;font-weight:600}
-h2{font-size:clamp(1.6rem,4vw,2.2rem);margin-bottom:10px;color:var(--deep)}
-h3{font-size:1.15rem;margin:28px 0 10px;color:var(--deep)}
-img{max-width:100%;display:block}
-nav{position:sticky;top:0;z-index:5;background:var(--deep);box-shadow:0 2px 10px rgba(5,44,63,.3)}
-nav div{max-width:1040px;margin:auto;display:flex;gap:4px;padding:10px 16px;overflow-x:auto}
-nav a{color:#d6f0f5;text-decoration:none;font-size:.9rem;padding:4px 14px;border-radius:20px;white-space:nowrap;font-weight:600}
-nav a:hover{background:var(--acc);color:#fff}
-.wrap{max-width:1040px;margin:auto;padding:0 20px}
-header{background:linear-gradient(120deg,#052c3f,#0b4f6c 40%,#0f8f9a 75%,#38c9a4);background-size:220% 220%;animation:drift 14s ease-in-out infinite;color:#fff;padding:clamp(40px,8vw,80px) 0}
-@keyframes drift{50%{background-position:100% 60%}}
-header h1{font-size:clamp(2rem,6vw,3.4rem);max-width:17ch}
-header p{max-width:54ch;margin:16px 0 24px;color:#e6f8f6;font-size:1.05rem}
-header .eyebrow{color:#ffd08a}
-.eyebrow{color:#e0701a;font-weight:800;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
-.btn{display:inline-block;background:var(--acc);color:#fff;border:0;border-radius:30px;padding:12px 24px;font:700 .95rem system-ui,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 3px 10px rgba(242,140,40,.4)}
-.btn.ghost{background:transparent;box-shadow:inset 0 0 0 1.5px #ffffffa0;margin-left:8px}
-section{padding:clamp(40px,7vw,64px) 0 0}
-.lead{color:var(--soft);max-width:66ch;margin-bottom:22px}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:16px;padding:20px;box-shadow:0 4px 16px rgba(11,79,108,.1)}
-.stage{align-items:stretch}
-.count{margin-bottom:12px;color:var(--soft)}.count b{font:700 2rem Georgia,serif;color:var(--acc);display:inline-block;min-width:1.4em}
-svg{display:block;width:100%;height:auto}
-#scene{border-radius:12px;margin-bottom:14px}
-.ob rect{fill:none;stroke-width:3;transform-box:fill-box;transform-origin:center;transition:all .55s ease;opacity:0}
-.ob text{font:700 12px system-ui,sans-serif;fill:#fff;opacity:0;transition:opacity .4s}
-.ob .tag{fill:#0d2230;stroke:none;transition:opacity .4s}
-#scan{opacity:0}#scan.go{opacity:1;animation:scan 1.1s linear}
-@keyframes scan{from{transform:translateX(0)}to{transform:translateX(400px)}}
-#pg,#terrain{opacity:0;transition:opacity .5s}
-.steps{list-style:none;counter-reset:s;display:grid;gap:14px}
-.steps li{counter-increment:s;position:relative;padding-left:46px;opacity:.45;transition:opacity .4s,transform .4s}
-.steps li.on{opacity:1;transform:translateX(4px)}
-.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:32px;height:32px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font-weight:700;transition:background .4s}
-.steps li.on::before{background:var(--acc)}
-.flow3{margin-top:20px}.flow3 .steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
-.tabs button{border:1px solid var(--lite);background:#fff;border-radius:20px;padding:6px 14px;cursor:pointer;font:600 .86rem system-ui,sans-serif;color:var(--deep)}
-.tabs button.on{background:var(--deep);border-color:var(--deep);color:#fff}
-.sub button.on{background:var(--acc);border-color:var(--acc)}
-.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:8px;margin:14px 0}
-.dots i{aspect-ratio:1;border-radius:50%;background:var(--deep);transition:background .5s,transform .5s}
-.dots i.miss{background:#fff;box-shadow:inset 0 0 0 3px var(--acc);animation:blink 1.2s ease-in-out infinite}
-@keyframes blink{50%{transform:scale(.78)}}
-.meter{height:16px;background:#d6ecf1;border-radius:8px;margin:6px 0 2px}.meter i{display:block;height:100%;border-radius:8px;background:var(--acc);transition:width .8s}
-.big{font:700 1.5rem Georgia,serif;color:var(--deep)}
-.key{font-size:.85rem;color:var(--soft);margin-top:12px}
-.say{font-size:.9rem;background:#e3f4f6;border-left:4px solid var(--acc);border-radius:8px;padding:8px 12px;margin:10px 0;min-height:5.6em}
-.lead-in{display:block;color:var(--deep);font-size:1rem}
-.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:.88rem}.legend i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:6px;vertical-align:-2px}.legend .found{background:var(--deep)}.legend .lost{box-shadow:inset 0 0 0 3px var(--acc)}
-.fact{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}.fact .key{margin-top:4px}
-.demo svg{background:#fff;border:1px solid var(--line);border-radius:12px;font:12px system-ui,sans-serif}.demo>b{display:block;margin:6px 0;color:var(--deep)}
-.note{color:var(--soft);font-size:.96rem;margin:10px 0}
-.desc{font-size:.9rem;color:var(--soft);margin-bottom:8px}
-.run{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:6px}.run b{display:block;color:var(--deep);margin-bottom:4px}.run p{font-size:.92rem}
-code{background:#d6ecf1;border-radius:5px;padding:1px 5px;font-size:.82rem;overflow-wrap:anywhere}
-.x{position:fixed;top:14px;right:18px;width:42px;height:42px;border-radius:50%;border:2px solid #fff;background:var(--acc);color:#fff;font:700 20px system-ui;cursor:pointer}
-.mini{padding:14px}.mini b{display:block;margin-top:8px;color:var(--deep)}.mini p{font-size:.9rem;color:var(--soft)}
-.mini svg{border-radius:10px;background:#cfeaf1}
-details{border-bottom:1px solid var(--line);padding:12px 0}
-summary{cursor:pointer;font-weight:700;color:var(--deep)}
-.more{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:22px;align-items:center;padding:6px 0}
-.more p{margin-top:10px;font-size:.96rem;color:var(--soft)}.more p:first-child{margin-top:0}
-.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:10px}
-figure{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;margin:0}
-figure img{margin:auto;cursor:zoom-in}
-figcaption{text-align:center;color:var(--soft);font-size:.85rem;margin-top:8px}
-#gview figure img{height:clamp(220px,46vw,440px);width:100%;object-fit:contain}
-.scroll{overflow-x:auto}
-.net img{min-width:720px}
-.bar{display:grid;grid-template-columns:190px 1fr 48px;gap:10px;align-items:center;margin:9px 0;font-size:.88rem}
-.track{height:16px;background:#d6ecf1;border-radius:8px;overflow:hidden}
-.track i{display:block;height:100%;background:var(--lite);border-radius:8px}
-.bar.ref i{background:var(--acc)}.bar.ref span{font-weight:700}
-.pb{display:grid;grid-template-columns:110px 1fr 90px;gap:10px;align-items:center;margin:8px 0;font-size:.85rem}
-.pb .two2{display:grid;gap:3px}
-.pb .track{height:11px}.pb .b i{background:var(--acc)}
-.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
-.tables{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;align-items:start}.tables .full{grid-column:1/-1}.tables>div{min-width:0}
-.tables .side{display:grid;grid-template-rows:subgrid;grid-row:span 3;row-gap:0}.side .scroll{display:flex}.side table{height:100%}
-table{width:100%;border-collapse:collapse;font-size:.82rem;background:#fff}
-th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
-th{background:var(--deep);color:#fff}
-tr.ours td{background:#fde4c6;font-weight:700}
-tr.extra td{color:var(--soft);font-style:italic}
-.term{background:#06222f;color:#e2f4f2;border-radius:12px;padding:16px 18px;margin:6px 0 18px;font-size:.9rem}
-.term ol{padding-left:20px}.term li{margin:10px 0;line-height:2}
-.ui{display:inline-block;border-radius:6px;padding:0 10px;font:600 .82rem/1.9 system-ui,sans-serif;white-space:nowrap;background:#fff;color:#202124;border:1px solid #d0d7de;text-decoration:none}
-.ui.gh{background:#1f883d;border-color:#1f883d;color:#fff}.ui.kg{border-radius:20px;background:#ffcb2f;border-color:#ffcb2f;color:#1f1f1f}.ui.dark{background:#000;border-color:#555;color:#fff;border-radius:20px}.term b{color:#ffd7a8}.term code{background:#d9f7ee;color:#0b4f46;font-weight:600}
-footer{margin-top:60px;border-top:1px solid var(--line);padding:24px 0;text-align:center;color:var(--soft);font-size:.85rem}
-dialog{border:0;background:#fff;border-radius:12px;padding:10px;max-width:96vw;max-height:94vh;margin:auto;cursor:zoom-out}
-dialog img{max-height:88vh}
-dialog::backdrop{background:#041a24d9}
-.rise{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}.rise.in{opacity:1;transform:none}
-@media(min-width:761px){.more .say{min-height:10em}.cols .say{min-height:7em}.three .say{min-height:11em}.three .demo>b{min-height:2.6em}.three .desc{min-height:10.5em}}
-@media(max-width:760px){.two,.three,.more,.tables,.flow3 .steps,.run,.cols{grid-template-columns:minmax(0,1fr)}.tables .side{display:block;margin-bottom:18px}table{font-size:.7rem}th,td{padding:4px 3px}.bar{grid-template-columns:1fr 48px}.bar span{grid-column:1/-1;margin-bottom:-6px}.btn.ghost{margin:10px 0 0}.pb{grid-template-columns:80px 1fr 70px}.say{min-height:0}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rise{opacity:1;transform:none}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--brand:#4f46e5;--green:#0e9f6e}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1f2937;min-height:100vh;background:linear-gradient(160deg,#2563eb,#4f46e5 55%,#7c3aed) fixed}
+#app{max-width:560px;margin:0 auto;padding:0 16px 90px}
+.top{display:flex;align-items:center;gap:10px;padding:14px 0;color:#fff;position:sticky;top:0;z-index:5;background:linear-gradient(160deg,#2563eb,#4f46e5);margin:0 -16px;padding-left:16px;padding-right:16px}
+.top h1{flex:1;font-size:18px;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ib{background:rgba(255,255,255,.2);color:#fff;border:0;border-radius:50%;width:38px;height:38px;font-size:18px;font-weight:800;cursor:pointer}
+.av{background:#fff;color:var(--brand)}
+h2{color:#fff;font-size:17px;margin:22px 4px 10px}
+.card{background:#fff;border-radius:18px;padding:14px;margin-bottom:10px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.card h3{margin:0 0 2px;font-size:16px}
+.sub{color:#6b7280;font-size:13px;margin:2px 0}
+.hero{background:linear-gradient(135deg,rgba(255,255,255,.28),rgba(255,255,255,.1));border:1px solid rgba(255,255,255,.4);border-radius:24px;padding:20px;color:#fff;margin-top:6px}
+.hero .big{font-size:24px;font-weight:800}
+.stats{display:flex;gap:10px;margin-top:14px}.stat{flex:1;background:rgba(255,255,255,.16);border-radius:16px;padding:12px 14px}.stat b{font-size:26px;display:block}.stat span{font-size:12px;opacity:.85}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{background:#fff;border-radius:20px;padding:16px;min-height:118px;display:flex;flex-direction:column;cursor:pointer;border:1px solid #e5e7eb}
+.tile.wide{grid-column:1/-1}.tile .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:20px}
+.tile .tt{margin-top:auto;font-weight:800;font-size:15px}.tile .ts{color:#6b7280;font-size:12px}
+.tile .row{display:flex;justify-content:space-between;align-items:flex-start}
+.badge{background:#dc2626;color:#fff;border-radius:20px;padding:3px 10px;font-weight:800;font-size:14px}
+label{display:block;color:#fff;font-weight:700;font-size:13px;margin:14px 4px 6px}
+.card label{color:#374151}
+input,textarea{width:100%;border:1px solid #d1d5db;border-radius:14px;padding:13px 14px;font-size:16px;background:#fff;font-family:inherit}
+input:focus,textarea:focus{outline:2px solid #a5b4fc}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:14px;font-size:16px;font-weight:700;color:#fff;background:var(--green);cursor:pointer;margin-top:16px}
+.btn.sm{padding:11px;margin-top:8px;font-size:14px}.btn.red{background:#dc2626}.btn.white{background:#fff;color:var(--brand)}.btn.out{background:#fff;color:var(--brand);border:1px solid #c7d2fe}.btn.grey{background:#e5e7eb;color:#374151}
+.btn:disabled{opacity:.6}
+.two{display:flex;gap:10px}.two>*{flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:#fff;border:1px solid #d1d5db;border-radius:20px;padding:9px 14px;font-size:14px;cursor:pointer;color:#374151}
+.chip.on{background:var(--brand);color:#fff;border-color:var(--brand);font-weight:700}
+.pill{display:inline-block;border-radius:20px;padding:3px 10px;font-size:11px;font-weight:800;margin-left:6px;vertical-align:middle}
+.p-pending{background:#ffedd5;color:#c2410c}.p-approved{background:#dcfce7;color:#15803d}.p-declined{background:#fee2e2;color:#b91c1c}.p-info{background:#e0e7ff;color:#4338ca}.p-warn{background:#fee2e2;color:#b91c1c}.p-open{background:#ffedd5;color:#c2410c}.p-scheduled{background:#dbeafe;color:#1d4ed8}.p-done{background:#dcfce7;color:#15803d}
+.sg{background:#fff;border-radius:14px;margin-top:4px;box-shadow:0 4px 16px rgba(0,0,0,.18);overflow:hidden}.sg div{padding:11px 14px;border-bottom:1px solid #f3f4f6;cursor:pointer;color:#111}.sg small{color:#6b7280}
+.fab{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--green);color:#fff;border:0;border-radius:30px;padding:15px 26px;font-size:16px;font-weight:800;box-shadow:0 6px 18px rgba(0,0,0,.3);cursor:pointer;z-index:6}
+.toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:#065f46;color:#fff;padding:12px 18px;border-radius:14px;z-index:20;max-width:90%;font-weight:600}.toast.err{background:#b91c1c}
+.empty{color:#fff;text-align:center;padding:40px 20px;opacity:.9}
+.login{padding-top:50px;text-align:center;color:#fff}.login .logo{font-size:30px;font-weight:900;letter-spacing:.5px}
+.white{color:#fff}.small{font-size:12.5px;color:rgba(255,255,255,.85)}
+details.card summary{cursor:pointer;font-weight:800;list-style:none}details.card summary::-webkit-details-marker{display:none}
+.lab{padding:10px 0;border-top:1px solid #f3f4f6;cursor:pointer}
+.mo{border-left:4px solid var(--brand)}.mo h3{color:var(--brand)}
+.mrow{padding:6px 0;font-size:14px}
+@media print{body{background:#fff}.top,.fab,.noprint{display:none}.card{box-shadow:none;border:1px solid #ddd}}
 </style>
 </head>
 <body>
-<nav><div><a href="#concept">Concept</a><a href="#architecture">Architecture</a><a href="#dataset">Data</a><a href="#results">Results</a><a href="#code">Code</a></div></nav>
-<header><div class="wrap">
-<div class="eyebrow">Python research code</div>
-<h1>TerraVelo-DETR</h1>
-<p>A robot camera finds poles, logs, rocks, vehicles and people away from the road, and it reads the type of ground to do it better on trails it has never seen.</p>
-<a class="btn" href="#demo">Try it now</a><a class="btn ghost" href="#results">Jump to results</a>
-</div></header>
-
-<section id="concept"><div class="wrap">
-<div class="eyebrow">The concept</div><h2>What it does</h2>
-<p class="lead">A robot that drives through fields and forests has to know what is in its way. <b>Object detection</b> means looking at a picture, drawing a box around each thing and naming it. <b>TerraVelo-DETR</b> uses a <b>transformer</b>, a network that lets every part of the picture look at every other part. It also reads the <b>type of ground</b> and uses it to tune itself, and it can nudge each box with a learned <b>velocity</b>, a small push towards the right place.</p>
-<div class="two stage" id="demo">
-<div class="card"><div class="count"><b id="num">0</b> obstacles found</div>
-<svg id="scene" viewBox="0 0 400 250" role="img" aria-label="An off-road scene with a pole, a log, a rock, a person and a vehicle">
-<defs><marker id="tip" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#0d2230"/></marker></defs>
-<rect width="400" height="250" fill="#cfeaf1"/><circle cx="330" cy="46" r="22" fill="#f6c36b"/>
-<path d="M0 120 Q90 80 180 118 T400 105 V250 H0Z" fill="#8fbf8a"/><path d="M0 160 Q120 135 240 162 T400 150 V250 H0Z" fill="#6aa56a"/>
-<path d="M165 250 Q200 190 190 130 L215 130 Q240 190 285 250Z" fill="#c9a879"/>
-<rect x="66" y="80" width="9" height="90" fill="#5a4634"/><rect x="56" y="86" width="29" height="6" fill="#5a4634"/>
-<rect x="92" y="196" width="78" height="20" rx="10" fill="#8a5a36"/><circle cx="162" cy="206" r="9" fill="#d9a877"/>
-<path d="M300 205 l18-26 26-3 20 29Z" fill="#8b8794"/>
-<circle cx="232" cy="142" r="7" fill="#0d2230"/><path d="M225 150 h14 l3 30 h-6 l-3-16 -3 16 h-8Z" fill="#0b4f6c"/>
-<rect x="290" y="108" width="62" height="28" rx="5" fill="#d6336c"/><rect x="300" y="96" width="32" height="14" rx="3" fill="#a3224f"/><circle cx="303" cy="138" r="8" fill="#0d2230"/><circle cx="340" cy="138" r="8" fill="#0d2230"/>
-<g id="pg" stroke="#fff" stroke-opacity=".65" stroke-width="1"></g>
-<rect id="scan" x="-6" width="6" height="250" fill="#fff" fill-opacity=".85"/>
-<g id="arrows" stroke="#0d2230" stroke-width="2"></g><g id="boxes"></g>
-<g id="terrain"><rect x="8" y="8" width="128" height="24" rx="12" fill="#0d2230"/><text x="20" y="25" font-size="12" font-weight="700" fill="#fff" font-family="system-ui">terrain: grass</text></g>
-</svg>
-<p class="say" id="story">Press the button and follow what the model does, one stage at a time.</p>
-<button class="btn" id="go" type="button">&#9654; Watch it detect</button>
-<p class="key">A drawing that shows the idea. Real numbers are further down.</p></div>
-<div class="card"><p><b>How many obstacles slip through?</b></p>
-<p class="desc" style="margin-top:8px">A detector gives every box a <b>confidence score</b>. We keep only boxes above a score cut-off. The cut-off is set on <b>calibration</b> pictures so that a chosen share of obstacles is missed. This is called <b>conformal risk control</b>.</p>
-<p class="desc">Ask for <b>fewer misses</b> and the cut-off drops, so more weak boxes pass, and <b>false alarms go up</b>. A false alarm is a box where there is no obstacle.</p>
-<p class="desc">Press a button: the circles and the two numbers show what we measured on trail scenes the model had never seen. The promise is not kept there, which is honest and common under a change of scene.</p>
-<div class="tabs" id="risk" style="margin-top:12px"><button type="button">Ask 20%</button><button type="button">Ask 30%</button><button type="button">Ask 40%</button></div>
-<div class="dots" id="dots"></div>
-<div class="legend"><span><i class="found"></i>obstacle found <b id="nf"></b></span><span><i class="lost"></i>obstacle missed <b id="nm"></b></span></div>
-<p class="key">All circles stand for obstacles.</p>
-<div class="fact"><p>Missed on new places <span class="big" id="miss"></span></p></div>
-<div class="fact"><p>False alarms per picture <span class="big" id="alarm"></span></p><div class="meter"><i id="meter"></i></div></div></div>
-</div>
-<div class="card flow3"><ol class="steps" id="steps">
-<li><b>Look.</b> A vision transformer turns the picture into features, and a small network reads the type of ground.</li>
-<li><b>Ask.</b> 300 learned questions each point at one box. The ground type tunes the features first.</li>
-<li><b>Nudge.</b> Two small velocity steps move every box a bit closer to its object.</li>
-</ol></div>
-
-<h3>Why it is hard</h3>
-<div class="three">
-<div class="card mini rise"><svg id="a-ground" viewBox="0 0 200 120" aria-label="Ground changing shape, colour and texture"></svg><b>The ground keeps changing</b><p>Grass, gravel and rocky ground differ in colour, shape and texture, even a few steps apart.</p></div>
-<div class="card mini rise"><svg id="a-plant" viewBox="0 0 200 120" aria-label="A rock hidden behind tall grass"></svg><b>Plants hide things</b><p>A rock behind tall grass shows only a small part of itself.</p></div>
-<div class="card mini rise"><svg id="a-crash" viewBox="0 0 200 120" aria-label="A robot hits a rock it did not see"></svg><b>A miss can hurt</b><p>If the robot does not see an obstacle, it drives straight into it.</p></div>
-</div>
-
-<h3>Five ideas behind it</h3>
-<p class="lead">You only need the basics of machine learning: a model turns <b>features</b> (lists of numbers, like the columns of a table) into an answer. Each idea below has an animation that plays on its own. Open them one by one.</p>
-<details open><summary>1. Reading the picture: CNN against vision transformer (DINOv2)</summary>
-<p class="note">Two common ways to turn a picture into features. A <b>CNN</b> slides a small window over it. A <b>vision transformer</b> cuts it into patches and lets every patch look at all the others at once.</p>
-<div class="cols">
-<div class="demo"><b>CNN: a small window slides</b><svg id="a-cnn" viewBox="0 0 300 180" aria-label="A small window sliding over pixels"></svg><p class="say"></p></div>
-<div class="demo"><b>Vision transformer: patches look at each other</b><svg id="a-vit" viewBox="0 0 300 180" aria-label="Patches turned into numbers that attend to similar patches"></svg><p class="say"></p></div>
-</div>
-<p class="note">Our encoder, <b>DINOv2</b>, is a vision transformer with 12 blocks that works on 14 by 14 pixel patches. It is <b>self supervised</b>: it learned from a huge number of unlabelled photos by solving its own puzzles, such as telling that two crops of one photo show the same scene. We use it as a ready, strong eye. A window attention trick keeps 1024 patches cheap enough to read at once.</p></details>
-<details><summary>2. The terrain code</summary><div class="more"><div><p>Grass, gravel and mulch look different, and a rock looks different on each. So the network first asks: <b>what ground am I looking at?</b> It averages its features over the whole picture, which is just a mean, like taking the mean of a column, and passes the result through a small two-layer network. The output is a short list of 256 numbers, the <b>terrain code</b>.</p><p>The code has two jobs. First, a tiny classifier must guess the ground from it, which forces the code to carry real meaning. Second, the code produces a <b>scale and a shift</b> for every feature channel: new feature = (1 + scale) times old feature + shift. This trick is called <b>FiLM</b>. It starts at no change at all, so training begins from the plain detector and learns only what the ground asks for.</p></div>
-<div class="demo"><svg id="a-terrain" viewBox="0 0 300 180" aria-label="Picture to terrain code to scaled features"></svg><p class="say"></p></div></div></details>
-<details><summary>3. The decoder with 300 questions</summary><div class="more"><div><p>The decoder starts with 300 learned <b>queries</b>. A query is a question: <b>is there an object here, and where are its edges?</b> Each query looks at the picture features, talks to the other queries so that two of them do not claim the same object, and finally gives one box and one class.</p><p>There is no list of fixed boxes and no step that removes duplicates by hand. During training, each real box is matched to exactly one query (<b>Hungarian matching</b>, the best one-to-one pairing). That query is taught to move its box onto the real one. All the other queries are taught to say <b>no object</b>.</p></div>
-<div class="demo"><svg id="a-dec" viewBox="0 0 300 180" aria-label="Queries look at the picture, propose boxes and are matched to real boxes"></svg><p class="say"></p></div></div></details>
-<details><summary>4. Velocity steps (flow matching)</summary><div class="more"><div><p>Think of parking a car. You are not there yet, so you ask which way to turn, move a little, and ask again.</p><p>During training we take a true box, shake it into a rough one, and teach the decoder the <b>velocity</b>: the direction and speed that carries the rough box along its path to the true one. It is like predicting a slope, as in linear regression, but for a moving box. Every decoder layer learns this. At test time the first answer is treated as the state halfway along the path, and two small steps carry it the rest of the way.</p><p>Honest note: in our tests these steps change the score by less than half a point, so most of the gain comes from the terrain code and the data tricks. The idea is kept because it trains the decoder to refine boxes and is cheap.</p></div>
-<div class="demo"><svg id="a-flow" viewBox="0 0 300 180" aria-label="A box moving in a straight line from a wrong place to the object"></svg><p class="say"></p></div></div></details>
-<details><summary>5. Three training helpers</summary>
-<div class="three" style="margin-top:10px">
-<div class="demo"><b>Rare classes drawn more often</b><p class="desc">Some classes are very rare: only 16 bicycle boxes in 5229 frames. If training pictures are picked purely at random, the model almost never practises on them. Repeat-factor sampling (RFS) measures how rare a class is and shows its pictures more often.</p><svg id="a-rfs" viewBox="0 0 300 180" aria-label="Repeat factor sampling draws rare classes more often"></svg><p class="say"></p></div>
-<div class="demo"><b>Scene shift</b><p class="desc">A new trail looks different: another light, another colour, another framing. So every training picture is randomly brightened, darkened, recoloured or cropped. This is scene-shift augmentation (SSA), and the model learns to look past such changes.</p><svg id="a-ssa" viewBox="0 0 300 180" aria-label="Brightness, colour and crop change at random"></svg><p class="say"></p></div>
-<div class="demo"><b>Weight averaging</b><p class="desc">Training makes the weights jump around a little at every step, like a noisy reading on a scale. Exponential moving average (EMA) keeps a slow running copy, new = 0.999 old + 0.001 latest, and we use that steadier copy for testing.</p><svg id="a-ema" viewBox="0 0 300 180" aria-label="A running average smooths a noisy value"></svg><p class="say"></p></div>
-</div></details>
-</div></section>
-
-<section id="architecture"><div class="wrap">
-<div class="eyebrow">The architecture</div><h2>How the pieces fit</h2>
-<p class="lead">The picture is cut into patches and read by the DINOv2-S vision transformer. A projector makes one feature map. The terrain code scales and shifts that map. A three-layer decoder with 300 queries gives boxes, and a velocity head can refine them in two steps.</p>
-<figure class="scroll net rise"><img src="figures/architecture.png" alt="TerraVelo-DETR architecture"><figcaption>On a small screen, swipe sideways or tap to enlarge.</figcaption></figure>
-</div></section>
-
-<section id="dataset"><div class="wrap">
-<div class="eyebrow">The data</div><h2>Sample data</h2>
-<p class="lead">RUGD is a set of off-road video frames where every pixel is labelled. We turned the labels into boxes: 16463 boxes on 5229 frames, nine classes. This is the main dataset, used for training and testing. Four whole scenes are kept aside, to test places the model has never seen.</p>
-<div class="card" style="margin-bottom:14px">
-<div class="bar ref"><span>Test (unseen scenes)</span><div class="track"><i style="width:13.2%"></i></div><b>691</b></div>
-<div class="bar"><span>Training</span><div class="track"><i style="width:60.7%"></i></div><b>3171</b></div>
-<div class="bar"><span>Validation</span><div class="track"><i style="width:8.7%"></i></div><b>454</b></div>
-<div class="bar"><span>Calibration</span><div class="track"><i style="width:17.5%"></i></div><b>913</b></div>
-<p class="key">Number of frames. In each familiar scene 70% of frames are for training, 10% for validation and 20% for calibration. The test scenes are park-8, trail-14, trail-15 and village.</p>
-<div class="run" style="margin-top:12px">
-<p><b>Training</b>The pictures the model learns from, like the worked examples in a textbook.</p>
-<p><b>Validation</b>A small practice exam used to choose settings and the best moment to stop.</p>
-<p><b>Calibration</b>Pictures the model did not learn from. Our familiar scene scores come from these frames, and they set the score cut-off for the miss-rate study.</p>
-<p><b>Test</b>The final exam: scenes never shown during training or calibration.</p></div></div>
-<div class="card" style="margin-bottom:14px"><b>Test datasets</b><p class="desc">A <b>test dataset</b> is a set of pictures the model did not learn from. We trained on <b>RUGD</b>, and to see whether the model still works elsewhere we used <b>RELLIS-3D</b> and <b>GOOSE</b>, recorded in other places with other cameras.</p><p class="desc">They name objects in their own way, so each model first gets six more epochs of learning on their training frames, and is then scored on their test frames.</p>
-<table><tr><th>Frames</th><th>RELLIS-3D</th><th>GOOSE</th></tr><tr><td>Training</td><td>3302</td><td>7489</td></tr><tr><td>Validation</td><td>983</td><td>356</td></tr><tr><td>Test</td><td>1672</td><td>962</td></tr></table></div>
-<details><summary>Boxes per class</summary><div class="card" style="margin-top:10px"><div id="cls"></div><p class="key">All 16463 boxes. Logs are common, bicycles are very rare (16 boxes), which is why rare classes stay hard.</p></div></details>
-<details><summary>Frames per type of ground</summary><div class="card" style="margin-top:10px"><div id="ter"></div><p class="key">Dominant ground of each of the 5229 frames. Grass is the most common.</p></div></details>
-</div></section>
-
-<section id="results"><div class="wrap">
-<div class="eyebrow">The results</div><h2>How well it found obstacles</h2>
-<p class="lead">The score is <b>AP50</b>: higher is better, and a box counts when it overlaps the true one by at least half. TerraVelo-DETR scored 40.8 on familiar scenes and 37.9 on unseen ones, the best of the ten models on both. Gaps to the two closest models are inside the statistical margin, and a version without the velocity part is even better on unseen scenes (40.3).</p>
-<div class="card chart"><div class="tabs" id="split"><button type="button">Familiar scenes</button><button type="button">Unseen scenes</button></div><div id="bars"></div>
-<p class="key">Mean AP50 of 3 seeds on RUGD (bar axis from 0 to 50). The orange bar is our model, the italic names are extra versions of our model.</p></div>
-
-<h3>Graphs</h3>
-<div class="tabs" id="tabs"></div><div class="tabs sub" id="sub"></div>
-<div id="gview"></div>
-
-<h3>Tables</h3>
-<div class="tables">
-<div class="full"><h3>Detection on RUGD</h3><p class="desc">One row per detector, mean of 3 seeds (plus or minus is the spread between seeds). <b>AP50</b> says how good the boxes are overall, <b>mAP50-95</b> is stricter. "Fam." means familiar: new frames from places seen in training. "Unseen" means places never seen. Our row is shaded.</p><div class="scroll"><table id="t1"><tr><th>Detector</th><th>AP50 fam.</th><th>AP50 unseen</th><th>mAP50-95 fam.</th><th>mAP50-95 unseen</th></tr></table></div></div>
-<div class="full"><h3>By class, unseen scenes</h3><p class="desc">The same AP50 score split by type of obstacle, on the four unseen scenes (one run, seed 0). It shows who is good at what. For example people are found well by some detectors, while bicycles (only 10 boxes) stay near zero for everyone.</p><div class="scroll"><table id="t2"><tr><th>Model</th><th>Pole</th><th>Veh.</th><th>Obj.</th><th>Log</th><th>Bike</th><th>Pers.</th><th>Sign</th><th>Rock</th><th>Table</th></tr></table></div></div>
-<div class="full"><h3>Ablation: remove one part at a time</h3><p class="desc">One run each (seed 0). We start from the version with four parts, terrain code (TCM), repeat-factor sampling (RFS), scene-shift augmentation (SSA) and weight averaging (EMA), and take one away. <b>In simple words:</b> if a number falls when a part is removed, that part was helping.</p><div class="scroll"><table id="t3"><tr><th>Variant</th><th>Validation</th><th>Familiar</th><th>Unseen</th></tr></table></div></div>
-<div class="side"><h3>Transfer to two other datasets</h3><p class="desc">Mean AP50 after six epochs of extra learning on each new dataset, starting from the model trained on RUGD. Every model gets the same short budget, so the numbers show <b>how fast a model adapts</b> to a new camera and new places. RELLIS-3D is a campus off-road set and GOOSE is a German outdoor set. Higher is better.</p><div class="scroll"><table id="t4"><tr><th>Model</th><th>RELLIS-3D</th><th>GOOSE</th></tr></table></div></div>
-<div class="side"><h3>Miss rate control</h3><p class="desc">Each column is a miss rate we asked for: 20, 30 or 40 percent. A cell shows two numbers: the percent of obstacles really missed on unseen scenes, then the false alarms per picture. A missed value close to the asked one is good, and fewer alarms are good. No model reaches the asked rate on new places, so read it as how far each one is off.</p><div class="scroll"><table id="t5"><tr><th>Model</th><th>Miss 20</th><th>Miss 30</th><th>Miss 40</th></tr></table></div></div>
-<div class="full"><h3>Size and speed</h3><p class="desc">One T4 graphics card, one picture at a time, full precision. FPS is frames per second, higher is faster.</p><div class="scroll"><table id="t6"><tr><th>Model</th><th>Parameters (M)</th><th>GFLOPs</th><th>Latency (ms)</th><th>FPS</th></tr></table></div></div>
-<div class="full"><h3>Training and test settings</h3><p class="desc">The knobs used to train our model and the nine others, listed so that the comparison can be repeated fairly.</p><div class="scroll"><table><tr><th>Setting</th><th>Value for all models</th></tr>
-<tr><td>Input size</td><td>448 by 448</td></tr><tr><td>Optimiser</td><td>AdamW, weight decay 0.0001</td></tr><tr><td>Learning rate</td><td>searched from 5e-5, 1e-4, 2e-4 (4 epochs each)</td></tr><tr><td>Batch size</td><td>8</td></tr><tr><td>Epochs, patience</td><td>16, 4</td></tr><tr><td>Seeds</td><td>0, 1, 2</td></tr><tr><td>Pretraining</td><td>public COCO weights (RF-DETR and Grounding-DINO also saw more data)</td></tr><tr><td>Graphics card</td><td>one T4 per run</td></tr><tr><td>Our extra settings</td><td>300 queries, 3 decoder layers, 4 noisy copies per box, 2 test steps</td></tr></table></div></div>
-</div>
-<p class="key">The promised miss rate is not met on new places, for any model. Rare classes such as bicycle stay difficult. Results of a new run can differ slightly.</p>
-</div></section>
-
-<section id="code"><div class="wrap">
-<div class="eyebrow">The code</div><h2>Run it yourself</h2>
-<p class="lead">You need a web browser and a free Kaggle account, which gives you a GPU.</p>
-<h3>Main model</h3><div class="term"><ol><li>On GitHub press <span class="ui gh">&lt;&gt; Code ▾</span> and then <span class="ui">Download ZIP</span>. Unzip it.</li><li>Log in to <a href="https://www.kaggle.com" style="color:#ffd7a8">kaggle.com</a>, press <span class="ui kg">+ Create</span> then <span class="ui kg">New Notebook</span>.</li><li><span class="ui kg">File</span> → <span class="ui kg">Import Notebook</span> → <code>main-model/TerraVelo-DETR/TerraVelo-DETR.ipynb</code></li><li><span class="ui kg">+ Add Input</span> → the RUGD image and mask datasets named in the first cell of the notebook</li><li>Session options: <span class="ui kg">GPU T4 x2</span> and <span class="ui kg">Internet on</span></li><li><span class="ui dark">Save Version</span> → <span class="ui kg">Save &amp; Run All (Commit)</span> → <span class="ui dark">Save</span></li><li>From the <span class="ui kg">Output</span> tab, download the results.</li></ol></div>
-<h3>Comparison models</h3><div class="term"><ol><li><span class="ui kg">New Notebook</span> → <span class="ui kg">Import Notebook</span> → one notebook from <code>comparison/&lt;model&gt;/</code>, for example <code>comparison/RF-DETR-B/RF-DETR-B.ipynb</code></li><li>Same inputs and settings, then <span class="ui kg">Save &amp; Run All (Commit)</span>. Each notebook runs the learning rate search, three seeds, the two transfer tests and the speed test for its model.</li></ol></div>
-<h3>Tables and transfer data</h3><div class="term"><ol><li>Import <code>tables-and-transfer-data/prep-transfer.ipynb</code> to build the RELLIS-3D and GOOSE boxes.</li><li>Import <code>tables-and-transfer-data/analysis.ipynb</code> to make every table. The plan of the study is in <code>PROTOCOL.md</code>, the finished tables are in <code>ALL_TABLES.md</code>.</li></ol></div>
-</div></section>
-
-<footer>TerraVelo-DETR</footer>
-<dialog><button class="x" type="button" aria-label="Close">&#10005;</button><img alt="Enlarged figure" src="data:,"></dialog>
-
+<div id="app"></div>
 <script>
-const $=id=>document.getElementById(id),Q=s=>document.querySelector(s),NS='http://www.w3.org/2000/svg';
-const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const ce=(t,h)=>{const e=document.createElement(t);if(h!=null)e.innerHTML=h;return e};
-const el=(p,t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
-const INK='#0d2230',DEEP='#0b4f6c',ACC='#f28c28',LITE='#4aa3c2',SOFT='#436472',SKY='#cfeaf1',GRASS='#6aa56a',CAR='#d6336c';
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const A = { t: localStorage.getItem('sn_t'), me: null, ms: [], m: null };
+let back = [], F = {}, FF = {}, cur = null;
 
-/* ---------- hero: watch it detect ---------- */
-const OB=[['pole',52,76,38,98,18,-22],['log',88,192,86,28,-30,-26],['rock',296,172,72,37,-34,20],['person',220,132,26,52,30,14],['vehicle',284,92,74,56,-42,28]];
-const OC={pole:'#f28c28',log:'#7a3e9d',rock:'#0b8f6a',person:'#1b6fd1',vehicle:CAR};
-(function(){const g=$('pg');for(let x=14;x<400;x+=28)el(g,'path',{d:'M'+x+' 0V250'});for(let y=0;y<250;y+=28)el(g,'path',{d:'M0 '+y+'H400'})})();
-const nodes=OB.map(([n])=>{const g=el($('boxes'),'g',{class:'ob'});const r=el(g,'rect',{}),tag=el(g,'rect',{class:'tag',height:16,width:n.length*7+10}),t=el(g,'text',{});t.textContent=n;return{r,tag,t,a:el($('arrows'),'line',{'marker-end':'url(#tip)',opacity:0})}});
-function place(f,colour,dash,label,arrow){OB.forEach(([n,x,y,w,h,dx,dy],i)=>{const o=nodes[i];
- const X=x+dx*f,Y=y+dy*f,W=w*(1+.5*f),H=h*(1-.3*f),cx=X+W/2,cy=Y+H/2,tx=x+w/2,ty=y+h/2;
- o.r.style.cssText=`x:${X}px;y:${Y}px;width:${W}px;height:${H}px;stroke:${colour};opacity:1;stroke-dasharray:${dash}`;
- o.tag.setAttribute('x',X);o.tag.setAttribute('y',Y-16);o.t.setAttribute('x',X+5);o.t.setAttribute('y',Y-4);o.tag.style.opacity=o.t.style.opacity=label?1:0;
- if(label)o.tag.style.fill=OC[n];
- for(const[k,v]of Object.entries({x1:cx,y1:cy,x2:cx+(tx-cx)*.8,y2:cy+(ty-cy)*.8,opacity:arrow?1:0}))o.a.setAttribute(k,v)})}
-const steps=[...document.querySelectorAll('#steps li')],step=k=>steps.forEach((l,i)=>l.classList.toggle('on',i===k));
-let timers=[];
-function play(){timers.forEach(clearTimeout);timers=[];nodes.forEach(o=>{o.r.style.opacity=o.tag.style.opacity=o.t.style.opacity=0;o.a.setAttribute('opacity',0)});
- const say=(h,t)=>$('story').innerHTML=`<b class="lead-in">${h}</b>${t}`;
- $('num').textContent=0;$('terrain').style.opacity=0;$('pg').style.opacity=1;step(0);const s=$('scan');s.classList.remove('go');s.getBoundingClientRect();s.classList.add('go');
- say('Look','The picture is cut into <b>patches</b> and a vision transformer reads them all together.');
- $('go').innerHTML='&#8635; Start again';
- const at=(ms,f)=>timers.push(setTimeout(f,still?0:ms));
- at(1100,()=>{$('terrain').style.opacity=1;say('Look','It also reads the <b>type of ground</b> (grass here) and tunes its features to it.')});
- at(2600,()=>{$('pg').style.opacity=0;step(1);place(1,'#fff','6 4',false,false);say('Ask','300 learned <b>questions</b> each propose a box. The boxes are rough: off centre and the wrong size.')});
- at(5000,()=>{step(2);place(.5,'#fff','6 4',false,true);say('Velocity step 1 of 2','Each box gets a <b>direction</b> (arrow) from the decoder and moves part of the way.')});
- at(7200,()=>{place(0,'#fff','none',true,false);say('Velocity step 2 of 2','Boxes <b>sit on their objects</b> and get a name.');
-   at(900,()=>{let c=0;const up=()=>{$('num').textContent=++c;if(c<5)at(140,up)};up();$('go').innerHTML='&#8635; Watch again';say('Done: all 5 obstacles found','Learning <b>which way to move</b> a rough box is the idea of velocity, or flow matching.')})})}
-$('go').onclick=play;step(0);
-/* how careful: unseen scenes, standard rule */
-const RISK=[[20,25.5,2.2],[30,36.2,.7],[40,45.8,.3]],rb=[...$('risk').children],dots=$('dots');
-for(let i=0;i<30;i++)dots.appendChild(document.createElement('i'));dots.style.gridTemplateColumns='repeat(10,1fr)';
-function risk(k){rb.forEach((b,i)=>b.classList.toggle('on',i===k));const[t,m,a]=RISK[k],n=Math.round(.3*m);
- [...dots.children].forEach((d,i)=>d.classList.toggle('miss',(i*7)%30<n));
- $('nf').textContent='('+(30-n)+' of 30)';$('nm').textContent='('+n+')';
- $('miss').textContent=m+'%  (asked '+t+'%)';$('alarm').textContent=a;$('meter').style.width=(a/2.2*100)+'%'}
-rb.forEach((b,i)=>b.onclick=()=>risk(i));risk(1);
+/* ---------- labels ---------- */
+const TYPES = { educational: ['School / College / Institution', 'Departments, labs and classrooms', 'Department', '🎓'], residential: ['Residential', 'Apartments and societies', 'Flat', '🏢'] };
+const ROLE = { admin: 'Security guard', principal: 'Principal', director: 'Director', head: 'HoD / Assistant HoD', faculty: 'Faculty', student: 'Student', staff: 'Staff', owner: 'Owner', tenant: 'Tenant' };
+const ROLES = { educational: ['principal', 'director', 'head', 'faculty', 'student', 'staff'], residential: ['owner', 'tenant'] };
+const NOUNIT = ['admin', 'principal', 'director'];
+const PURPOSE = { educational: ['Meeting', 'Interview', 'Parent visit', 'Delivery', 'Vendor / Service', 'Other'], residential: ['Guest', 'Delivery', 'Cab', 'Service', 'Other'] };
+const unitWord = () => (A.m && A.m.type === 'residential' ? 'Flat' : 'Department');
+const isG = () => A.m && A.m.role === 'admin';
+const seeAll = () => A.m && (A.m.role === 'admin' || A.m.sees_all || A.m.role === 'principal' || A.m.role === 'director');
+const dt = s => (s ? new Date(s).toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) : '');
+const dOnly = s => (s ? new Date(s).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : '');
+const fmt = v => (v === Math.round(v) ? String(v) : v.toFixed(2));
+const dur = (a, b) => { const m = Math.max(0, Math.round(((b ? new Date(b) : new Date()) - new Date(a)) / 60000)); return m >= 60 ? Math.floor(m / 60) + 'h ' + (m % 60) + 'm' : m + 'm'; };
 
-/* ---------- looping drawings: engine from 0 to 1 ---------- */
-const loops=[];
-function loop(id,seconds,draw){const svg=$(id),say=svg.parentNode.querySelector('.say');let last='';
- loops.push({svg,seconds,t0:null,run:p=>{svg.textContent='';const s=draw(p,svg);if(say&&s&&s!==last){const k=s.indexOf('|');say.innerHTML=k<0?s:`<b class="lead-in">${s.slice(0,k)}</b>${s.slice(k+1)}`;last=s}}})}
-function tick(now){loops.forEach(l=>{const r=l.svg.getBoundingClientRect();
- if(r.width&&r.bottom>60&&r.top<innerHeight-60&&(!l.svg.checkVisibility||l.svg.checkVisibility())){if(l.t0===null)l.t0=now;l.run(still?.9:((now-l.t0)/1000/l.seconds)%1)}else l.t0=null});requestAnimationFrame(tick)}
-const R=(s,x,y,w,h,f,o={})=>el(s,'rect',{x,y,width:w,height:h,fill:f,...o}),P=(s,d,f,o={})=>el(s,'path',{d,fill:f,...o}),C=(s,x,y,r,f,o={})=>el(s,'circle',{cx:x,cy:y,r,fill:f,...o});
-const T=(s,x,y,t,f=INK,o={})=>{const e=el(s,'text',{x,y,fill:f,'font-size':11,'font-family':'system-ui',...o});e.textContent=t;return e};
-const B=(s,x,y,w,h,c,o={})=>R(s,x,y,w,h,'none',{stroke:c,'stroke-width':2.5,...o});
-const L=(s,x1,y1,x2,y2,c,w=2,o={})=>el(s,'line',{x1,y1,x2,y2,stroke:c,'stroke-width':w,...o});
-const clamp=v=>Math.max(0,Math.min(1,v)),mix=(a,b,t)=>a+(b-a)*t,ease=t=>t*t*(3-2*t);
-const rnd=i=>{const v=Math.sin(i*91.7)*43758.5;return v-Math.floor(v)};
+/* ---------- plumbing ---------- */
+async function api(action, body = {}) {
+  const r = await fetch('/api', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action, t: A.t, mid: A.m && A.m.id, ...body }) });
+  const j = await r.json().catch(() => ({ error: 'Cannot reach the server' }));
+  if (j.error) { if (r.status === 401 && A.t) { logout(true); } throw new Error(j.error); }
+  return j;
+}
+function toast(m, err) { const d = document.createElement('div'); d.className = 'toast' + (err ? ' err' : ''); d.textContent = m; document.body.appendChild(d); setTimeout(() => d.remove(), 3200); }
+const guard = fn => async (...a) => { try { await fn(...a); } catch (e) { toast(e.message, true); } };
+function view(title, html, opts = {}) {
+  cur = { title, html, opts };
+  $('#app').innerHTML = `<div class="top">${opts.nav ? '' : '<button class="ib" onclick="goBack()">←</button>'}<h1>${esc(title)}</h1>${opts.right || ''}</div>${html}${opts.fab || ''}`;
+  window.scrollTo(0, 0);
+}
+function push(fn) { back.push(fn); fn(); }
+function goBack() { back.pop(); const f = back[back.length - 1]; f ? f() : home(); }
+function logout(silent) { localStorage.removeItem('sn_t'); A.t = null; A.me = A.m = null; back = []; if (!silent) toast('Logged out'); loginPage(); }
+const val = id => ($('#f_' + id) ? $('#f_' + id).value : '');
+const confirmBox = msg => confirm(msg);
 
-/* ground: the surface changes shape, colour and texture */
-const GR=[['grass',[84,76,80,74,78,72,76],'#6aa56a'],['gravel',[72,78,68,80,70,82,74],'#a7794f'],['rocky ground',[88,58,86,62,92,56,78],'#8d8a98']];
-loop('a-ground',6,(p,s)=>{const q=p*3,k=q|0,t=ease(clamp((q-k-.6)/.4)),a=GR[k],b=GR[(k+1)%3];
- const y=a[1].map((v,i)=>mix(v,b[1][i],t)),at=x=>{const u=x/(200/6),i=Math.min(5,u|0);return mix(y[i],y[i+1],u-i)};
- C(s,166,26,12,'#f6c36b');
- P(s,'M0 '+y[0]+y.map((v,i)=>'L'+i*200/6+' '+v).join('')+'L200 120H0Z',t<.5?a[2]:b[2]);
- const name=t<.5?a[0]:b[0];
- for(let i=0;i<34;i++){const x=rnd(i)*196+2,yy=at(x);
-  if(name==='grass')P(s,`M${x} ${yy+2}q-1 -9 -4 -12M${x} ${yy+2}q1 -8 4 -10`,'none',{stroke:'#3f7d46','stroke-width':1.5});
-  else if(name==='gravel')C(s,x,yy+3+rnd(i+50)*26,1.5+rnd(i+9)*2.5,'#e6d2ba');
-  else if(i<14)P(s,`M${x-8} ${yy+8}l5 -10 8 -2 6 12Z`,'#5f5a6b')}
- R(s,6,6,92,18,INK,{rx:9});T(s,52,19,name,'#fff',{'text-anchor':'middle'})});
-/* grass in front of a rock */
-loop('a-plant',3,(p,s)=>{const wind=Math.sin(p*2*Math.PI);
- P(s,'M0 104Q100 96 200 104V120H0Z','#a7794f');
- P(s,'M52 103L66 70 92 52 124 50 146 68 156 103Z','#8b8794');P(s,'M92 52L124 50 112 74 80 78Z','#a5a1ae');P(s,'M112 74L146 68 156 103 118 103Z','#706c7b');
- for(let i=0;i<60;i++){const x=40+i*2.1+rnd(i)*5,h=26+rnd(i+7)*42,lean=(rnd(i+3)-.5)*26+wind*(4+rnd(i+5)*5);
-  P(s,`M${x-2.6} 108Q${x+lean*.2} ${108-h*.6} ${x+lean} ${108-h}Q${x+lean*.35+2} ${108-h*.55} ${x+2.6} 108Z`,['#2f6b3a','#4f8a4f','#74a85a'][i%3])}
- B(s,48,46,112,60,DEEP,{'stroke-dasharray':'5 4'});T(s,104,38,'mostly hidden',DEEP,{'text-anchor':'middle'})});
-/* the robot does not see the rock */
-loop('a-crash',4.5,(p,s)=>{const hit=.3,u=clamp(p/hit),k=clamp((p-hit)/.3),e=ease(k),fall=ease(clamp(k*1.6)),arc=(h,q=k)=>Math.sin(clamp(q)*Math.PI)*h;
- R(s,0,100,200,20,'#c9a879');
- const x=p<hit?8+u*u*103:111;
- P(s,'M150 100l6-13 12 3-3 10Z','#8b8794',{transform:`translate(${-4*e} 0) rotate(${-25*e} 158 100)`});
- P(s,'M156 87l4-9 13-1-5 13Z','#a5a1ae',{transform:`translate(${9*e} ${-arc(22)+17*e}) rotate(${75*e} 165 84)`});
- P(s,'M168 90l5-13 9 23h-17Z','#706c7b',{transform:`translate(${9*e} 0) rotate(${32*e} 180 100)`});
- const g=el(s,'g',{transform:`translate(${x} 0)`});
- R(g,8,58,20,12,'#1b8a8f',{rx:3,transform:`translate(${-30*e} ${-arc(34)+30*fall}) rotate(${-140*e} 18 64)`});
- P(g,'M0 72q0-4 5-4h16l6 6-5 5 7 7H5q-5 0-5-5Z',DEEP,{transform:p<hit?'':`translate(${-5*e} ${5*e}) rotate(${-6*e} 0 86)`,opacity:p<hit?0:1});
- if(p<hit)R(g,0,68,40,18,DEEP,{rx:5});
- else P(g,'M26 70h9q4 1 3 7l-6 3 5 6H28l5-7-8-4Z','#083a50',{transform:`translate(${-2*e} ${9*e}) rotate(${24*e} 32 80)`});
- R(g,37,82,9,5,SOFT,{rx:2,transform:`translate(${-12*e} ${9*fall-arc(14)}) rotate(${200*e} 41 84)`});
- C(g,36,73,3.5,'#ffd27a',{stroke:INK,transform:`translate(${-46*e} ${24*fall-arc(48)})`});
- const wheel=(cx,cy,a)=>{C(g,cx,cy,9,INK);C(g,cx,cy,3,LITE);P(g,`M${cx} ${cy}l${8*Math.cos(a)} ${8*Math.sin(a)}`,'none',{stroke:'#fff','stroke-width':1.5})};
- wheel(8,91,x/9);
- const roll=clamp((p-hit)/.55);wheel(32-108*ease(roll),91-Math.abs(Math.sin(roll*9))*16*(1-roll),x/9-roll*14);
- if(p>=hit){for(let i=0;i<4;i++){const q=(p-hit)*1.5-i*.08;if(q>0&&q<1)C(s,142+i*6,66-q*34-i*3,4+q*9,'#b7aebf',{opacity:(1-q)*.75})}
-  if(k<.3)P(s,'M150 68l5 9 10-5-4 10 11 3-11 4 5 9-10-4-5 10-3-11-11 2 8-8-8-7 11 0Z','#ffb03a',{opacity:1-k*3});
-  T(s,100,28,'CRASH',ACC,{'text-anchor':'middle','font-size':20,'font-weight':800})}
- else T(s,100,28,'rock not detected',SOFT,{'text-anchor':'middle'})});
+/* ---------- form helper ---------- */
+function fieldHtml(f) {
+  FF[f.k] = f; if (f.v !== undefined && F[f.k] === undefined) F[f.k] = f.v;
+  const lab = `<label>${esc(f.label)}</label>`;
+  if (f.type === 'chips') return lab + `<div class="chips" id="c_${f.k}">${f.opts.map(o => `<span class="chip ${F[f.k] === o[0] ? 'on' : ''}" onclick="pickChip('${f.k}','${esc(o[0])}')">${esc(o[1])}</span>`).join('')}</div>`;
+  if (f.type === 'suggest') return lab + `<input id="f_${f.k}" autocomplete="off" placeholder="${esc(f.ph || 'Start typing')}" value="${esc(f.text || '')}" oninput="sgType('${f.k}')"><div class="sg" id="sg_${f.k}" style="display:none"></div>`;
+  if (f.type === 'textarea') return lab + `<textarea id="f_${f.k}" rows="3" placeholder="${esc(f.ph || '')}">${esc(f.v || '')}</textarea>`;
+  return lab + `<input id="f_${f.k}" type="${f.type || 'text'}" value="${esc(f.v ?? '')}" placeholder="${esc(f.ph || '')}" ${f.type === 'password' ? 'autocomplete="new-password"' : ''}>`;
+}
+function pickChip(k, v) {
+  F[k] = v; const f = FF[k];
+  $('#c_' + k).innerHTML = f.opts.map(o => `<span class="chip ${F[k] === o[0] ? 'on' : ''}" onclick="pickChip('${k}','${esc(o[0])}')">${esc(o[1])}</span>`).join('');
+  if (f.onPick) f.onPick(v);
+}
+async function sgType(k) {
+  const f = FF[k], t = val(k).trim().toLowerCase(), box = $('#sg_' + k);
+  F[k] = f.async ? undefined : val(k);
+  let list = [];
+  if (f.async) { if (t.length < 2) { box.style.display = 'none'; return; } try { list = await f.async(t); } catch { list = []; } }
+  else list = f.opts.filter(o => o.toLowerCase().includes(t)).slice(0, 8).map(o => ({ v: o, label: o }));
+  box.style.display = list.length ? 'block' : 'none';
+  box.innerHTML = list.map((o, i) => `<div onclick="sgPick('${k}',${i})">${esc(o.label)}${o.sub ? `<br><small>${esc(o.sub)}</small>` : ''}</div>`).join('');
+  f._list = list;
+}
+function sgPick(k, i) {
+  const o = FF[k]._list[i]; F[k] = o.v; $('#f_' + k).value = o.label; $('#sg_' + k).style.display = 'none';
+  if (FF[k].onPick) FF[k].onPick(o);
+}
+function formPage(title, fields, label, submit, opts = {}) {
+  F = {}; FF = {};
+  const body = fields.map(f => fieldHtml(f)).join('') + (opts.extra || '') + `<button class="btn" id="fsub">${label}</button>`;
+  view(title, '<div style="padding-bottom:20px">' + body + '</div>');
+  $('#fsub').onclick = guard(async () => {
+    const d = {}; fields.forEach(f => { d[f.k] = f.type === 'chips' || f.type === 'suggest' ? (f.async ? F[f.k] : (F[f.k] ?? val(f.k))) : val(f.k); });
+    $('#fsub').disabled = true;
+    try { await submit(d); } finally { const b = $('#fsub'); if (b) b.disabled = false; }
+  });
+}
 
-/* a tiny picture: sky, ground and a car */
-const PIC=['ssssssss','ssssssss','sssrrrss','ssrrrrrs','grrrrrrg','ggkggkgg','gggggggg','gggggggg'],COL={s:SKY,g:GRASS,r:CAR,k:INK};
-loop('a-cnn',11,(p,s)=>{const n=36,k=Math.min(n-1,p/.9*n|0),x=k%6,y=k/6|0;
- PIC.forEach((row,j)=>[...row].forEach((c,i)=>R(s,12+i*17,16+j*17,16,16,COL[c])));
- B(s,11+x*17,15+y*17,52,52,DEEP,{'stroke-width':3.5});
- P(s,'M158 84H182l-6-5m6 5-6 5','none',{stroke:SOFT,'stroke-width':2});
- for(let i=0;i<n;i++){const a=i%6,b=i/6|0;let car=0;for(let j=0;j<9;j++)if(PIC[b+(j/3|0)][a+j%3]==='r')car++;
-  R(s,190+a*16,36+b*16,15,15,i<=k?`rgb(${230-car*24},${243-car*14},${246-car*8})`:'#e6eef0')}
- T(s,80,164,'picture (pixels)',SOFT,{'text-anchor':'middle'});T(s,240,164,'features',SOFT,{'text-anchor':'middle'});
- return p<.62?'Slide|The window looks at 9 pixels at a time and writes down one number. It only sees what is near, like reading through a keyhole.':'Limit|Far parts of the picture meet only after many such layers.'});
-/* vision transformer: patches become numbers, then attend to look-alikes */
-const PCL=[...Array(16)].map((_,i)=>{const r=(i/4|0)*2,c=(i%4)*2,n={sky:0,car:0,ground:0};for(let a=0;a<2;a++)for(let b=0;b<2;b++){const ch=PIC[r+a][c+b];n[ch==='s'?'sky':ch==='g'?'ground':'car']++}return Object.entries(n).sort((x,y)=>y[1]-x[1])[0][0]});
-const VEC={sky:[.2,.75,.3],car:[.9,.3,.65],ground:[.45,.5,.9]};
-const vecOf=i=>VEC[PCL[i]].map((v,j)=>clamp(v+(rnd(i*3+j)-.5)*.14));
-loop('a-vit',16,(p,s)=>{const gap=ease(clamp(p/.1))*6,W=34,pos=i=>[10+(i%4)*(W+gap),8+(i/4|0)*(W+gap)];
- for(let i=0;i<16;i++){const[X,Y]=pos(i);for(let j=0;j<4;j++)R(s,X+(j%2)*17,Y+(j/2|0)*17,17,17,COL[PIC[(i/4|0)*2+(j/2|0)][(i%4)*2+j%2]])}
- const a=ease(clamp((p-.1)/.1));
- if(a>0)for(let i=0;i<16;i++){const[X,Y]=pos(i),v=vecOf(i);R(s,X+3,Y+W-19,W-6,16,'#fff',{opacity:.85*a,rx:2});v.forEach((h,j)=>R(s,X+7+j*8,Y+W-5-h*12*a,5,h*12*a,INK))}
- let ff=9,sub=0;if(p>.3){const q=clamp((p-.3)/.64)*3;ff=[9,0,13][Math.min(2,q|0)];sub=q-Math.min(2,q|0)}
- const[fx,fy]=pos(ff),before=vecOf(ff);
- if(p>.3&&p<.94){for(let i=0;i<16;i++)if(i!==ff){const[X,Y]=pos(i),same=PCL[i]===PCL[ff],g=clamp(sub/.4);
-   L(s,fx+17,fy+17,mix(fx+17,X+17,g),mix(fy+17,Y+17,g),same?ACC:DEEP,same?3.2:.9,{opacity:same?.95:.35});if(same&&g>.9)B(s,X,Y,W,W,ACC,{'stroke-width':2})}}
- B(s,fx,fy,W,W,p>.3&&p<.94?ACC:'none',{'stroke-width':3.5});
- /* right panel: the focus patch as numbers */
- T(s,186,22,'numbers of the',SOFT,{'font-size':10});T(s,186,34,'marked patch',SOFT,{'font-size':10});
- let after=before;if(p>.3&&sub>.6){const mates=[...Array(16).keys()].filter(i=>i!==ff&&PCL[i]===PCL[ff]),avg=[0,1,2].map(j=>mates.reduce((t,i)=>t+vecOf(i)[j],0)/mates.length);after=before.map((v,j)=>mix(v,avg[j],ease(clamp((sub-.6)/.3))*.5))}
- before.forEach((h,j)=>{R(s,190+j*34,150-h*90,12,h*90,'#a9c4cc');R(s,204+j*34,150-after[j]*90,12,after[j]*90,p>.3&&sub>.6?ACC:'#a9c4cc')});
- L(s,186,150,296,150,SOFT,1);T(s,190,166,'before',SOFT,{'font-size':10});T(s,250,166,'after',p>.3&&sub>.6?ACC:SOFT,{'font-size':10});
- return p<.1?'Cut|First the picture is cut into square patches (our model uses 14 by 14 pixels).':p<.3?'Numbers|Each patch becomes a short list of numbers, like one row of a table in scikit-learn. Patches of the same thing get similar numbers.':sub<.6?'Attention|The marked patch scores every other patch. Thick orange lines go to patches that look like it, so they get more weight.':'Update|It mixes the numbers of its look-alikes into its own. Now a car patch knows a little about the whole car.'});
+/* ---------- login / sign-up ---------- */
+function loginPage() {
+  $('#app').innerHTML = `<div class="login"><div class="logo">🏠 SmartNest</div><p style="opacity:.9;margin-top:4px">Simple gate and community management</p></div>
+  <label>Username</label><input id="lu" autocapitalize="off" autocorrect="off" placeholder="Enter your username">
+  <label>Password</label><input id="lp" type="password" placeholder="Enter your password">
+  <button class="btn" id="lg">Log in</button>
+  <button class="btn white" onclick="signupPage()">Create account</button>`;
+  $('#lp').onkeydown = e => { if (e.key === 'Enter') $('#lg').click(); };
+  $('#lg').onclick = guard(async () => {
+    $('#lg').disabled = true;
+    try { const s = await api('login', { username: $('#lu').value, password: $('#lp').value }); await enter(s); } finally { if ($('#lg')) $('#lg').disabled = false; }
+  });
+}
+async function enter(s) {
+  A.t = s.token; localStorage.setItem('sn_t', s.token); A.me = s.me; A.ms = s.ms; back = [];
+  if (s.me.is_super) { A.m = null; return adminHome(); }
+  const last = Number(localStorage.getItem('sn_m'));
+  A.m = s.ms.find(x => x.id === last) || s.ms[0];
+  home();
+}
+async function signupPage(joining) {
+  const blds = await api('publicBuildings').catch(e => { toast(e.message, true); return []; });
+  F = {}; FF = {}; let type = null, bld = null;
+  const draw = () => {
+    const b = bld, roles = b ? ROLES[b.type] : [];
+    const kinds = Object.entries(TYPES).map(([k, v]) => `<div class="card" style="display:flex;gap:12px;align-items:center;cursor:pointer;border:3px solid ${type === k ? '#0e9f6e' : 'transparent'}" onclick="window._k('${k}')"><span style="font-size:28px">${v[3]}</span><div><h3>${v[0]}</h3><div class="sub">${v[1]}</div></div></div>`).join('');
+    view(joining ? 'Join another building' : 'Create account',
+      `<h2>1. Where do you belong?</h2>${kinds}
+      ${type ? `<h2>2. Your building</h2>${blds.filter(x => x.type === type).length ? '' : '<div class="empty">Nothing is registered here yet.</div>'}<div id="bwrap"></div>` : ''}
+      ${b ? `<h2>3. About you in this building</h2><div id="rwrap"></div><div id="uwrap"></div><div id="pwrap"></div>${joining ? '' : '<h2>4. Your details</h2><div id="dwrap"></div>'}<p class="small">The guard of the building has to approve you before you can use it.</p><button class="btn" id="go">${joining ? 'Send request' : 'Create account'}</button>` : ''}`);
+    if (type) {
+      const list = blds.filter(x => x.type === type);
+      $('#bwrap').innerHTML = fieldHtml({ k: 'bld', label: 'Search your building', type: 'suggest', opts: list.map(x => (x.org && x.org !== x.name ? x.org + ' – ' : '') + x.name), text: b ? ((b.org && b.org !== b.name ? b.org + ' – ' : '') + b.name) : '',
+        onPick: o => { bld = list.find(x => (x.org && x.org !== x.name ? x.org + ' – ' : '') + x.name === o.v); F.role = null; F.unit = undefined; draw(); } });
+    }
+    if (b) {
+      $('#rwrap').innerHTML = fieldHtml({ k: 'role', label: 'Who are you?', type: 'chips', opts: roles.map(r => [r, ROLE[r]]), v: F.role, onPick: () => draw2() });
+      draw2();
+      if (!joining) $('#dwrap').innerHTML = [['name', 'Full name', 'text'], ['phone', 'Mobile number', 'tel'], ['email', 'Email', 'email'], ['username', 'Choose a username', 'text'], ['password', 'Choose a password (6+ characters)', 'password']].map(x => fieldHtml({ k: x[0], label: x[1], type: x[2] })).join('');
+      $('#go').onclick = guard(async () => {
+        const d = { pid: b.id, role: F.role, unit: NOUNIT.includes(F.role) ? '' : (F.unit ?? val('unit')), post: val('post') };
+        if (!joining) ['name', 'phone', 'email', 'username', 'password'].forEach(k => d[k] = val(k));
+        $('#go').disabled = true;
+        try { await api(joining ? 'requestJoin' : 'signup', d); } finally { if ($('#go')) $('#go').disabled = false; }
+        toast(joining ? 'Request sent. The guard will approve it.' : 'Account created. You can log in once the guard of the building approves you.');
+        joining ? (back.pop(), profilePage()) : loginPage();
+      });
+    }
+  };
+  const draw2 = () => {
+    if (!bld) return;
+    $('#uwrap').innerHTML = F.role && !NOUNIT.includes(F.role) ? fieldHtml({ k: 'unit', label: 'Your ' + (bld.type === 'residential' ? 'flat' : 'department'), type: 'suggest', opts: bld.units, text: F.unit || '' }) : '';
+    $('#pwrap').innerHTML = fieldHtml({ k: 'post', label: 'Your post (optional)', ph: 'e.g. Assistant Professor, Owner' });
+  };
+  window._k = k => { type = k; bld = null; F.role = null; draw(); };
+  draw();
+}
 
-/* terrain code: everything stays on screen and lines up, then loops */
-const AH=(s,id,col)=>{const m=el(el(s,'defs',{}),'marker',{id,viewBox:'0 0 10 10',refX:8,refY:5,markerWidth:5,markerHeight:5,orient:'auto'});P(m,'M0 0L10 5L0 10Z',col)};
-const A=(s,d,col,id,w=2,o={})=>el(s,'path',{d,fill:'none',stroke:col,'stroke-width':w,'marker-end':'url(#'+id+')',...o});
-const TG=[['grass',GRASS,[1.5,.6,1.2,.7,1.5,.8,1.1,.6,1.3],'#3f7d46'],['gravel','#9a9aa6',[.7,1.5,.8,1.4,.7,1.3,.6,1.5,.9],'#6d6d78'],['mulch','#a7794f',[1.1,1,1.5,.6,.9,.5,1.4,.7,1],'#6e4a2a']];
-loop('a-terrain',17,(p,s)=>{AH(s,'ah-t',SOFT);AH(s,'ah-o',ACC);const ap=(a,b)=>ease(clamp((p-a)/(b-a))),fm=ap(.06,.14),av=ap(.2,.27),nn=ap(.33,.42),cv=ap(.5,.58),tn=ap(.58,.66);
- [['picture',23,1],['features',65,fm],['mean',98,av],['network',132,nn],['code z',165,cv],['tuned',267,tn]].forEach(([l,x,o])=>T(s,x,9,l,SOFT,{'text-anchor':'middle','font-size':8,opacity:o}));
- TG.forEach((g,r)=>{const cy=42+r*60;
-  R(s,4,cy-17,38,34,SKY,{rx:4});P(s,'M4 '+(cy+1)+'Q23 '+(cy-7)+' 42 '+(cy+1)+'V'+(cy+17)+'H4Z',g[1]);for(let i=0;i<6;i++)C(s,9+rnd(i+r*20)*28,cy+6+rnd(i+r*9+3)*8,1.2,g[3]);B(s,4,cy-17,38,34,LITE,{'stroke-width':1.2,rx:4});
-  if(fm>0){A(s,'M44 '+cy+'H49',SOFT,'ah-t',1.2,{opacity:fm});for(let i=0;i<9;i++)R(s,50+(i%3)*10,cy-15+(i/3|0)*10,8,8,g[1],{opacity:fm*.75,stroke:'#fff'})}
-  if(av>0){A(s,'M82 '+cy+'H90',SOFT,'ah-t',1.2,{opacity:av});R(s,92,cy-6,12,12,g[1],{stroke:INK,opacity:av})}
-  if(nn>0){A(s,'M106 '+cy+'H112',SOFT,'ah-t',1.2,{opacity:nn});const cols=[[3,118],[4,132],[3,146]];cols.forEach(([n,x],ci)=>{for(let i=0;i<n;i++){const y=cy+(i-(n-1)/2)*9;if(ci<2){const m=cols[ci+1];for(let j=0;j<m[0];j++)L(s,x,y,m[1],cy+(j-(m[0]-1)/2)*9,'#a9c4cc',.8,{opacity:nn})}C(s,x,y,3.4,p<.5&&((Math.floor(p*40)+i+ci+r)%3===0)?ACC:'#fff',{stroke:DEEP,'stroke-width':1.2,opacity:nn})}})}
-  if(cv>0){A(s,'M152 '+cy+'H158',SOFT,'ah-t',1.2,{opacity:cv});for(let i=0;i<6;i++)R(s,160,cy-18+i*6,10,5,g[1],{opacity:cv*(.3+.7*clamp(g[2][i]/1.6)),stroke:INK,'stroke-width':.6});
-   T(s,174,cy-3,'code z',INK,{'font-size':9,opacity:cv});T(s,174,cy+9,'('+g[0]+')',ACC,{'font-size':9,'font-weight':700,opacity:cv});
-   A(s,'M218 '+cy+'H250',ACC,'ah-o',2,{opacity:cv});T(s,233,cy-5,'scale+shift',ACC,{'text-anchor':'middle','font-size':7.5,'font-weight':700,opacity:cv})}
-  if(tn>0)for(let i=0;i<9;i++){const f=g[2][i];R(s,254+(i%3)*10,cy-15+(i/3|0)*10,8,8,g[1],{opacity:tn*(.3+.7*clamp(f/1.6)),stroke:ACC,'stroke-width':1.2});T(s,258+(i%3)*10,cy-8.5+(i/3|0)*10,f>1.05?'\u25B2':f<.95?'\u25BC':'','#fff',{'text-anchor':'middle','font-size':6,opacity:tn})}
- });
- return p<.06?'Look|Three pictures, three kinds of ground. All go through the same steps at the same time.':p<.2?'Features|The encoder gives each picture a map of features, a grid of number lists.':p<.33?'Average|Each map is averaged into one list, like taking the mean of a column in a table.':p<.5?'Network|A small two-layer network reads that list.':p<.66?'Code|Out comes the terrain code z, 256 numbers. A tiny classifier names the ground from z (in brackets): use 1, it keeps z meaningful. At the same time z gives a scale and a shift for each channel: use 2.':'Tune|The scale and shift change the feature map (arrows: channels pushed up or down), a different change for each ground. Then it starts again.'});
+/* ---------- home ---------- */
+async function home() {
+  if (A.me && A.me.is_super) return adminHome();
+  back = [home];
+  const h = await api('home').catch(e => { toast(e.message, true); return {}; });
+  const g = isG(), m = A.m;
+  const tiles = [
+    ['👤', '#e0e7ff', g ? 'Visitors' : 'My visitors', g ? 'Gate entries & exits' : 'Who came for me', visitsPage, h.myPending],
+    ['📦', '#cffafe', 'Parcels', 'Received at the gate', parcelsPage, h.parcels],
+    ['🛠️', '#d1fae5', 'Utility service', 'Plumber, electrician…', helpsPage],
+    ['💰', '#dbeafe', 'Accounts', 'Money in & out', () => ledgerPage('money')],
+    ['⚡', '#fef9c3', 'Electricity', 'Common-area usage', () => ledgerPage('electricity')],
+    ['🌿', '#dcfce7', 'Renewable energy', 'Solar & green audit', () => ledgerPage('renewable')],
+  ];
+  if (g) tiles.push(['✅', '#ede9fe', 'Approvals', 'New people waiting', approvalsPage, (h.joins || []).length]);
+  if (g) tiles.push(['🏛️', '#e0f2fe', m.type === 'residential' ? 'Flats' : 'Depts & labs', m.type === 'residential' ? 'List of all flats' : 'Departments, rooms, labs', unitsPage]);
+  window._tiles = tiles;
+  view(m.pname, `<div class="hero"><div class="big">Hello, ${esc(A.me.name.split(' ')[0])}</div><div style="opacity:.85">${esc(m.pname)} · ${esc(ROLE[m.role])}${m.unit ? ' · ' + esc(m.unit) : ''}</div>
+    ${g ? `<div class="stats"><div class="stat"><b>${h.inside ?? 0}</b><span>Inside now</span></div><div class="stat"><b>${h.myPending ?? 0}</b><span>Awaiting approval</span></div></div><button class="btn white" onclick="newVisit()">＋ New visitor entry</button>` : ''}</div>
+    <h2>Everything in one place</h2><div class="grid">${tiles.map((t, i) => `<div class="tile ${tiles.length % 2 && i === tiles.length - 1 ? 'wide' : ''}" onclick="tileGo(${i})"><div class="row"><div class="ic" style="background:${t[1]}">${t[0]}</div>${t[5] ? `<span class="badge">${t[5]}</span>` : ''}</div><div class="tt">${t[2]}</div><div class="ts">${t[3]}</div></div>`).join('')}</div>`,
+    { nav: true, right: `<button class="ib av" onclick="profilePage()">${esc(A.me.name[0].toUpperCase())}</button>` });
+}
+const tileGo = i => push(window._tiles[i][4]);
+async function approvalsPage() {
+  const h = await api('home'), l = h.joins || [];
+  view('Approvals', l.map(j => `<div class="card"><h3>${esc(j.name)}</h3><div class="sub">${esc(ROLE[j.role] || j.role)}${j.unit ? ' · ' + esc(j.unit) : ''}${j.post ? ' · ' + esc(j.post) : ''}</div><div class="sub">Phone: ${esc(j.phone)}</div>
+    <div class="two"><button class="btn sm" onclick="joinDecide(${j.id},true)">Approve</button><button class="btn sm red" onclick="joinDecide(${j.id},false)">Decline</button></div></div>`).join('') || '<div class="empty">Nobody is waiting for approval.</div>');
+}
+const joinDecide = guard(async (id, ok) => { await api('joinDecide', { id, ok }); toast(ok ? 'Approved' : 'Declined'); approvalsPage(); });
 
-/* decoder: numbered queries, rough boxes, matching */
-const QC=['#e8590c','#7048e8','#d6336c','#1098ad','#5c940d','#868e96'];
-loop('a-dec',22,(p,s)=>{
- R(s,80,8,216,134,SKY,{rx:8});P(s,'M80 98Q150 84 296 100V142H80Z',GRASS);
- R(s,124,34,6,64,'#5a4634');R(s,116,38,22,5,'#5a4634');R(s,156,98,54,13,'#8a5a36',{rx:6});P(s,'M240 118l10-18 20-3 14 21Z','#8b8794');
- const REAL=[[118,30,24,72],[152,92,64,24],[234,92,52,30]],RN=['pole','log','rock'],ROUGH=[[102,46,40,58],[170,106,56,30],[226,98,40,28],[244,14,28,18],[176,16,32,18],[92,112,28,18]],qy=i=>22+i*24;
- const bx=ease(clamp((p-.3)/.12)),rl=ease(clamp((p-.5)/.1)),mv=ease(clamp((p-.8)/.14));
- T(s,24,9,'queries',INK,{'text-anchor':'middle','font-size':9,'font-weight':700});T(s,24,162,'\u22EE',SOFT,{'text-anchor':'middle','font-size':14});T(s,24,176,'300 in all',SOFT,{'text-anchor':'middle','font-size':9});
- for(let i=0;i<6;i++){const col=i>=3&&p>.5?'#aeb9bd':QC[i];C(s,24,qy(i),9,col);T(s,24,qy(i)+4,String(i+1),'#fff',{'text-anchor':'middle','font-weight':700,'font-size':11});
-  if(p>.1&&p<.3){const u=((p-.1)/.2*3+i*.17)%1;C(s,24,qy(i),9+u*10,'none',{stroke:QC[i],'stroke-opacity':1-u,'stroke-width':2})}}
- REAL.forEach((b,i)=>{if(rl>0){B(s,b[0],b[1],b[2],b[3],'#18a272',{opacity:rl,'stroke-width':2.5});R(s,b[0],b[1]-13,RN[i].length*6+8,12,'#18a272',{opacity:rl});T(s,b[0]+4,b[1]-4,RN[i],'#fff',{'font-size':9,'font-weight':700,opacity:rl})}});
- for(let i=0;i<6;i++){const m=i<3;let b=ROUGH[i];if(m)b=b.map((v,j)=>mix(v,REAL[i][j],mv));const fade=m?1:1-mv,col=m||p<=.5?QC[i]:'#aeb9bd';
-  if(bx>0){if(m&&rl>0&&mv<1){const r=REAL[i];L(s,b[0]+b[2]/2,b[1]+b[3]/2,r[0]+r[2]/2,r[1]+r[3]/2,'#18a272',2.5,{opacity:rl*.9,'stroke-dasharray':'3 3'})}
-   B(s,b[0],b[1],b[2],b[3],col,{opacity:bx*fade,'stroke-dasharray':m&&mv>.95?'0':'5 3'});C(s,b[0],b[1],6.5,col,{opacity:bx*fade});T(s,b[0],b[1]+3.5,String(i+1),'#fff',{'text-anchor':'middle','font-size':9,'font-weight':700,opacity:bx*fade});
-   if(!m&&rl>0){R(s,b[0]-8,b[1]+b[3]+3,46,13,'#fff',{rx:6,opacity:rl*fade,stroke:'#8aa6ae'});T(s,b[0]+15,b[1]+b[3]+13,'no object','#5d7680',{'text-anchor':'middle','font-size':9,opacity:rl*fade})}
-   if(m&&rl>.5){C(s,b[0]+b[2],b[1],6.5,'#18a272',{opacity:rl});T(s,b[0]+b[2],b[1]+3.5,'\u2713','#fff',{'text-anchor':'middle','font-size':9,'font-weight':700,opacity:rl})}}}
- return p<.1?'Queries|The decoder holds 300 learned questions. Six are drawn here, each with its own number and colour.':p<.3?'Look|Each query looks over the picture features and asks: is there an object here?':p<.5?'Guess|Each query puts down a rough box with its own number. Some land near objects, others on empty sky or ground.':p<.8?'Match|In training we know the real boxes (green). Each real box is paired with the one query whose box is closest, one to one. The queries left over must answer no object.':'Learn|Each paired query is taught to move its box onto the real one. The others are taught to give no box. After training the boxes are good straight away.'});
+/* ---------- visitors ---------- */
+let vScope = 'inside', vq = '';
+async function visitsPage() {
+  if (!isG()) vScope = 'all';
+  const rows = await api('visits', { scope: vScope, q: vq });
+  const phones = {}; rows.forEach(r => { if (r.phone) phones[r.phone] = (phones[r.phone] || 0) + 1; });
+  const tabs = isG() ? `<div class="chips noprint" style="margin:10px 0"><span class="chip ${vScope === 'inside' ? 'on' : ''}" onclick="vScope='inside';visitsPage()">Inside now</span><span class="chip ${vScope === 'all' ? 'on' : ''}" onclick="vScope='all';visitsPage()">All records</span></div>` : '';
+  const cards = rows.map(r => {
+    const inside = !r.t_out, over = inside && r.status === 'approved' && Date.now() - new Date(r.t_in) > 4 * 3600e3, rep = phones[r.phone] >= 3;
+    const ask = r.my === 'ask' && r.status === 'pending';
+    return `<div class="card"><h3>${esc(r.name)}<span class="pill p-${r.status}">${r.status.toUpperCase()}</span>${over ? '<span class="pill p-warn">OVERSTAY ' + dur(r.t_in) + '</span>' : ''}${rep ? '<span class="pill p-info">REPEAT VISITOR</span>' : ''}${r.my === 'info' ? '<span class="pill p-info">FOR YOUR INFORMATION</span>' : ''}</h3>
+    <div class="sub">${esc(r.purpose)}${r.phone ? ' · ' + esc(r.phone) : ''}</div>
+    <div class="sub">To meet: <b>${esc(r.whom || '—')}</b>${r.unit ? ' (' + esc(r.unit) + ')' : ''}${r.place ? ' · ' + esc(r.place) : ''}</div>
+    <div class="sub">In ${dt(r.t_in)} · ${inside ? 'Inside (' + dur(r.t_in) + ')' : 'Out ' + dt(r.t_out) + ' (' + dur(r.t_in, r.t_out) + ')'}</div>
+    ${r.status !== 'pending' && r.decided_by ? `<div class="sub">${r.status === 'approved' ? 'Approved' : 'Declined'} by ${esc(r.decided_by)}${r.decided_via === 'guard_call' ? ' (confirmed over phone)' : ''}</div>` : ''}
+    ${ask || (isG() && r.status === 'pending') ? `${isG() ? '<div class="sub" style="color:#c2410c">Waiting for a reply. If it takes long, please call the person.</div>' : ''}<div class="two"><button class="btn sm" onclick="visitDecide(${r.id},true)">Approve${isG() ? ' (after call)' : ''}</button><button class="btn sm red" onclick="visitDecide(${r.id},false)">Decline</button></div>` : ''}
+    ${isG() && inside && r.status !== 'pending' ? `<button class="btn sm" onclick="visitExit(${r.id})">Exit now</button>` : ''}</div>`;
+  }).join('');
+  view(isG() ? 'Visitors' : 'My visitors', `${tabs}<input class="noprint" placeholder="Search name, phone, person, purpose" value="${esc(vq)}" onchange="vq=this.value;visitsPage()">
+    <div style="margin-top:12px">${cards || '<div class="empty">No visitors here.</div>'}</div><button class="btn out noprint" onclick="window.print()">Print / Save as PDF</button>`,
+    { fab: isG() ? '<button class="fab" onclick="newVisit()">＋ New entry</button>' : '' });
+}
+const visitDecide = guard(async (id, ok) => { await api('visitDecide', { id, ok }); toast(ok ? 'Approved' : 'Declined'); cur.opts.nav ? home() : visitsPage(); });
+const visitExit = guard(async id => { await api('visitExit', { id }); toast('Exit recorded'); visitsPage(); });
+async function newVisit() {
+  const labs = (await api('units')).filter(u => u.kind === 'lab').map(u => u.name), edu = A.m.type === 'educational';
+  push(() => formPage('New visitor entry', [
+    { k: 'name', label: 'Visitor name' }, { k: 'phone', label: 'Visitor phone', type: 'tel' },
+    { k: 'purpose', label: 'Purpose of visit', type: 'chips', opts: PURPOSE[A.m.type].map(x => [x, x]) },
+    { k: 'whomMid', label: edu ? 'Whom to meet (search by name or department)' : 'Whom to meet (search by name or flat)', type: 'suggest', async: async t => (await api('searchMembers', { q: t })).map(p => ({ v: p.id, label: p.name, sub: (ROLE[p.role] || '') + (p.unit ? ' · ' + p.unit : '') })) },
+    ...(edu ? [{ k: 'place', label: 'Where to (lab / room, optional)', type: 'suggest', opts: labs }] : []),
+  ], 'Register entry & notify', async d => {
+    if (!d.name.trim() || !d.purpose) throw new Error('Visitor name and purpose are required');
+    const r = await api('visitNew', { name: d.name, phone: d.phone, purpose: d.purpose, whomMid: d.whomMid, place: d.place });
+    toast(r.asked ? 'Entry registered. ' + r.asked + ' person(s) asked to approve.' : 'Entry registered. Please call to confirm.'); goBack();
+  }));
+}
 
-/* velocity: a wavy path, the arrow always points along it */
-const FS=[40,24,40,46],FE=[196,92,64,46];
-loop('a-flow',20,(p,s)=>{AH(s,'ah-f',INK);const c0=[FS[0]+FS[2]/2,FS[1]+FS[3]/2],c1=[FE[0]+FE[2]/2,FE[1]+FE[3]/2],dx=c1[0]-c0[0],dy=c1[1]-c0[1],d=Math.hypot(dx,dy),nx=-dy/d,ny=dx/d;
- const pos=f=>{const o=22*Math.sin(2*Math.PI*f);return[mix(c0[0],c1[0],f)+nx*o,mix(c0[1],c1[1],f)+ny*o]},bw=f=>[mix(FS[2],FE[2],f),mix(FS[3],FE[3],f)];
- R(s,6,6,288,168,'#f6fbfc',{rx:8});
- const pts=[...Array(41).keys()].map(i=>pos(i/40).join(',')).join(' ');
- el(s,'polyline',{points:pts,fill:'none',stroke:'#dcecea','stroke-width':16,'stroke-linecap':'round'});el(s,'polyline',{points:pts,fill:'none',stroke:'#a9c4cc','stroke-width':1.5,'stroke-dasharray':'3 5'});
- B(s,FE[0],FE[1],FE[2],FE[3],DEEP,{'stroke-dasharray':'5 4','stroke-width':2});T(s,c1[0],FE[1]+FE[3]+14,'true box',DEEP,{'text-anchor':'middle'});
- const draw=(f,col)=>{const[cx,cy]=pos(f),[w,h]=bw(f);B(s,cx-w/2,cy-h/2,w,h,col,{'stroke-width':3})};
- const arrow=f=>{const a=pos(Math.max(0,f-.01)),b=pos(Math.min(1,f+.01)),l=Math.hypot(b[0]-a[0],b[1]-a[1]),ux=(b[0]-a[0])/l,uy=(b[1]-a[1])/l,[cx,cy]=pos(f);A(s,`M${cx} ${cy}L${cx+ux*38} ${cy+uy*38}`,INK,'ah-f',3.5)};
- if(p<.5){const f=clamp(p/.44);draw(f,ACC);if(f<.99)arrow(f);T(s,20,168,'training: time t = '+f.toFixed(2),INK,{'font-weight':700});
-  return p<.08?'Training|Take a true box and shake it into a rough one (top left). The decoder has to learn where to send it.':'Velocity|The box travels along the bumpy path to the truth. The black arrow is the velocity: it always points along the path, the way the box is heading right now. The decoder learns this arrow at every position.'}
- const u=(p-.5)/.5,f2=u<.3?.5:u<.5?mix(.5,.75,ease((u-.3)/.2)):u<.7?.75:u<.9?mix(.75,1,ease((u-.7)/.2)):1;
- const[hx,hy]=pos(.5),[hw,hh]=bw(.5);B(s,hx-hw/2,hy-hh/2,hw,hh,'#a9c4cc',{'stroke-dasharray':'3 3','stroke-width':1.5});T(s,hx,hy-hh/2-5,'first answer',SOFT,{'text-anchor':'middle','font-size':9});
- draw(f2,f2>=1?'#18a272':ACC);if(f2<1)arrow(f2);T(s,20,168,'test: t = '+f2.toFixed(2),INK,{'font-weight':700});
- return u<.3?'Test|The decoder gives its first box at once. We treat it as the point halfway along the path, t = 0.5.':u<.5?'Step 1|The velocity head reads the arrow and the box moves a quarter of the way.':u<.7?'Look again|It looks at the picture again and finds the new arrow.':u<.9?'Step 2|The second small step brings the box almost onto the object.':'Done|The final box (green) sits on the object. Two steps, and the class and score never change.'});
+/* ---------- parcels ---------- */
+async function parcelsPage() {
+  const rows = await api('parcels');
+  view('Parcels', rows.map(r => `<div class="card"><h3>${esc(r.courier)} · ${esc(r.item)}<span class="pill ${r.collected ? 'p-approved' : 'p-pending'}">${r.collected ? 'COLLECTED' : 'AT GATE'}</span></h3>
+    <div class="sub">For ${esc(r.for_name || '—')}${r.unit ? ' (' + esc(r.unit) + ')' : ''}</div><div class="sub">Received ${dt(r.received)}${r.collected ? ' · Collected ' + dt(r.collected) + ' by ' + esc(r.collected_by) : ''}</div>
+    ${isG() && !r.collected ? `<button class="btn sm" onclick="parcelCollect(${r.id})">Handed over</button>` : ''}</div>`).join('') || '<div class="empty">No parcels.</div>',
+    { fab: isG() ? '<button class="fab" onclick="parcelAdd()">＋ Add parcel</button>' : '' });
+}
+const parcelCollect = guard(async id => { const by = prompt('Who collected it?', ''); if (by === null) return; await api('parcelCollect', { id, by }); parcelsPage(); });
+async function parcelAdd() {
+  const us = (await api('units')).filter(u => u.kind === 'unit').map(u => u.name);
+  push(() => formPage('Add parcel', [{ k: 'courier', label: 'Courier / sender' }, { k: 'item', label: 'Item' },
+    { k: 'whomMid', label: 'For (search a person)', type: 'suggest', async: async t => (await api('searchMembers', { q: t })).map(p => ({ v: p.id, label: p.name, sub: p.unit || '' })) },
+    { k: 'unit', label: unitWord() + ' (if the person is not listed)', type: 'suggest', opts: us }], 'Save and notify', async d => { await api('parcelAdd', d); toast('Parcel saved'); goBack(); }));
+}
 
-/* training helpers */
-const CARDN=['log','rock','car','pole'],CARDC=['#8a5a36','#8b8794','#d6336c','#0b4f6c'],BIKE=6;
-function card(s,x,y,i,o={}){R(s,x,y,32,26,i===BIKE?ACC:CARDC[i%4],{rx:4,...o});T(s,x+16,y+16,i===BIKE?'bicycle':CARDN[i%4],'#fff',{'text-anchor':'middle','font-size':8,'font-weight':700,opacity:o.opacity??1})}
-loop('a-rfs',20,(p,s)=>{const half=p<.5,u=half?p/.5:(p-.5)/.5,PK=half?[2,9,4,12,0,10,7,13]:[3,6,1,10,6,8,6,12],cp=i=>[14+(i%7)*40,26+(i/7|0)*34],sp=i=>[12+i*35,122];
- T(s,150,13,half?'Plain random draw':'Repeat-factor draw',half?INK:ACC,{'text-anchor':'middle','font-weight':700});
- for(let i=0;i<14;i++){const[x,y]=cp(i);card(s,x,y,i);if(i===BIKE&&!half)B(s,x-3,y-3,38,32,ACC,{'stroke-width':2.5})}
- T(s,150,104,'14 training pictures: only one has the rare bicycle',SOFT,{'text-anchor':'middle','font-size':9});
- const n=Math.min(8,Math.floor(u*9)),fr=u*9-Math.floor(u*9);let bikes=0;
- for(let i=0;i<8;i++){const[x,y]=sp(i);R(s,x,y,31,26,'none',{rx:4,stroke:'#a9c4cc','stroke-dasharray':'3 3'});if(i<n){card(s,x,y,PK[i]);if(PK[i]===BIKE)bikes++}}
- if(n<8){const[ax,ay]=cp(PK[n]),[bx,by]=sp(n),e=ease(clamp(fr*1.4));B(s,ax-2,ay-2,36,30,INK,{'stroke-width':2});card(s,mix(ax,bx,e),mix(ay,by,e),PK[n],{opacity:.9})}
- T(s,12,116,'batch of 8 for one training step',SOFT,{'font-size':9});T(s,150,168,'bicycle pictures in this batch: '+bikes,bikes?ACC:INK,{'text-anchor':'middle','font-weight':700});
- return half?'Plain draw|Every picture is equally likely, so the single rare bicycle picture almost never reaches the batch. The model hardly practises on it.':'Repeat-factor|Rare classes get a bigger weight, so the bicycle picture is picked again and again. The model now practises on rare things as much as on common ones.'});
-const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
-function pic(s,x,y,z,b,sat,crop){const[c0,r0,c1,r1]=crop;for(let j=r0;j<r1;j++)for(let i=c0;i<c1;i++){const c=hex(COL[PIC[j][i]]),gr=.3*c[0]+.59*c[1]+.11*c[2];const o=c.map(v=>clamp((gr+(v-gr)*sat)*b/255)*255|0);R(s,x+(i-c0)*z,y+(j-r0)*z,z+.5,z+.5,`rgb(${o})`)}}
-loop('a-ssa',12,(p,s)=>{const st=Math.min(3,p*4|0),full=[0,0,8,8];
- pic(s,14,34,14,1,1,full);T(s,70,28,'original',SOFT,{'text-anchor':'middle','font-size':10});
- const bs=[[1,1],[1.4,1.1],[.6,.35],[1,1]][st],crop=st===3?[1,1,6,6]:full;
- if(st===3)B(s,14+14,34+14,70,70,ACC,{'stroke-width':2.5});
- P(s,'M134 90H156l-6-5m6 5-6 5','none',{stroke:SOFT,'stroke-width':2});
- pic(s,166,34,st===3?22.4:14,bs[0],bs[1],crop);T(s,222,28,['same picture','brighter','darker and paler','cropped and zoomed'][st],ACC,{'text-anchor':'middle','font-size':10,'font-weight':700});
- return ['Idea|On a new trail the light, colour and framing differ. So during training we change them at random.','Brighter|Brightness, contrast and colour are changed by up to 30 percent.','Darker|Another random draw: darker and paler, like a cloudy day.','Crop|Or the picture is cropped and zoomed. The model learns that the same log can look many ways.'][st]});
-loop('a-ema',16,(p,s)=>{const N=60,n=Math.max(1,Math.floor(p*N)+1),T0=[180,78],S0=[36,146];
- const pt=i=>{const k=1-Math.exp(-i/18),a=30*(.4+.6*Math.exp(-i/45));return[mix(S0[0],T0[0],k)+(rnd(i*2+1)-.5)*2*a,mix(S0[1],T0[1],k)+(rnd(i*2+2)-.5)*2*a]};
- [48,32,16].forEach(r=>C(s,T0[0],T0[1],r,'none',{stroke:'#b4d9e2','stroke-width':1.5}));C(s,T0[0],T0[1],3,DEEP);T(s,T0[0],T0[1]-52,'best weights',DEEP,{'text-anchor':'middle','font-size':9});
- let e=pt(0);const tr=[e];let cur=e;
- for(let i=0;i<n;i++){cur=pt(i);e=i?[e[0]*.88+cur[0]*.12,e[1]*.88+cur[1]*.12]:cur;tr.push(e)}
- el(s,'polyline',{points:tr.map(q=>q.join(',')).join(' '),fill:'none',stroke:ACC,'stroke-width':2.5,opacity:.55});
- for(let i=Math.max(0,n-8);i<n;i++){const q=pt(i);C(s,q[0],q[1],3,LITE,{opacity:.25+.1*(i-n+8)})}
- C(s,cur[0],cur[1],5,LITE,{stroke:'#fff','stroke-width':1.5});C(s,e[0],e[1],6.5,ACC,{stroke:'#fff','stroke-width':2});
- const dd=q=>Math.round(Math.hypot(q[0]-T0[0],q[1]-T0[1]));
- R(s,6,6,126,52,'#fff',{rx:6,stroke:'#b4d9e2'});C(s,16,17,4,LITE);T(s,24,20,'latest weights',SOFT,{'font-size':9});C(s,16,31,5,ACC);T(s,24,34,'running average',SOFT,{'font-size':9});
- T(s,12,49,'distance to best: '+dd(cur)+' and '+dd(e),INK,{'font-size':9,'font-weight':700});
- T(s,150,172,'training step '+n,SOFT,{'text-anchor':'middle','font-size':10});
- return 'Average|Each step the weights jump around (blue). We also keep a slow running average (orange). It wobbles much less and ends nearer the best spot, so this is the copy we test.'});
-requestAnimationFrame(tick);
+/* ---------- utility service ---------- */
+async function helpsPage() {
+  const rows = await api('helps');
+  view(isG() ? 'Service requests' : 'Utility service', rows.map(r => `<div class="card"><h3>${esc(r.category)}<span class="pill p-${r.status}">${r.status.toUpperCase()}</span></h3><div class="sub">${esc(r.details)}</div>
+    <div class="sub">${esc(r.name)}${r.unit ? ' (' + esc(r.unit) + ')' : ''} · ${dt(r.created)}</div>${r.worker ? `<div class="sub">Worker: ${esc(r.worker)}${r.scheduled ? ' · ' + esc(r.scheduled) : ''}</div>` : ''}
+    ${isG() ? `<button class="btn sm out" onclick="helpEdit(${r.id},'${esc(r.status)}','${esc(r.worker || '')}','${esc(r.scheduled || '')}')">Update</button>` : ''}</div>`).join('') || '<div class="empty">No requests yet.</div>',
+    { fab: '<button class="fab" onclick="helpNew()">＋ New request</button>' });
+}
+function helpNew() {
+  push(() => formPage('New request', [{ k: 'category', label: 'What do you need?', type: 'chips', opts: ['Plumber', 'Electrician', 'Carpenter', 'Cleaning', 'Other'].map(x => [x, x]) }, { k: 'details', label: 'Details', type: 'textarea' }],
+    'Send request', async d => { await api('helpAdd', d); toast('Request sent'); goBack(); }));
+}
+function helpEdit(id, status, worker, scheduled) {
+  push(() => formPage('Update request', [{ k: 'status', label: 'Status', type: 'chips', opts: [['open', 'Open'], ['scheduled', 'Scheduled'], ['done', 'Done']], v: status }, { k: 'worker', label: 'Worker name', v: worker }, { k: 'scheduled', label: 'When (date / time)', v: scheduled }],
+    'Save', async d => { await api('helpUpdate', { id, ...d }); goBack(); }));
+}
 
-/* ---------- data (from tables-and-transfer-data/ALL_TABLES.md) ---------- */
-const MODELS=[
-['TerraVelo-DETR (ours)',40.8,37.9,24.8,22.3,.9,.8,.9,.6,'ours'],['RF-DETR-B',39.4,36.9,24.4,21.5,.4,1.7,.7,1.5,''],['RT-DETR-R50',36.2,36.1,22.9,21.3,1.7,.5,.7,.3,''],['RT-DETRv2-R50',35.1,34.7,22.3,21.0,1.6,2.4,1.4,2.1,''],['D-FINE-L',27.2,26.4,18.8,16.8,.4,1.7,.4,.3,''],['Grounding-DINO-T',26.7,26.1,16.5,15.6,1.9,3.0,1.7,1.9,''],['DAB-DETR-R50',26.1,23.1,13.0,9.6,1.1,2.0,.9,1.5,''],['YOLOS-B',26.0,21.5,13.5,10.1,1.0,1.7,.3,.5,''],['YOLOS-S',23.0,15.8,10.7,6.9,1.4,.4,1.2,.4,''],['DETR-R50',15.1,15.0,7.7,6.7,.7,.5,.4,.1,''],
-['TerraDETR-RF (no velocity)',40.7,40.3,25.5,23.8,1.5,1.7,.7,1.0,'extra'],['TerraDETR-DFINE (on D-FINE)',27.3,25.3,18.6,15.8,4.1,2.6,2.7,1.4,'extra']];
-const CLS=['Pole','Vehicle','Object','Log','Bicycle','Person','Sign','Rock','Picnic table'];
-const UNSEEN={'TerraVelo-DETR':[39.1,75.6,46.0,23.5,0.0,48.5,3.6,22.8,83.3],'RF-DETR-B':[39.8,75.4,43.4,21.0,.2,47.9,2.1,.7,84.7],'RT-DETR-R50':[24.1,81.7,37.0,14.8,2.7,73.0,3.0,11.3,82.3],'RT-DETRv2-R50':[25.6,77.0,38.4,19.2,8.9,53.9,1.1,1.2,75.0],'D-FINE-L':[21.5,66.9,41.6,3.5,.1,11.0,0,13.1,63.7],'Grounding-DINO-T':[20.8,66.9,25.6,14.8,0,9.2,.6,6.6,61.5],'DAB-DETR-R50':[9.8,46.0,26.3,13.5,.3,31.9,0,11.3,58.5],'YOLOS-B':[17.1,45.6,21.7,8.4,0,15.3,.2,15.7,54.8],'YOLOS-S':[13.7,41.3,23.1,6.1,0,9.8,0,.6,51.4],'DETR-R50':[13.5,45.9,2.8,12.0,0,0,0,1.7,54.1]};
-const FAM={'TerraVelo-DETR':[36.2,85.2,18.6,32.1,.4,91.4,42.4,15.6],'RF-DETR-B':[39.1,83.0,12.8,29.3,.4,90.7,42.0,18.5],'RT-DETR-R50':[24.0,80.6,15.2,24.0,3.4,91.9,34.5,12.3],'RT-DETRv2-R50':[29.1,79.0,13.8,25.9,.4,91.3,30.6,14.6],'D-FINE-L':[27.0,71.6,16.7,6.6,.7,75.5,8.9,9.7],'Grounding-DINO-T':[21.4,60.8,9.0,20.4,0,71.3,17.5,5.2],'DAB-DETR-R50':[5.1,66.5,8.6,15.1,0,85.5,14.9,7.3],'YOLOS-B':[14.1,63.4,9.6,17.4,0,85.4,2.5,11.7],'YOLOS-S':[12.4,63.8,6.8,13.7,0,86.2,3.8,9.9],'DETR-R50':[9.1,59.4,.1,15.5,0,30.4,3.3,5.9]};
-const SCENES=['park-8','trail-14','trail-15','village'];
-const SCENE={'TerraVelo-DETR':[48.3,62.0,10.6,18.2],'RF-DETR-B':[45.0,55.9,10.0,19.2],'RT-DETR-R50':[44.0,43.3,15.8,33.6],'RT-DETRv2-R50':[43.0,48.9,18.8,19.9],'D-FINE-L':[32.3,36.0,14.0,15.0],'Grounding-DINO-T':[26.2,40.0,15.1,15.4],'DAB-DETR-R50':[26.1,44.9,3.5,12.4],'YOLOS-B':[21.5,47.3,7.5,10.0],'YOLOS-S':[18.9,38.4,3.6,8.1],'DETR-R50':[16.1,21.9,1.9,10.6]};
-const TRANS={'TerraVelo-DETR':[47.6,39.6],'RF-DETR-B':[51.8,37.7],'RT-DETR-R50':[44.5,34.8],'RT-DETRv2-R50':[49.8,34.2],'D-FINE-L':[33.6,17.9],'Grounding-DINO-T':[36.5,26.8],'DAB-DETR-R50':[27.6,14.3],'YOLOS-B':[28.7,18.4],'YOLOS-S':[25.6,11.9],'DETR-R50':[19.6,10.2]};
-const EFF={'TerraVelo-DETR':[32.4,65.9,35.9,27.9],'RF-DETR-B':[31.9,58.8,28.3,35.3],'RT-DETR-R50':[42.7,69.8,44.6,22.4],'RT-DETRv2-R50':[42.7,69.8,45.5,22.0],'D-FINE-L':[31.1,49.6,43.1,23.2],'Grounding-DINO-T':[172.2,179.5,131.5,7.6],'DAB-DETR-R50':[43.7,46.3,35.6,28.1],'YOLOS-B':[127.7,180.6,166.2,6.0],'YOLOS-S':[30.7,52.6,69.9,14.3],'DETR-R50':[41.5,38.5,24.3,41.1]};
-const MISS={'TerraVelo-DETR':[[25.5,2.2],[36.2,.7],[45.8,.3]],'RF-DETR-B':[[23.1,3.4],[33.4,1.0],[46.1,.4]],'RT-DETR-R50':[[23.0,13.2],[30.7,4.8],[39.3,2.0]],'RT-DETRv2-R50':[[23.6,6.8],[34.6,2.0],[43.7,.8]],'D-FINE-L':[null,[24.7,13.6],[42.4,3.7]],'Grounding-DINO-T':[[21.7,10.2],[31.2,2.8],[38.6,1.3]],'DAB-DETR-R50':[[26.5,13.9],[36.2,2.8],[45.4,.9]],'YOLOS-B':[[27.4,9.9],[38.4,2.7],[47.7,1.2]],'YOLOS-S':[[28.5,9.0],[40.3,2.5],[47.7,1.2]],'DETR-R50':[[28.4,10.8],[38.7,3.8],[48.0,1.6]]};
-const ABL=[['RF-DETR-B (none of the four parts)',53.6,39.5,35.0],['All four parts (TerraDETR-RF)',56.9,40.2,42.0],['&nbsp;&nbsp;without terrain code (TCM)',52.6,38.5,37.7],['&nbsp;&nbsp;without scene-shift augmentation (SSA)',53.1,38.5,36.8],['&nbsp;&nbsp;without weight averaging (EMA)',56.5,38.5,39.9],['&nbsp;&nbsp;without repeat-factor sampling (RFS)',56.7,41.7,41.2],['TerraVelo-DETR (four parts + velocity)',54.6,40.2,38.0],['&nbsp;&nbsp;velocity steps off (K=0)',54.6,39.8,38.1],['RF-DETR-B + velocity only',48.2,40.4,34.8]];
-const INFO={'DETR-R50':'The first detection transformer (2020). It uses a ResNet-50 backbone and is slow to train.','DAB-DETR-R50':'Makes the queries real boxes (anchors), which speeds up learning.','YOLOS-S':'A small plain vision transformer used as a detector, with no convolutional backbone.','YOLOS-B':'The larger YOLOS, with 128 million parameters, which is slow.','Grounding-DINO-T':'A language-guided open-set detector, heavy and slow here.','RF-DETR-B':'A DINOv2 backbone with windowed attention. This is the model we build on.','RT-DETR-R50':'A real-time detector with a hybrid encoder.','RT-DETRv2-R50':'A refined version of RT-DETR with a more flexible decoder.','D-FINE-L':'Predicts each box edge as a distribution that is refined layer by layer.'};
-const LR={'DETR-R50':'1e-4','DAB-DETR-R50':'5e-5','YOLOS-S':'5e-5','YOLOS-B':'5e-5','Grounding-DINO-T':'5e-5','RF-DETR-B':'2e-4','RT-DETR-R50':'2e-4','RT-DETRv2-R50':'2e-4','D-FINE-L':'2e-4'};
-const MAIN='TerraVelo-DETR';
-const row=(r,c)=>'<tr'+(c?' class="'+c+'"':'')+'><td>'+r.join('</td><td>')+'</td></tr>';
+/* ---------- accounts / electricity / renewable ---------- */
+const BOOKS = { money: ['Accounts', '₹', 'Received', 'Spent'], electricity: ['Electricity (common area)', 'kWh', 'Credited / saved', 'Consumed'], renewable: ['Renewable energy', 'kWh', 'Generated', 'Used / exported'] };
+async function ledgerPage(book) {
+  const [title, u, inL, outL] = BOOKS[book], rows = await api('ledger', { book });
+  let a = 0, b = 0; rows.forEach(r => (r.dir === 'in' ? (a += r.amount) : (b += r.amount)));
+  view(title, `<div class="card"><b>${inL}: ${u} ${fmt(a)}</b><div class="sub">${outL}: ${u} ${fmt(b)} · Net: ${u} ${fmt(a - b)}</div></div>` + rows.map(r => `<div class="card" style="display:flex;justify-content:space-between;gap:8px"><div><h3>${esc(r.purpose)}</h3><div class="sub">${dOnly(r.date)} · ${r.dir === 'in' ? inL : outL} · by ${esc(r.made_by)}</div></div>
+    <div style="text-align:right;font-weight:900;color:${r.dir === 'in' ? '#15803d' : '#b91c1c'}">${r.dir === 'in' ? '+' : '−'}${u} ${fmt(r.amount)}${isG() ? `<br><button class="btn sm grey" style="margin:4px 0 0;padding:6px 10px" onclick="ledgerDel(${r.id},'${book}')">Delete</button>` : ''}</div></div>`).join('') || '<div class="empty">No entries yet.</div>',
+    { fab: isG() ? `<button class="fab" onclick="ledgerAdd('${book}')">＋ Add entry</button>` : '' });
+}
+const ledgerDel = guard(async (id, book) => { if (!confirmBox('Delete this entry?')) return; await api('ledgerDel', { id }); ledgerPage(book); });
+function ledgerAdd(book) {
+  const [title, u, inL, outL] = BOOKS[book];
+  push(() => formPage('Add entry · ' + title, [{ k: 'dir', label: 'Type', type: 'chips', opts: [['in', inL], ['out', outL]], v: book === 'electricity' ? 'out' : 'in' }, { k: 'purpose', label: 'Purpose' }, { k: 'amount', label: 'Amount (' + u + ')', type: 'number' }, { k: 'date', label: 'Date', type: 'date', v: new Date().toISOString().slice(0, 10) }],
+    'Save', async d => { await api('ledgerAdd', { book, ...d }); goBack(); }));
+}
 
-/* ---------- bars (static) ---------- */
-function bar(el,rows,max){el.innerHTML='';rows.forEach(r=>{const d=ce('div','<span>'+r[0]+'</span><div class="track"><i style="width:'+(r[1]/max*100)+'%"></i></div><b>'+r[1]+'</b>');d.className='bar'+(r[2]?' ref':'');el.appendChild(d)})}
-(function(){
- const tb=[...document.querySelectorAll('#split button')];
- function show(k){tb.forEach((b,i)=>b.classList.toggle('on',i===k));bar($('bars'),MODELS.slice().sort((a,b)=>b[1+k]-a[1+k]).map(m=>[m[9]==='extra'?'<i>'+m[0]+'</i>':m[0],m[1+k],m[9]==='ours']),50)}
- tb.forEach((b,i)=>b.onclick=()=>show(i));show(1);
- const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.15});
- document.querySelectorAll('.rise').forEach(e=>io.observe(e));
- bar($('cls'),[['Log',5914],['Vehicle',4158],['Pole',2440],['Rock',1490],['Object',1122],['Picnic table',852],['Sign',361],['Person',110],['Bicycle',16]],6000);
- bar($('ter'),[['Grass',2588],['Mulch',1364],['Gravel',582],['Rock bed',335],['Asphalt',221],['Concrete',91],['Dirt',29],['Water',19]],2600);
+/* ---------- departments / flats and labs (guard) ---------- */
+async function unitsPage() {
+  const us = await api('units'), edu = A.m.type === 'educational', units = us.filter(u => u.kind === 'unit'), labs = us.filter(u => u.kind === 'lab');
+  const cards = units.map(u => edu ? `<details class="card"><summary>🏛️ ${esc(u.name)}<div class="sub" style="font-weight:400">${u.people} people · ${labs.filter(l => l.dept === u.name).length} labs / rooms</div></summary>
+    ${labs.filter(l => l.dept === u.name).map(l => labCard(l)).join('')}
+    <div class="two"><button class="btn sm" onclick="labForm(0,'${esc(u.name)}')">＋ Add lab / room</button><button class="btn sm out" onclick="unitEdit(${u.id},'${esc(u.name)}')">Edit</button></div></details>`
+    : `<div class="card" onclick="unitEdit(${u.id},'${esc(u.name)}')"><h3>🚪 ${esc(u.name)}</h3><div class="sub">${u.people} people</div></div>`).join('');
+  const others = edu ? labs.filter(l => !units.some(u => u.name === l.dept)) : [];
+  view(edu ? 'Departments & labs' : 'Flats', (cards || '<div class="empty">Nothing listed yet. Tap the button below.</div>') + (others.length ? `<details class="card"><summary>Other rooms</summary>${others.map(labCard).join('')}</details>` : ''),
+    { fab: `<button class="fab" onclick="unitAdd()">＋ Add ${edu ? 'department' : 'flats'}</button>` });
+}
+const labCard = l => `<div class="lab" onclick="labForm(${l.id})"><b>🔬 ${esc(l.name)}</b>${l.head_names.length ? `<div class="sub">Also in charge: ${esc(l.head_names.join(', '))}</div>` : ''}${l.hods.length ? `<div class="sub">HoD / Asst HoD (automatic): ${esc(l.hods.join(', '))}</div>` : ''}</div>`;
+function unitAdd() { push(() => formPage('Add ' + unitWord().toLowerCase() + 's', [{ k: 'names', label: 'One or many, separated by commas or new lines', type: 'textarea', ph: A.m.type === 'residential' ? '101, 102, 103' : 'OPD, Library' }], 'Add', async d => { const r = await api('unitAdd', d); toast(r.added + ' added'); goBack(); })); }
+function unitEdit(id, name) {
+  push(() => { formPage('Edit ' + unitWord().toLowerCase(), [{ k: 'name', label: 'Name', v: name }], 'Save', async d => { await api('unitRename', { id, name: d.name }); goBack(); });
+    $('#app').insertAdjacentHTML('beforeend', `<button class="btn red" onclick="unitDel(${id},'${esc(name)}')">Delete</button>`); });
+}
+const unitDel = guard(async (id, name) => { if (!confirmBox('Delete "' + name + '"? Its labs and rooms are deleted too.')) return; await api('unitDel', { id }); goBack(); });
+async function labForm(id, dept) {
+  const us = await api('units'), lab = id ? us.find(u => u.id === id) : null, depts = us.filter(u => u.kind === 'unit').map(u => u.name);
+  let heads = lab ? lab.heads.map((h, i) => [h, lab.head_names[i]]) : [];
+  push(() => {
+    formPage(lab ? 'Edit lab / room' : 'Add lab / room', [{ k: 'name', label: 'Name', v: lab ? lab.name : '' }, { k: 'dept', label: 'Belongs to department', type: 'suggest', opts: depts, text: lab ? lab.dept : dept || '', ph: 'Start typing, or leave empty' },
+      { k: 'who', label: 'Add someone in charge (search the people here)', type: 'suggest', async: async t => (await api('searchMembers', { q: t })).map(p => ({ v: p.aid, label: p.name, sub: p.unit || '' })),
+        onPick: o => { if (!heads.some(h => h[0] === o.v)) heads.push([o.v, o.label]); $('#f_who').value = ''; drawHeads(); } }], 'Save', async d => {
+      await api('labSave', { id, name: d.name, dept: (depts.find(x => x.toLowerCase() === (F.dept || val('dept')).trim().toLowerCase()) || ''), heads: heads.map(h => h[0]) }); goBack();
+    }, { extra: '<div id="hds" style="margin-top:10px"></div>' });
+    if (lab) $('#app').insertAdjacentHTML('beforeend', `<button class="btn red" onclick="labDel(${lab.id})">Delete</button>`);
+    window.drawHeads = () => { $('#hds').innerHTML = `<label>Also in charge (HoD / Asst HoD of the department are automatic)</label><div class="chips">${heads.map((h, i) => `<span class="chip on" onclick="heads_rm(${i})">${esc(h[1])} ✕</span>`).join('') || '<span class="small">Nobody added</span>'}</div>`; };
+    window.heads_rm = i => { heads.splice(i, 1); drawHeads(); }; drawHeads();
+  });
+}
+const labDel = guard(async id => { if (!confirmBox('Delete this lab / room?')) return; await api('unitDel', { id }); goBack(); });
+
+/* ---------- profile ---------- */
+function profilePage() {
+  push(() => {
+    formPage('Profile', [{ k: 'name', label: 'Name', v: A.me.name }, { k: 'designation', label: 'Designation', v: A.me.designation || '' }, { k: 'phone', label: 'Mobile number', type: 'tel', v: A.me.phone || '' }, { k: 'email', label: 'Email', type: 'email', v: A.me.email || '' },
+      { k: 'password', label: 'New password (leave empty to keep the current one)', type: 'password' }], 'Update profile', async d => { await api('profileSave', d); const s = await api('me'); A.me = s.me; toast('Profile updated'); });
+    const bl = A.ms.map(x => `<div class="card" style="cursor:pointer;border:3px solid ${A.m && A.m.id === x.id ? '#0e9f6e' : 'transparent'}" onclick="switchTo(${x.id})"><h3>${esc(x.pname)}</h3><div class="sub">${esc(ROLE[x.role])}${x.unit ? ' · ' + esc(x.unit) : ''}</div></div>`).join('');
+    $('#app').insertAdjacentHTML('beforeend', (A.me.is_super ? '' : `<h2>My buildings</h2>${bl}<button class="btn out" onclick="push(()=>signupPage(true))">Join another building</button>`) + `<button class="btn red" onclick="logout()">Log out</button>`);
+  });
+}
+const switchTo = id => { A.m = A.ms.find(x => x.id === id); localStorage.setItem('sn_m', id); back = []; home(); };
+
+/* ---------- SmartNest admin ---------- */
+async function adminHome() {
+  back = [adminHome];
+  const os = await api('orgs');
+  view('SmartNest Admin', os.map(o => `<div class="card"><h3>🏢 ${esc(o.name)}</h3><div class="sub">${o.props.length} building(s)</div>
+    ${o.props.map(p => `<div class="lab" onclick="push(()=>propPage(${p.id},'${esc(p.name)}','${esc(p.address || '')}'))"><b>${esc(p.name)}</b><div class="sub">${TYPES[p.type][0]} · Guard: ${esc(p.guards || '—')}</div></div>`).join('')}
+    <div class="two"><button class="btn sm" onclick="propNew(${o.id})">＋ Add building</button><button class="btn sm out" onclick="orgEdit(${o.id},'${esc(o.name)}')">Edit</button></div></div>`).join('') || '<div class="empty">No organisations yet.</div>',
+    { nav: true, right: '<button class="ib av" onclick="profilePage()">A</button>', fab: '<button class="fab" onclick="orgEdit(0,\'\')">＋ Add organisation</button>' });
+}
+function orgEdit(id, name) {
+  push(() => { formPage(id ? 'Edit organisation' : 'Add organisation', [{ k: 'name', label: 'Organisation name', v: name }], 'Save', async d => { await api('orgSave', { id, name: d.name }); goBack(); });
+    if (id) $('#app').insertAdjacentHTML('beforeend', `<button class="btn red" onclick="orgDel(${id})">Delete organisation</button>`); });
+}
+const orgDel = guard(async id => { if (!confirmBox('Delete this organisation, ALL its buildings, people and records? This cannot be undone.')) return; await api('orgDel', { id }); back = [adminHome]; adminHome(); });
+function propNew(org_id) {
+  push(() => formPage('Add building', [{ k: 'name', label: 'Building name' }, { k: 'address', label: 'City / address' }, { k: 'type', label: 'Kind of building', type: 'chips', opts: Object.entries(TYPES).map(([k, v]) => [k, v[0]]) }], 'Save', async d => { await api('propSave', { org_id, ...d }); goBack(); }));
+}
+let pTab = 'guards';
+async function propPage(pid, name, address) {
+  const tabs = `<div class="chips" style="margin:10px 0"><span class="chip ${pTab === 'guards' ? 'on' : ''}" onclick="pTab='guards';propPage(${pid},'${esc(name)}','${esc(address)}')">Guards</span><span class="chip ${pTab === 'profile' ? 'on' : ''}" onclick="pTab='profile';propPage(${pid},'${esc(name)}','${esc(address)}')">Building profile</span></div>`;
+  let body = '';
+  if (pTab === 'guards') {
+    const gs = await api('guards', { pid });
+    body = gs.map(g => `<div class="card" onclick="guardForm(${pid},${g.id},'${esc(g.username)}','${esc(g.name)}','${esc(g.phone || '')}')"><h3>🛡️ ${esc(g.name)}</h3><div class="sub">Username: ${esc(g.username)}</div></div>`).join('') + `<button class="btn" onclick="guardForm(${pid},0,'','','')">＋ Add guard</button>
+      <button class="btn out" onclick="propEdit(${pid},'${esc(name)}','${esc(address)}')">Edit building</button><button class="btn red" onclick="propDel(${pid})">Remove building and its records</button>`;
+  } else {
+    const ms = await api('profileMonths', { pid });
+    body = ms.map(x => { const d = new Date(x.ym + '-01').toLocaleDateString('en-IN', { month: 'long', year: 'numeric' }), e = x.electricity, r = x.renewable, m = x.money;
+      return `<div class="card mo"><h3>${d}</h3><div class="mrow">⚡ <b>Electricity</b><br><span class="sub">${e[0] + e[1] ? `Consumed ${fmt(e[1])} kWh · Credited / saved ${fmt(e[0])} kWh` : 'No entries'}</span></div>
+      <div class="mrow">🌿 <b>Renewable energy</b><br><span class="sub">${r[0] + r[1] ? `Generated ${fmt(r[0])} kWh · Used / exported ${fmt(r[1])} kWh` : 'No entries'}</span></div>
+      <div class="mrow">💰 <b>Accounts</b><br><span class="sub">${m[0] + m[1] ? `Received ₹${fmt(m[0])} · Spent ₹${fmt(m[1])} · Net ₹${fmt(m[0] - m[1])}` : 'No entries'}</span></div>
+      <div class="mrow">🛠️ <b>Repairs (plumber, electrician…)</b><br><span class="sub">${x.helps.length ? x.helps.length + ' requests · ' + x.helps.filter(h => h.status === 'done').length + ' done' : 'No requests'}</span>${x.helps.slice(0, 6).map(h => `<div class="sub">• ${esc(h.category)}: ${esc(h.details || '')} (${esc(h.status)})</div>`).join('')}</div></div>`; }).join('') || '<div class="empty">Nothing has been logged for this building yet.</div>';
+  }
+  view(name, tabs + body);
+}
+function guardForm(pid, id, username, name, phone) {
+  push(() => formPage(id ? 'Edit guard' : 'Add guard', [{ k: 'name', label: 'Name', v: name }, { k: 'username', label: 'Username', v: username }, { k: 'phone', label: 'Phone', type: 'tel', v: phone }, { k: 'password', label: id ? 'New password (leave empty to keep)' : 'Password (6+ characters)', type: 'password' }], 'Save', async d => { await api('guardSave', { pid, id, ...d }); goBack(); }));
+}
+function propEdit(id, name, address) { push(() => formPage('Edit building', [{ k: 'name', label: 'Building name', v: name }, { k: 'address', label: 'City / address', v: address }], 'Save', async d => { await api('propSave', { id, ...d }); back.pop(); back.pop(); adminHome(); })); }
+const propDel = guard(async id => { if (!confirmBox('This permanently deletes the building, ALL its people memberships and ALL its records. This cannot be undone.')) return; await api('propDel', { id }); back = [adminHome]; adminHome(); });
+
+/* ---------- start ---------- */
+window.addEventListener('unhandledrejection', e => { toast(e.reason && e.reason.message || 'Something went wrong', true); });
+(async () => {
+  if (A.t) { try { const s = await api('me'); A.t = s.token; localStorage.setItem('sn_t', s.token); A.me = s.me; A.ms = s.ms; if (s.me.is_super) return adminHome(); A.m = s.ms.find(x => x.id === Number(localStorage.getItem('sn_m'))) || s.ms[0]; if (!A.m) return logout(true); return home(); } catch { /* fall through to login */ } }
+  loginPage();
 })();
-function pair(el,labels,a,b,an,bn){el.innerHTML='<p class="desc"><span class="sw" style="background:var(--lite)"></span>'+an+' &nbsp; <span class="sw" style="background:var(--acc)"></span>'+bn+'</p>';
- labels.forEach((l,i)=>{if(a[i]==null)return;const d=ce('div','<span>'+l+'</span><div class="two2"><div class="track"><i style="width:'+a[i]+'%"></i></div><div class="track b"><i style="width:'+b[i]+'%"></i></div></div><b>'+a[i]+' / '+b[i]+'</b>');d.className='pb';el.appendChild(d)})}
-/* ---------- graphs: main model figures and comparison explorer ---------- */
-const FIGS=[['Training curves','F1_training_curves.png','Validation AP50 during training.'],['AP50 over seeds','F2_ap50_seeds.png','AP50 of every model for each of the three seeds.'],['Speed and accuracy','F3_speed_vs_accuracy.png','Frames per second against AP50 on unseen scenes.'],['Per class (unseen)','F4_per_class_unseen.png','AP50 for each class on unseen scenes.'],['Miss rate and alarms','F5_miss_vs_alarms.png','Miss rate against false alarms on unseen scenes.']];
-const CMP=Object.keys(INFO);
-(function(){
- const top=$('tabs'),sub=$('sub'),view=$('gview');let cur=0;
- ['Main model','Comparison models'].forEach((t,i)=>{const b=ce('button',t);b.type='button';b.onclick=()=>{cur=i;draw()};top.appendChild(b)});
- function draw(){[...top.children].forEach((b,i)=>b.classList.toggle('on',i===cur));sub.innerHTML='';
-  if(cur===0){FIGS.forEach((f,i)=>{const b=ce('button',f[0]);b.type='button';b.onclick=()=>fig(i);sub.appendChild(b)});fig(0)}
-  else{CMP.forEach((m,i)=>{const b=ce('button',m);b.type='button';b.onclick=()=>cmp(i);sub.appendChild(b)});cmp(0)}}
- function mark(i){[...sub.children].forEach((b,j)=>b.classList.toggle('on',j===i))}
- function fig(i){mark(i);view.innerHTML='<figure><img src="figures/'+FIGS[i][1]+'" alt="'+FIGS[i][0]+'"><figcaption>'+FIGS[i][2]+'</figcaption></figure>'}
- function cmp(i){mark(i);const m=CMP[i],e=EFF[m],t=TRANS[m],mm=MODELS.find(x=>x[0]===m),o=MODELS[0];
-  view.innerHTML='<div class="card"><b>'+m+' against TerraVelo-DETR</b><p class="desc" style="margin-top:6px">'+INFO[m]+'</p>'+
-  '<p class="desc">Chosen learning rate '+LR[m]+'. Size '+e[0]+' M parameters, '+e[1]+' GFLOPs, '+e[3]+' frames per second. AP50 familiar '+mm[1]+' and unseen '+mm[2]+' (ours '+o[1]+' and '+o[2]+'). Transfer: RELLIS-3D '+t[0]+', GOOSE '+t[1]+' (ours '+TRANS[MAIN][0]+' and '+TRANS[MAIN][1]+').</p>'+
-  '<details open><summary>AP50 per class, unseen scenes</summary><div id="c1"></div></details><details><summary>AP50 per class, familiar scenes</summary><div id="c2"></div></details><details><summary>AP50 per unseen scene</summary><div id="c3"></div></details><details><summary>Transfer to RELLIS-3D and GOOSE</summary><div id="c4"></div></details></div>';
-  pair($('c1'),CLS,UNSEEN[m],UNSEEN[MAIN],m,'TerraVelo-DETR');pair($('c2'),CLS.slice(0,8),FAM[m],FAM[MAIN],m,'TerraVelo-DETR');pair($('c3'),SCENES,SCENE[m],SCENE[MAIN],m,'TerraVelo-DETR');pair($('c4'),['RELLIS-3D','GOOSE'],t,TRANS[MAIN],m,'TerraVelo-DETR')}
- draw();
-})();
-/* ---------- tables ---------- */
-MODELS.forEach(m=>$('t1').insertAdjacentHTML('beforeend',row([m[0],m[1]+' &plusmn; '+m[5],m[2]+' &plusmn; '+m[6],m[3]+' &plusmn; '+m[7],m[4]+' &plusmn; '+m[8]],m[9])));
-Object.keys(UNSEEN).forEach(k=>$('t2').insertAdjacentHTML('beforeend',row([k].concat(UNSEEN[k]),k===MAIN?'ours':'')));
-ABL.forEach((r,i)=>$('t3').insertAdjacentHTML('beforeend',row(r,i===6?'ours':'')));
-Object.keys(TRANS).forEach(k=>$('t4').insertAdjacentHTML('beforeend',row([k,TRANS[k][0],TRANS[k][1]],k===MAIN?'ours':'')));
-Object.keys(MISS).forEach(k=>$('t5').insertAdjacentHTML('beforeend',row([k].concat(MISS[k].map(c=>c?c[0]+'% / '+c[1]:'n/a')),k===MAIN?'ours':'')));
-Object.keys(EFF).forEach(k=>$('t6').insertAdjacentHTML('beforeend',row([k].concat(EFF[k]),k===MAIN?'ours':'')));
-/* ---------- zoom ---------- */
-(function(){const d=Q('dialog'),im=d.querySelector('img');document.addEventListener('click',e=>{if(e.target.matches('figure img')){im.src=e.target.src;d.showModal()}});d.onclick=()=>d.close()})();
+setInterval(() => { if (cur && cur.opts.nav && A.t && !document.hidden && A.m) home(); }, 20000);
 </script>
 </body>
 </html>
